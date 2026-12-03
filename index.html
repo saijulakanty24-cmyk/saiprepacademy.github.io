@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sai Prep Academy | Homepage</title>
+  <!-- Professional Geometric & Clean Sans-Serif Fonts -->
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -12,18 +16,22 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #ffffff;
-      color: #334155;
+      font-family: 'Inter', sans-serif;
+      background-color: #14171c;
+      color: #e2e8f0;
       display: flex;
       min-height: 100vh;
     }
 
+    h1, h2, h3, .brand-name {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+
     /* Left Sidebar Dashboard */
     .sidebar {
-      width: 250px;
-      background-color: #f8fafc;
-      border-right: 1px solid #e2e8f0;
+      width: 260px;
+      background-color: #1b1f26;
+      border-right: 1px solid #2a303c;
       padding: 2rem 1.5rem;
       display: flex;
       flex-direction: column;
@@ -39,24 +47,23 @@
     }
 
     .logo-s {
-      width: 56px;
-      height: 56px;
-      background-color: #2563eb;
-      color: #ffffff;
-      font-size: 2rem;
-      font-weight: 800;
-      border-radius: 14px;
+      width: 64px;
+      height: 64px;
+      background: linear-gradient(135deg, #1d4ed8 0%, #0ea5e9 100%);
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 0.75rem;
-      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+      margin-bottom: 0.85rem;
+      box-shadow: 0 6px 20px rgba(14, 165, 233, 0.35);
+      border: 1px solid rgba(56, 189, 248, 0.4);
     }
 
     .brand-name {
-      font-size: 1.15rem;
-      font-weight: 700;
-      color: #1e3a8a;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #60a5fa;
+      letter-spacing: -0.02em;
     }
 
     .nav-menu {
@@ -67,25 +74,26 @@
 
     .nav-menu a {
       text-decoration: none;
-      color: #475569;
+      color: #94a3b8;
       font-weight: 600;
-      padding: 0.75rem 1rem;
-      border-radius: 8px;
+      font-size: 0.95rem;
+      padding: 0.8rem 1rem;
+      border-radius: 10px;
       transition: background-color 0.2s, color 0.2s;
     }
 
     .nav-menu a:hover,
     .nav-menu a.active {
-      background-color: #eff6ff;
-      color: #2563eb;
+      background-color: rgba(59, 130, 246, 0.15);
+      color: #60a5fa;
     }
 
     /* Main Content Area */
     .main-content {
       flex: 1;
       padding: 2.5rem 3rem;
-      background-color: #ffffff;
-      max-width: 1200px;
+      background-color: #14171c;
+      max-width: 1240px;
     }
 
     /* Top Header & Status Box */
@@ -95,19 +103,21 @@
       align-items: center;
       flex-wrap: wrap;
       gap: 1.5rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: 2rem;
       padding-bottom: 1.5rem;
-      border-bottom: 1px solid #e2e8f0;
+      border-bottom: 1px solid #2a303c;
     }
 
     .welcome-section h1 {
       font-size: 2.25rem;
-      color: #1d4ed8;
-      margin-bottom: 0.25rem;
+      font-weight: 800;
+      color: #60a5fa;
+      margin-bottom: 0.3rem;
+      letter-spacing: -0.02em;
     }
 
     .welcome-section p {
-      color: #64748b;
+      color: #94a3b8;
       font-size: 1rem;
     }
 
@@ -115,8 +125,8 @@
       display: flex;
       align-items: center;
       gap: 1.5rem;
-      background-color: #f8fafc;
-      border: 1px solid #cbd5e1;
+      background-color: #1b1f26;
+      border: 1px solid #2a303c;
       border-radius: 12px;
       padding: 1rem 1.5rem;
     }
@@ -129,22 +139,22 @@
     }
 
     .date-text {
-      font-size: 0.9rem;
-      color: #64748b;
+      font-size: 0.88rem;
+      color: #94a3b8;
       font-weight: 500;
     }
 
     .gems-badge {
       font-size: 1.05rem;
       font-weight: 700;
-      color: #2563eb;
+      color: #38bdf8;
     }
 
     .profile-box {
       display: flex;
       flex-direction: column;
       align-items: center;
-      border-left: 1px solid #cbd5e1;
+      border-left: 1px solid #2a303c;
       padding-left: 1.5rem;
     }
 
@@ -152,28 +162,68 @@
       width: 48px;
       height: 48px;
       border-radius: 50%;
-      background-color: #dbeafe;
-      color: #1d4ed8;
+      background-color: #1e293b;
+      color: #60a5fa;
       font-weight: 700;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 2px solid #2563eb;
+      border: 2px solid #3b82f6;
       margin-bottom: 0.3rem;
     }
 
     .profile-name {
       font-size: 0.9rem;
       font-weight: 700;
-      color: #475569;
+      color: #cbd5e1;
+    }
+
+    /* Stats Bar (Points, Gems, Accuracy) Above Explore Subjects */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .stat-box {
+      background-color: #1b1f26;
+      border: 1px solid #2a303c;
+      border-radius: 10px;
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      font-weight: 600;
+    }
+
+    .stat-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: #60a5fa;
+    }
+
+    .stat-subtext {
+      font-size: 0.8rem;
+      color: #64748b;
     }
 
     /* Section Title */
     .section-heading {
       font-size: 1.4rem;
-      color: #475569;
+      font-weight: 700;
+      color: #94a3b8;
       margin-bottom: 1.25rem;
+      letter-spacing: -0.01em;
     }
 
     /* 7 Subject Boxes Grid */
@@ -187,38 +237,39 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background-color: #ffffff;
-      border: 1px solid #cbd5e1;
-      border-top: 4px solid #2563eb;
-      border-radius: 10px;
+      background-color: #1b1f26;
+      border: 1px solid #2a303c;
+      border-top: 4px solid #3b82f6;
+      border-radius: 12px;
       padding: 1.5rem;
       text-decoration: none;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
 
     .subject-card:hover {
       transform: translateY(-4px);
-      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
-      border-color: #2563eb;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.35);
+      border-color: #60a5fa;
     }
 
     .subject-card h3 {
-      font-size: 1.3rem;
-      color: #1e40af;
+      font-size: 1.28rem;
+      font-weight: 700;
+      color: #60a5fa;
       margin-bottom: 0.6rem;
     }
 
     .subject-card p {
-      font-size: 0.95rem;
-      color: #64748b;
-      line-height: 1.5;
+      font-size: 0.94rem;
+      color: #94a3b8;
+      line-height: 1.55;
       margin-bottom: 1.25rem;
     }
 
     .card-link {
       font-size: 0.9rem;
       font-weight: 700;
-      color: #2563eb;
+      color: #38bdf8;
     }
 
     /* Responsive layout for smaller screens */
@@ -229,7 +280,7 @@
       .sidebar {
         width: 100%;
         border-right: none;
-        border-bottom: 1px solid #e2e8f0;
+        border-bottom: 1px solid #2a303c;
         padding: 1.25rem;
       }
       .nav-menu {
@@ -248,7 +299,12 @@
   <!-- Top-Left Sidebar Dashboard -->
   <aside class="sidebar">
     <div class="brand">
-      <div class="logo-s">S</div>
+      <div class="logo-s" aria-label="Sai Prep Academy Lightning S Logo">
+        <!-- Custom Blue & White Lightning Bolt S Logo -->
+        <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
+          <path d="M32 6L14 23H26L16 42L36 24H23L32 6Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2" stroke-linejoin="round"/>
+        </svg>
+      </div>
       <div class="brand-name">Sai Prep Academy</div>
     </div>
 
@@ -257,6 +313,7 @@
       <a href="courses.html">Courses</a>
       <a href="gem-shop.html">Gem Shop</a>
       <a href="progress.html">Progress</a>
+      <a href="help-center.html">Help Center &amp; Info</a>
     </nav>
   </aside>
 
@@ -273,7 +330,7 @@
       <div class="status-square">
         <div class="status-details">
           <span class="date-text" id="current-date">Loading date...</span>
-          <span class="gems-badge">&#128142; 1,250 Gems</span>
+          <span class="gems-badge" id="top-gems-display">&#128142; 0 Gems</span>
         </div>
         <div class="profile-box">
           <div class="avatar">S</div>
@@ -281,6 +338,27 @@
         </div>
       </div>
     </header>
+
+    <!-- Points, Gems, and Accuracy Row -->
+    <section class="stats-bar" aria-label="Student Statistics">
+      <div class="stat-box">
+        <span class="stat-label">Points</span>
+        <span class="stat-value" id="points-display">0</span>
+        <span class="stat-subtext">Total XP earned</span>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">Gems</span>
+        <span class="stat-value" id="gems-display">&#128142; 0</span>
+        <span class="stat-subtext">Spend in Gem Shop</span>
+      </div>
+
+      <div class="stat-box">
+        <span class="stat-label">Accuracy</span>
+        <span class="stat-value" id="accuracy-display">0%</span>
+        <span class="stat-subtext" id="accuracy-detail">0 / 0 questions correct</span>
+      </div>
+    </section>
 
     <!-- 7 Subject Boxes -->
     <section>
@@ -314,47 +392,9 @@
         <a href="history.html" class="subject-card">
           <div>
             <h3>History</h3>
-            <p>World history, U.S. history, civics, and key historical eras from ancient times to today.</p>
-          </div>
-          <span class="card-link">Start History &rarr;</span>
-        </a>
+  
+   
 
-        <a href="spelling-vocab.html" class="subject-card">
-          <div>
-            <h3>Spelling &amp; Vocab</h3>
-            <p>Build word mastery, root words, definitions, and spelling skills across all grade levels.</p>
-          </div>
-          <span class="card-link">Start Spelling &amp; Vocab &rarr;</span>
-        </a>
-
-        <a href="foreign-language.html" class="subject-card">
-          <div>
-            <h3>Foreign Language</h3>
-            <p>Comprehensive lessons covering Spanish, Mandarin, Latin, French, and Hindi.</p>
-          </div>
-          <span class="card-link">Start Foreign Language &rarr;</span>
-        </a>
-
-        <a href="music-theory.html" class="subject-card">
-          <div>
-            <h3>Music Theory</h3>
-            <p>Learn rhythm, reading sheet music, scales, chords, harmony, and composition.</p>
-          </div>
-          <span class="card-link">Start Music Theory &rarr;</span>
-        </a>
-
-      </div>
-    </section>
-
-  </main>
-
-  <script>
-    // Automatically fills in today's current date in the top status square
-    const dateElement = document.getElementById('current-date');
-    const today = new Date();
-    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
-    dateElement.textContent = today.toLocaleDateString('en-US', options);
-  </script>
-
-</body>
-</html>
+      
+         
+        
