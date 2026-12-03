@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sai Prep Academy | Homepage</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: #ffffff;
+      color: #334155;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Left Sidebar Dashboard */
+    .sidebar {
+      width: 250px;
+      background-color: #f8fafc;
+      border-right: 1px solid #e2e8f0;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 2.5rem;
+    }
+
+    .logo-s {
+      width: 56px;
+      height: 56px;
+      background-color: #2563eb;
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: 800;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 0.75rem;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+    }
+
+    .brand-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #1e3a8a;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .nav-menu a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      background-color: #eff6ff;
+      color: #2563eb;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 2.5rem 3rem;
+      background-color: #ffffff;
+      max-width: 1200px;
+    }
+
+    /* Top Header & Status Box */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .welcome-section h1 {
+      font-size: 2.25rem;
+      color: #1d4ed8;
+      margin-bottom: 0.25rem;
+    }
+
+    .welcome-section p {
+      color: #64748b;
+      font-size: 1rem;
+    }
+
+    .status-square {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      background-color: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 1rem 1.5rem;
+    }
+
+    .status-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      text-align: right;
+    }
+
+    .date-text {
+      font-size: 0.9rem;
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .gems-badge {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #2563eb;
+    }
+
+    .profile-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      border-left: 1px solid #cbd5e1;
+      padding-left: 1.5rem;
+    }
+
+    .avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background-color: #dbeafe;
+      color: #1d4ed8;
+      font-weight: 700;
+      font-size: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px solid #2563eb;
+      margin-bottom: 0.3rem;
+    }
+
+    .profile-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #475569;
+    }
+
+    /* Section Title */
+    .section-heading {
+      font-size: 1.4rem;
+      color: #475569;
+      margin-bottom: 1.25rem;
+    }
+
+    /* 7 Subject Boxes Grid */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .subject-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background-color: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-top: 4px solid #2563eb;
+      border-radius: 10px;
+      padding: 1.5rem;
+      text-decoration: none;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.08);
+      border-color: #2563eb;
+    }
+
+    .subject-card h3 {
+      font-size: 1.3rem;
+      color: #1e40af;
+      margin-bottom: 0.6rem;
+    }
+
+    .subject-card p {
+      font-size: 0.95rem;
+      color: #64748b;
+      line-height: 1.5;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #2563eb;
+    }
+
+    /* Responsive layout for smaller screens */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 1.25rem;
+      }
+      .nav-menu {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .main-content {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top-Left Sidebar Dashboard -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-s">S</div>
+      <div class="brand-name">Sai Prep Academy</div>
+    </div>
+
+    <nav class="nav-menu">
+      <a href="index.html" class="active">Homepage</a>
+      <a href="courses.html">Courses</a>
+      <a href="gem-shop.html">Gem Shop</a>
+      <a href="progress.html">Progress</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+
+    <!-- Top Welcome & Status Square -->
+    <header class="top-bar">
+      <div class="welcome-section">
+        <h1>Welcome Sai</h1>
+        <p>Select a subject below to continue learning.</p>
+      </div>
+
+      <div class="status-square">
+        <div class="status-details">
+          <span class="date-text" id="current-date">Loading date...</span>
+          <span class="gems-badge">&#128142; 1,250 Gems</span>
+        </div>
+        <div class="profile-box">
+          <div class="avatar">S</div>
+          <span class="profile-name">Sai</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 7 Subject Boxes -->
+    <section>
+      <h2 class="section-heading">Explore Subjects</h2>
+      <div class="subjects-grid">
+
+        <a href="math.html" class="subject-card">
+          <div>
+            <h3>Math</h3>
+            <p>All grades, all courses, beginner to advanced, Kindergarten to College Prep.</p>
+          </div>
+          <span class="card-link">Start Math &rarr;</span>
+        </a>
+
+        <a href="ela.html" class="subject-card">
+          <div>
+            <h3>ELA</h3>
+            <p>Intro to ELA, covers every topic from reading comprehension to writing and grammar.</p>
+          </div>
+          <span class="card-link">Start ELA &rarr;</span>
+        </a>
+
+        <a href="science.html" class="subject-card">
+          <div>
+            <h3>Science</h3>
+            <p>Explore life, earth, and physical sciences—from foundational concepts to advanced lab topics.</p>
+          </div>
+          <span class="card-link">Start Science &rarr;</span>
+        </a>
+
+        <a href="history.html" class="subject-card">
+          <div>
+            <h3>History</h3>
+            <p>World history, U.S. history, civics, and key historical eras from ancient times to today.</p>
+          </div>
+          <span class="card-link">Start History &rarr;</span>
+        </a>
+
+        <a href="spelling-vocab.html" class="subject-card">
+          <div>
+            <h3>Spelling &amp; Vocab</h3>
+            <p>Build word mastery, root words, definitions, and spelling skills across all grade levels.</p>
+          </div>
+          <span class="card-link">Start Spelling &amp; Vocab &rarr;</span>
+        </a>
+
+        <a href="foreign-language.html" class="subject-card">
+          <div>
+            <h3>Foreign Language</h3>
+            <p>Comprehensive lessons covering Spanish, Mandarin, Latin, French, and Hindi.</p>
+          </div>
+          <span class="card-link">Start Foreign Language &rarr;</span>
+        </a>
+
+        <a href="music-theory.html" class="subject-card">
+          <div>
+            <h3>Music Theory</h3>
+            <p>Learn rhythm, reading sheet music, scales, chords, harmony, and composition.</p>
+          </div>
+          <span class="card-link">Start Music Theory &rarr;</span>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // Automatically fills in today's current date in the top status square
+    const dateElement = document.getElementById('current-date');
+    const today = new Date();
+    const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    dateElement.textContent = today.toLocaleDateString('en-US', options);
+  </script>
+
+</body>
+</html>
