@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kindergarten Math</title>
+<style>
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f4f7fb; color: #1e293b; margin: 0; padding: 20px; }
+  .container { max-width: 850px; margin: 0 auto; }
+  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .back-link { text-decoration: none; color: #2563eb; font-weight: 600; }
+  .admin-toggle { background: #1e293b; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; }
+  
+  /* Dropdown Topic Accordions */
+  details.topic-box { background: white; border-radius: 10px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); overflow: hidden; }
+  summary.topic-header { padding: 18px 20px; font-size: 1.2rem; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; background: #ffffff; }
+  summary.topic-header:hover { background: #f8fafc; }
+  summary.topic-header::after { content: "▼"; font-size: 0.9rem; color: #64748b; }
+  details[open] summary.topic-header::after { content: "▲"; }
+  
+  .lesson-list { padding: 10px 20px 20px; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 10px; }
+  .lesson-btn { text-align: left; background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px 16px; border-radius: 8px; font-size: 1rem; font-weight: 600; color: #1d4ed8; cursor: pointer; transition: 0.2s; }
+  .lesson-btn:hover { background: #dbeafe; }
+
+  /* Active Lesson View */
+  #lesson-view { display: none; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+  .lesson-content { font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px; background: #f8fafc; padding: 20px; border-radius: 8px; border-left: 4px solid #3b82f6; }
+  
+  /* Video Section */
+  .video-section { margin-bottom: 25px; }
+  .video-placeholder { background: #0f172a; color: #94a3b8; height: 320px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
+  video { width: 100%; height: 100%; object-fit: contain; display: none; }
+  .admin-upload-box { display: none; margin-top: 12px; padding: 15px; background: #fef3c7; border: 1px dashed #d97706; border-radius: 8px; }
+  
+  /* Quiz Section */
+  .start-quiz-btn { background: #16a34a; color: white; border: none; padding: 14px 24px; font-size: 1.1rem; font-weight: 700; border-radius: 8px; cursor: pointer; width: 100%; }
+  .start-quiz-btn:hover { background: #15803d; }
+  #quiz-box { display: none; margin-top: 25px; border-top: 2px solid #e2e8f0; padding-top: 20px; }
+  .question-card { margin-bottom: 20px; padding: 15px; background: #f8fafc; border-radius: 8px; }
+  .question-card p { font-weight: 600; margin-top: 0; }
+  .option-label { display: block; margin: 8px 0; cursor: pointer; }
+  .submit-quiz-btn { background: #2563eb; color: white; border: none; padding: 12px 20px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; }
+  #quiz-result { margin-top: 15px; font-size: 1.2rem; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-bar">
+    <a href="index.html" class="back-link">&larr; Back to Courses</a>
+    <button class="admin-toggle" onclick="toggleAdminMode()">Admin Mode: OFF</button>
+  </div>
+
+  <!-- TOPIC DROPDOWN LIST -->
+  <div id="topics-view">
+    <h1>Kindergarten Math Topics</h1>
+    <div id="topics-container"></div>
+  </div>
+
+  <!-- INDIVIDUAL LESSON VIEW -->
+  <div id="lesson-view">
+    <button class="back-link" style="background:none; border:none; cursor:pointer; font-size:1rem; margin-bottom:15px;" onclick="showTopics()">&larr; Back to Topics</button>
+    <h2 id="lesson-title"></h2>
+    
+    <!-- Basic Lesson Text -->
+    <div id="lesson-text" class="lesson-content"></div>
+
+    <!-- Video Box + Admin Upload -->
+    <div class="video-section">
+      <h3>Lesson Video</h3>
+      <div class="video-placeholder" id="video-box">
+        <span id="no-video-msg">No video uploaded for this lesson yet.</span>
+        <video id="lesson-video-player" controls></video>
+      </div>
+      
+      <div class="admin-upload-box" id="admin-uploader">
+        <strong>Admin Publisher Upload:</strong> Select an MP4/WebM video file for this lesson:<br><br>
+        <input type="file" id="video-file-input" accept="video/*" onchange="handleVideoUpload(event)">
+      </div>
+    </div>
+
+    <!-- Start Quiz Trigger -->
+    <button class="start-quiz-btn" id="start-quiz-btn" onclick="openQuiz()">Start Lesson Quiz</button>
+
+    <!-- 7-Question Quiz Container -->
+    <div id="quiz-box">
+      <h3>7-Question Lesson Quiz</h3>
+      <div id="quiz-questions"></div>
+      <button class="submit-quiz-btn" onclick="gradeQuiz()">Submit Quiz</button>
+      <div id="quiz-result"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Course Data: 5 Topics, 3 Lessons each, 7 Questions per lesson
+const courseData = [
+  {
+    topic: "1. Counting Numbers Up to 100",
+    lessons: [
+      {
+        title: "Lesson 1: What Are Numbers? (1 to 20)",
+        text: "Numbers tell us how many things we have! When we count objects, we say one number for each object: 1, 2, 3, 4, 5, 6, 7, 8, 9, 10. After 10 come the teen numbers: 11, 12, 13, 14, 15, 16, 17, 18, 19, and 20.",
+        quiz: [
+          { q: "What number comes right after 4?", options: ["3", "5", "6"], ans: 1 },
+          { q: "How many fingers are on one hand?", options: ["5", "10", "2"], ans: 0 },
+          { q: "Which number comes before 10?", options: ["11", "8", "9"], ans: 2 },
+          { q: "Count the stars: ★ ★ ★", options: ["2", "3", "4"], ans: 1 },
+          { q: "What number comes after 12?", options: ["13", "11", "14"], ans: 0 },
+          { q: "Which is the smallest number?", options: ["7", "1", "9"], ans: 1 },
+          { q: "What number comes right before 20?", options: ["18", "21", "19"], ans: 2 }
+        ]
+      },
+      {
+        title: "Lesson 2: Counting from 21 to 50",
+        text: "After 20, numbers follow a pattern! We say twenty-one (21) up to twenty-nine (29), then thirty (30). Next come the thirties (31-39), forties (40-49), and fifty (50).",
+        quiz: [
+          { q: "What comes after 29?", options: ["28", "30", "40"], ans: 1 },
+          { q: "Which number is thirty-four?", options: ["34", "43", "30"], ans: 0 },
+          { q: "What comes right before 50?", options: ["48", "51", "49"], ans: 2 },
+          { q: "Count forward: 21, 22, ___", options: ["24", "23", "20"], ans: 1 },
+          { q: "Which number is in the forties?", options: ["39", "45", "52"], ans: 1 },
+          { q: "What comes after 39?", options: ["40", "30", "41"], ans: 0 },
+          { q: "Which number is bigger: 25 or 35?", options: ["25", "35", "They are equal"], ans: 1 }
+        ]
+      },
+      {
+        title: "Lesson 3: Counting All the Way to 100",
+        text: "We can count by tens to reach 100 fast: 10, 20, 30, 40, 50, 60, 70, 80, 90, 100! Every group of ten starts a new row on our 100 chart.",
+        quiz: [
+          { q: "What comes after 99?", options: ["90", "100", "101"], ans: 1 },
+          { q: "Count by tens: 10, 20, 30, ___", options: ["31", "50", "40"], ans: 2 },
+          { q: "What number comes before 70?", options: ["69", "71", "60"], ans: 0 },
+          { q: "Which number is eighty-two?", options: ["28", "82", "80"], ans: 1 },
+          { q: "Count by tens: 70, 80, ___", options: ["90", "100", "85"], ans: 0 },
+          { q: "What comes right after 64?", options: ["63", "65", "74"], ans: 1 },
+          { q: "How many tens make 100?", options: ["5", "10", "100"], ans: 1 }
+        ]
+      }
+    ]
+  },
+  {
+    topic: "2. Basic Addition and Subtraction",
+    lessons: [
+      {
+        title: "Lesson 1: Putting Groups Together (Addition)",
+        text: "Addition means putting groups together to find the total. We use the plus sign (+). If you have 2 apples and get 1 more, 2 + 1 = 3 apples!",
+        quiz: [
+          { q: "1 + 1 = ?", options: ["1", "2", "3"], ans: 1 },
+          { q: "2 + 3 = ?", options: ["4", "5", "6"], ans: 1 },
+          { q: "What sign means to add?", options: ["-", "+", "="], ans: 1 },
+          { q: "3 dogs + 1 dog = ?", options: ["4 dogs", "2 dogs", "3 dogs"], ans: 0 },
+          { q: "4 + 0 = ?", options: ["0", "4", "5"], ans: 1 },
+          { q: "2 + 2 = ?", options: ["3", "5", "4"], ans: 2 },
+          { q: "5 + 1 = ?", options: ["6", "4", "7"], ans: 0 }
+        ]
+      },
+      {
+        title: "Lesson 2: Taking Away (Subtraction)",
+        text: "Subtraction means taking away from a group to see what is left. We use the minus sign (-). If you have 4 cookies and eat 1, 4 - 1 = 3 cookies left.",
+        quiz: [
+          { q: "3 - 1 = ?", options: ["2", "4", "1"], ans: 0 },
+          { q: "5 - 2 = ?", options: ["2", "3", "7"], ans: 1 },
+          { q: "What sign means to take away?", options: ["+", "-", "="], ans: 1 },
+          { q: "4 - 4 = ?", options: ["4", "1", "0"], ans: 2 },
+          { q: "2 - 1 = ?", options: ["1", "3", "0"], ans: 0 },
+          { q: "5 - 0 = ?", options: ["0", "5", "4"], ans: 1 },
+          { q: "4 - 2 = ?", options: ["1", "2", "3"], ans: 1 }
+        ]
+      },
+      {
+        title: "Lesson 3: Addition & Subtraction Word Stories",
+        text: "Listen for clue words! 'In all' or 'altogether' means add (+). 'Left' or 'gave away' means subtract (-).",
+        quiz: [
+          { q: "Sam has 2 red balls and 2 blue balls. How many in all?", options: ["4", "0", "2"], ans: 0 },
+          { q: "Mia had 5 grapes and ate 2. How many are left?", options: ["7", "3", "2"], ans: 1 },
+          { q: "3 birds are in a tree. 2 more fly in. How many altogether?", options: ["1", "5", "4"], ans: 1 },
+ 
+   
+  
+  
+ 
+
+  
+
+
+  
