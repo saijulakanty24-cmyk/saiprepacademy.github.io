@@ -5,61 +5,322 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kindergarten Math</title>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; background: #f4f7fb; color: #1e293b; margin: 0; padding: 20px; }
-  .container { max-width: 850px; margin: 0 auto; }
-  .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-  .back-link { text-decoration: none; color: #2563eb; font-weight: 600; }
-  .admin-toggle { background: #1e293b; color: white; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; }
-  
-  /* Dropdown Topic Accordions */
-  details.topic-box { background: white; border-radius: 10px; margin-bottom: 14px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); overflow: hidden; }
-  summary.topic-header { padding: 18px 20px; font-size: 1.2rem; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; background: #ffffff; }
-  summary.topic-header:hover { background: #f8fafc; }
-  summary.topic-header::after { content: "▼"; font-size: 0.9rem; color: #64748b; }
-  details[open] summary.topic-header::after { content: "▲"; }
-  
-  .lesson-list { padding: 10px 20px 20px; border-top: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 10px; }
-  .lesson-btn { text-align: left; background: #eff6ff; border: 1px solid #bfdbfe; padding: 12px 16px; border-radius: 8px; font-size: 1rem; font-weight: 600; color: #1d4ed8; cursor: pointer; transition: 0.2s; }
-  .lesson-btn:hover { background: #dbeafe; }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #141414;
+    color: #f3f4f6;
+    padding: 40px 20px;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Top Navigation Bar */
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .back-link {
+    text-decoration: none;
+    color: #9ca3af;
+    font-size: 0.95rem;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover {
+    color: #ffffff;
+  }
+
+  .admin-toggle {
+    background-color: #262626;
+    color: #e5e7eb;
+    border: 1px solid #3f3f46;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .admin-toggle:hover {
+    background-color: #333333;
+  }
+
+  .admin-toggle.active {
+    background-color: #d97706;
+    border-color: #f59e0b;
+    color: #ffffff;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+  }
+
+  .subtitle {
+    color: #9ca3af;
+    margin-bottom: 28px;
+    font-size: 1rem;
+  }
+
+  /* Dropdown Topic Accordions (Matching your dark cards) */
+  details.topic-box {
+    background-color: #1f1f1f;
+    border: 1px solid #2e2e2e;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  details.topic-box:hover {
+    border-color: #454545;
+  }
+
+  summary.topic-header {
+    padding: 20px 24px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  summary.topic-header::-webkit-details-marker {
+    display: none;
+  }
+
+  summary.topic-header::after {
+    content: "▼";
+    font-size: 0.85rem;
+    color: #9ca3af;
+  }
+
+  details[open] summary.topic-header::after {
+    content: "▲";
+  }
+
+  .lesson-list {
+    padding: 12px 24px 24px;
+    border-top: 1px solid #2e2e2e;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lesson-btn {
+    text-align: left;
+    background-color: #292929;
+    border: 1px solid #3a3a3a;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #f3f4f6;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .lesson-btn:hover {
+    background-color: #333333;
+    border-color: #525252;
+  }
+
+  .lesson-btn span {
+    color: #9ca3af;
+    font-size: 0.9rem;
+  }
 
   /* Active Lesson View */
-  #lesson-view { display: none; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
-  .lesson-content { font-size: 1.1rem; line-height: 1.6; margin-bottom: 25px; background: #f8fafc; padding: 20px; border-radius: 8px; border-left: 4px solid #3b82f6; }
-  
+  #lesson-view {
+    display: none;
+    background-color: #1f1f1f;
+    border: 1px solid #2e2e2e;
+    padding: 32px;
+    border-radius: 10px;
+  }
+
+  #lesson-title {
+    font-size: 1.6rem;
+    margin: 16px 0 20px;
+    color: #ffffff;
+  }
+
+  .lesson-content {
+    font-size: 1.05rem;
+    color: #d1d5db;
+    background-color: #262626;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #60a5fa;
+    margin-bottom: 28px;
+  }
+
   /* Video Section */
-  .video-section { margin-bottom: 25px; }
-  .video-placeholder { background: #0f172a; color: #94a3b8; height: 320px; border-radius: 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; }
-  video { width: 100%; height: 100%; object-fit: contain; display: none; }
-  .admin-upload-box { display: none; margin-top: 12px; padding: 15px; background: #fef3c7; border: 1px dashed #d97706; border-radius: 8px; }
-  
+  .video-section {
+    margin-bottom: 28px;
+  }
+
+  .video-section h3 {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    color: #ffffff;
+  }
+
+  .video-placeholder {
+    background-color: #0d0d0d;
+    border: 1px solid #2e2e2e;
+    color: #71717a;
+    height: 340px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+  }
+
+  .admin-upload-box {
+    display: none;
+    margin-top: 14px;
+    padding: 16px;
+    background-color: #292218;
+    border: 1px dashed #d97706;
+    border-radius: 8px;
+    color: #fbbf24;
+    font-size: 0.95rem;
+  }
+
+  .admin-upload-box input[type="file"] {
+    margin-top: 10px;
+    color: #e5e7eb;
+  }
+
   /* Quiz Section */
-  .start-quiz-btn { background: #16a34a; color: white; border: none; padding: 14px 24px; font-size: 1.1rem; font-weight: 700; border-radius: 8px; cursor: pointer; width: 100%; }
-  .start-quiz-btn:hover { background: #15803d; }
-  #quiz-box { display: none; margin-top: 25px; border-top: 2px solid #e2e8f0; padding-top: 20px; }
-  .question-card { margin-bottom: 20px; padding: 15px; background: #f8fafc; border-radius: 8px; }
-  .question-card p { font-weight: 600; margin-top: 0; }
-  .option-label { display: block; margin: 8px 0; cursor: pointer; }
-  .submit-quiz-btn { background: #2563eb; color: white; border: none; padding: 12px 20px; font-size: 1rem; font-weight: 600; border-radius: 8px; cursor: pointer; }
-  #quiz-result { margin-top: 15px; font-size: 1.2rem; font-weight: 700; }
+  .start-quiz-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 14px 24px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.2s;
+  }
+
+  .start-quiz-btn:hover {
+    background-color: #1d4ed8;
+  }
+
+  #quiz-box {
+    display: none;
+    margin-top: 28px;
+    border-top: 1px solid #2e2e2e;
+    padding-top: 24px;
+  }
+
+  #quiz-box h3 {
+    margin-bottom: 18px;
+    font-size: 1.25rem;
+  }
+
+  .question-card {
+    margin-bottom: 18px;
+    padding: 18px;
+    background-color: #262626;
+    border: 1px solid #333333;
+    border-radius: 8px;
+  }
+
+  .question-card p {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #ffffff;
+  }
+
+  .option-label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+    color: #d1d5db;
+  }
+
+  .submit-quiz-btn {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .submit-quiz-btn:hover {
+    background-color: #15803d;
+  }
+
+  #quiz-result {
+    margin-top: 16px;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
 </style>
 </head>
 <body>
 
 <div class="container">
   <div class="top-bar">
-    <a href="index.html" class="back-link">&larr; Back to Courses</a>
-    <button class="admin-toggle" onclick="toggleAdminMode()">Admin Mode: OFF</button>
+    <a href="index.html" class="back-link">&larr; Back to All Courses</a>
+    <button id="admin-btn" class="admin-toggle" onclick="toggleAdminMode()">Admin Mode: OFF</button>
   </div>
 
   <!-- TOPIC DROPDOWN LIST -->
   <div id="topics-view">
-    <h1>Kindergarten Math Topics</h1>
+    <h1>Kindergarten Math</h1>
+    <p class="subtitle">Select a topic below to view lessons, watch videos, and take quizzes.</p>
     <div id="topics-container"></div>
   </div>
 
   <!-- INDIVIDUAL LESSON VIEW -->
   <div id="lesson-view">
-    <button class="back-link" style="background:none; border:none; cursor:pointer; font-size:1rem; margin-bottom:15px;" onclick="showTopics()">&larr; Back to Topics</button>
+    <button class="back-link" onclick="showTopics()">&larr; Back to Kindergarten Topics</button>
     <h2 id="lesson-title"></h2>
     
     <!-- Basic Lesson Text -->
@@ -74,7 +335,8 @@
       </div>
       
       <div class="admin-upload-box" id="admin-uploader">
-        <strong>Admin Publisher Upload:</strong> Select an MP4/WebM video file for this lesson:<br><br>
+        <strong>Admin Publisher Upload:</strong> Choose a video file for this lesson:
+        <br>
         <input type="file" id="video-file-input" accept="video/*" onchange="handleVideoUpload(event)">
       </div>
     </div>
@@ -93,7 +355,6 @@
 </div>
 
 <script>
-// Course Data: 5 Topics, 3 Lessons each, 7 Questions per lesson
 const courseData = [
   {
     topic: "1. Counting Numbers Up to 100",
@@ -133,48 +394,6 @@ const courseData = [
           { q: "What number comes before 70?", options: ["69", "71", "60"], ans: 0 },
           { q: "Which number is eighty-two?", options: ["28", "82", "80"], ans: 1 },
           { q: "Count by tens: 70, 80, ___", options: ["90", "100", "85"], ans: 0 },
-          { q: "What comes right after 64?", options: ["63", "65", "74"], ans: 1 },
-          { q: "How many tens make 100?", options: ["5", "10", "100"], ans: 1 }
-        ]
-      }
-    ]
-  },
-  {
-    topic: "2. Basic Addition and Subtraction",
-    lessons: [
-      {
-        title: "Lesson 1: Putting Groups Together (Addition)",
-        text: "Addition means putting groups together to find the total. We use the plus sign (+). If you have 2 apples and get 1 more, 2 + 1 = 3 apples!",
-        quiz: [
-          { q: "1 + 1 = ?", options: ["1", "2", "3"], ans: 1 },
-          { q: "2 + 3 = ?", options: ["4", "5", "6"], ans: 1 },
-          { q: "What sign means to add?", options: ["-", "+", "="], ans: 1 },
-          { q: "3 dogs + 1 dog = ?", options: ["4 dogs", "2 dogs", "3 dogs"], ans: 0 },
-          { q: "4 + 0 = ?", options: ["0", "4", "5"], ans: 1 },
-          { q: "2 + 2 = ?", options: ["3", "5", "4"], ans: 2 },
-          { q: "5 + 1 = ?", options: ["6", "4", "7"], ans: 0 }
-        ]
-      },
-      {
-        title: "Lesson 2: Taking Away (Subtraction)",
-        text: "Subtraction means taking away from a group to see what is left. We use the minus sign (-). If you have 4 cookies and eat 1, 4 - 1 = 3 cookies left.",
-        quiz: [
-          { q: "3 - 1 = ?", options: ["2", "4", "1"], ans: 0 },
-          { q: "5 - 2 = ?", options: ["2", "3", "7"], ans: 1 },
-          { q: "What sign means to take away?", options: ["+", "-", "="], ans: 1 },
-          { q: "4 - 4 = ?", options: ["4", "1", "0"], ans: 2 },
-          { q: "2 - 1 = ?", options: ["1", "3", "0"], ans: 0 },
-          { q: "5 - 0 = ?", options: ["0", "5", "4"], ans: 1 },
-          { q: "4 - 2 = ?", options: ["1", "2", "3"], ans: 1 }
-        ]
-      },
-      {
-        title: "Lesson 3: Addition & Subtraction Word Stories",
-        text: "Listen for clue words! 'In all' or 'altogether' means add (+). 'Left' or 'gave away' means subtract (-).",
-        quiz: [
-          { q: "Sam has 2 red balls and 2 blue balls. How many in all?", options: ["4", "0", "2"], ans: 0 },
-          { q: "Mia had 5 grapes and ate 2. How many are left?", options: ["7", "3", "2"], ans: 1 },
-          { q: "3 birds are in a tree. 2 more fly in. How many altogether?", options: ["1", "5", "4"], ans: 1 },
  
    
   
