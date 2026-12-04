@@ -1,9 +1,9 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gem Shop</title>
+  <title>Gem Shop - Sai Prep Academy</title>
   <style>
     * {
       box-sizing: border-box;
@@ -14,34 +14,23 @@
 
     body {
       background-color: #ffffff;
-      color: #222;
-      padding: 20px 40px;
-      overflow-x: hidden;
+      color: #1e293b;
+      padding: 25px 45px;
     }
 
-    /* Full-Screen Confetti Canvas */
-    #confetti-canvas {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1600;
-    }
-
-    /* Top Red Error Popup */
+    /* Small Red Error Popup at Top of Screen */
     #error-popup {
       position: fixed;
       top: -80px;
       left: 50%;
       transform: translateX(-50%);
-      background-color: #e63946;
-      color: white;
-      padding: 14px 28px;
+      background-color: #ef4444;
+      color: #ffffff;
+      padding: 12px 24px;
       border-radius: 8px;
-      font-weight: bold;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      font-weight: 600;
+      font-size: 0.95rem;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
       transition: top 0.3s ease;
       z-index: 2000;
     }
@@ -50,36 +39,7 @@
       top: 20px;
     }
 
-    /* 5-Second Congratulations Overlay */
-    #congrats-overlay {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      pointer-events: none;
-      z-index: 1500;
-      transition: opacity 0.5s ease;
-    }
-
-    #congrats-overlay h1 {
-      font-size: 4.5rem;
-      color: #ffbe0b;
-      text-shadow: 3px 3px 0px #fb5607, 6px 6px 15px rgba(0, 0, 0, 0.25);
-      letter-spacing: 4px;
-      text-align: center;
-      animation: popIn 0.5s ease-out;
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.5); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-
-    /* Header (Profile on Top Right) */
+    /* Top Bar with Name and Avatar in Top Right */
     header {
       display: flex;
       justify-content: space-between;
@@ -89,9 +49,13 @@
 
     .back-link {
       text-decoration: none;
-      color: #4361ee;
-      font-weight: bold;
+      color: #2563eb;
+      font-weight: 600;
       font-size: 1rem;
+    }
+
+    .back-link:hover {
+      text-decoration: underline;
     }
 
     .user-profile {
@@ -102,298 +66,263 @@
 
     .user-name {
       font-weight: 600;
-      font-size: 1.1rem;
+      font-size: 1.05rem;
+      color: #0f172a;
     }
 
     .avatar {
-      width: 45px;
-      height: 45px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
-      background-color: #4361ee;
-      color: white;
+      background-color: #2563eb;
+      color: #ffffff;
       display: flex;
       justify-content: center;
       align-items: center;
       font-weight: bold;
-      font-size: 1.2rem;
+      font-size: 1.15rem;
     }
 
-    /* Balance Box (Middle-to-Right) */
+    /* Big Balance Box (Middle-to-Right Side) */
     .balance-wrapper {
       display: flex;
       justify-content: flex-end;
-      padding-right: 10%;
-      margin-bottom: 50px;
+      padding-right: 12%;
+      margin-bottom: 45px;
     }
 
     .balance-box {
       width: 380px;
-      background: #f8f9fa;
-      border: 2px solid #e9ecef;
-      border-radius: 16px;
-      padding: 25px 30px;
+      background-color: #f8fafc;
+      border: 2px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 26px 30px;
       text-align: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.04);
     }
 
-    .balance-title {
-      font-size: 1.1rem;
-      color: #6c757d;
-      margin-bottom: 8px;
+    .balance-label {
+      font-size: 0.95rem;
+      color: #64748b;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
     }
 
     .balance-amount {
       font-size: 2.5rem;
       font-weight: 800;
-      color: #3a0ca3;
+      color: #1d4ed8;
       margin-bottom: 8px;
     }
 
-    .balance-subtext {
+    .balance-left {
       font-size: 0.95rem;
-      color: #495057;
+      color: #475569;
     }
 
     /* Shop Section */
     .shop-section h2 {
-      font-size: 2rem;
-      margin-bottom: 20px;
-      border-bottom: 2px solid #f1f3f5;
+      font-size: 1.85rem;
+      color: #0f172a;
+      margin-bottom: 22px;
       padding-bottom: 10px;
+      border-bottom: 2px solid #f1f5f9;
     }
 
     .shop-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 24px;
     }
 
-    /* Subject Cards */
+    /* Subject Boxes (Structured like Homepage Boxes) */
     .subject-card {
       position: relative;
-      background: #ffffff;
-      border: 2px solid #dee2e6;
-      border-radius: 14px;
-      padding: 22px 22px 70px 22px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      background-color: #ffffff;
+      border: 2px solid #e2e8f0;
+      border-top: 4px solid #38bdf8;
+      border-radius: 12px;
+      padding: 22px 22px 72px 22px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .subject-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.07);
     }
 
     .subject-card h3 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
+      color: #0284c7;
       margin-bottom: 10px;
-      color: #1d3557;
     }
 
     .subject-card p {
       font-size: 0.95rem;
-      color: #555;
-      line-height: 1.5;
+      color: #475569;
+      line-height: 1.55;
     }
 
-    /* Bottom Right Buy Button */
+    /* Bottom Right Corner Buy Button */
     .buy-btn {
       position: absolute;
       bottom: 16px;
       right: 16px;
-      background-color: #4361ee;
-      color: white;
+      background-color: #2563eb;
+      color: #ffffff;
       border: none;
       padding: 10px 16px;
       border-radius: 8px;
-      font-weight: bold;
+      font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: background-color 0.2s ease;
     }
 
     .buy-btn:hover {
-      background-color: #3a0ca3;
+      background-color: #1d4ed8;
     }
 
-    .buy-btn.owned {
-      background-color: #2a9d8f;
+    .buy-btn.purchased {
+      background-color: #10b981;
       cursor: default;
     }
   </style>
 </head>
 <body>
 
-  <!-- Built-In Confetti Canvas -->
-  <canvas id="confetti-canvas"></canvas>
-
-  <!-- Error Popup -->
+  <!-- Small Red Popup Box -->
   <div id="error-popup">You do not have enough gems to buy this item</div>
-
-  <!-- 5-Second Congratulations Banner -->
-  <div id="congrats-overlay">
-    <h1>CONGRATULATIONS</h1>
-  </div>
 
   <!-- Header -->
   <header>
-    <a href="index.html" class="back-link">← Back to Home</a>
+    <a href="index.html" class="back-link">← Back to Homepage</a>
     <div class="user-profile">
-      <span class="user-name" id="display-name">Student Name</span>
-      <div class="avatar" id="display-avatar">S</div>
+      <span class="user-name">Sai</span>
+      <div class="avatar">S</div>
     </div>
   </header>
 
-  <!-- Balance Box -->
+  <!-- Gem Balance Box -->
   <div class="balance-wrapper">
     <div class="balance-box">
-      <div class="balance-title">Your Balance</div>
+      <div class="balance-label">Your Balance</div>
       <div class="balance-amount">💎 <span id="gem-balance">0</span> Gems</div>
-      <div class="balance-subtext">You have <strong id="gems-left">0</strong> gems left to spend</div>
+      <div class="balance-left">You have <strong id="gems-left">0</strong> gems left</div>
     </div>
   </div>
 
   <!-- Shop Section -->
   <section class="shop-section">
     <h2>Shop</h2>
-    <div class="shop-grid" id="shop-grid"></div>
+    <div class="shop-grid">
+
+      <!-- 1. Business and Economics (600 Gems) -->
+      <div class="subject-card">
+        <h3>Business and Economics</h3>
+        <p>Learn how markets work, personal finance, entrepreneurship, and global economics.</p>
+        <button class="buy-btn" id="btn-business" onclick="purchaseSubject('business', 'Business and Economics', 600, 'Learn how markets work, personal finance, entrepreneurship, and global economics.', 'business.html')">
+          Buy for 600 gems
+        </button>
+      </div>
+
+      <!-- 2. Medical Sciences (1400 Gems) -->
+      <div class="subject-card">
+        <h3>Medical Sciences</h3>
+        <p>An in-depth lesson covering nutrition, the human body, CPR, health problems, and diseases beyond basic 5th and 6th grade science.</p>
+        <button class="buy-btn" id="btn-medical" onclick="purchaseSubject('medical', 'Medical Sciences', 1400, 'An in-depth lesson covering nutrition, the human body, CPR, health problems, and diseases beyond basic 5th and 6th grade science.', 'medical.html')">
+          Buy for 1400 gems
+        </button>
+      </div>
+
+      <!-- 3. Music Theory (900 Gems) -->
+      <div class="subject-card">
+        <h3>Music Theory</h3>
+        <p>Master reading sheet music, scales, chord progressions, rhythm, and musical composition.</p>
+        <button class="buy-btn" id="btn-music" onclick="purchaseSubject('music', 'Music Theory', 900, 'Master reading sheet music, scales, chord progressions, rhythm, and musical composition.', 'music.html')">
+          Buy for 900 gems
+        </button>
+      </div>
+
+      <!-- 4. Coding and Technology (1600 Gems) -->
+      <div class="subject-card">
+        <h3>Coding and Technology</h3>
+        <p>Explore programming languages, web development, algorithms, and modern computing.</p>
+        <button class="buy-btn" id="btn-coding" onclick="purchaseSubject('coding', 'Coding and Technology', 1600, 'Explore programming languages, web development, algorithms, and modern computing.', 'coding.html')">
+          Buy for 1600 gems
+        </button>
+      </div>
+
+    </div>
   </section>
 
   <script>
-    // --- 1. BUILT-IN CONFETTI ENGINE (Runs 5 Seconds) ---
-    function startConfetti() {
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-
-      const colors = ['#ffbe0b', '#fb5607', '#ff006e', '#8338ec', '#3a86ff', '#2a9d8f'];
-      const particles = [];
-
-      for (let i = 0; i < 160; i++) {
-        particles.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height - canvas.height,
-          w: Math.random() * 10 + 6,
-          h: Math.random() * 6 + 4,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          speedY: Math.random() * 4 + 2,
-          speedX: Math.random() * 4 - 2,
-          angle: Math.random() * 360,
-          spin: Math.random() * 8 - 4
-        });
-      }
-
-      let active = true;
-      const duration = 5000;
-      const startTime = Date.now();
-
-      function animate() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-
-        particles.forEach(p => {
-          p.y += p.speedY;
-          p.x += p.speedX;
-          p.angle += p.spin;
-
-          if (p.y > canvas.height && active) {
-            p.y = -10;
-            p.x = Math.random() * canvas.width;
-          }
-
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate((p.angle * Math.PI) / 180);
-          ctx.fillStyle = p.color;
-          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
-          ctx.restore();
-        });
-
-        if (Date.now() - startTime < duration) {
-          requestAnimationFrame(animate);
-        } else {
-          active = false;
-          ctx.clearRect(0, 0, canvas.width, canvas.height);
-          canvas.style.display = 'none';
-        }
-      }
-
-      animate();
-
-      // Hide CONGRATULATIONS banner after 5 seconds
-      setTimeout(() => {
-        const overlay = document.getElementById('congrats-overlay');
-        overlay.style.opacity = '0';
-        setTimeout(() => {
-          overlay.style.display = 'none';
-        }, 500);
-      }, duration);
+    // Read user gems from localStorage
+    let userGems = parseInt(localStorage.getItem('userGems'), 10);
+    if (isNaN(userGems)) {
+      userGems = 0;
     }
 
-    // --- 2. SHOP DATA & STATE ---
-    if (localStorage.getItem('userGems') === null) {
-      localStorage.setItem('userGems', '1500');
-    }
-
-    let userGems = parseInt(localStorage.getItem('userGems'), 10) || 0;
-    let ownedSubjects = [];
+    let purchasedSubjects = [];
     try {
-      ownedSubjects = JSON.parse(localStorage.getItem('ownedSubjects')) || [];
+      purchasedSubjects = JSON.parse(localStorage.getItem('purchasedSubjects')) || [];
     } catch (e) {
-      ownedSubjects = [];
+      purchasedSubjects = [];
     }
 
-    const shopSubjects = [
-      {
-        id: 'business-economics',
-        title: 'Business and Economics',
-        price: 600,
-        description: 'Learn how markets work, personal finance, entrepreneurship, and global economics.',
-        link: 'business.html'
-      },
-      {
-        id: 'medical-sciences',
-        title: 'Medical Sciences',
-        price: 1400,
-        description: 'An in-depth look beyond basic 5th/6th grade anatomy covering nutrition, the human body, CPR, health problems, and diseases.',
-        link: 'medical.html'
-      },
-      {
-        id: 'music-theory',
-        title: 'Music Theory',
-        price: 900,
-        description: 'Master sheet music, scales, chord progressions, rhythm, and musical composition.',
-        link: 'music.html'
-      },
-      {
-        id: 'coding-technology',
-        title: 'Coding and Technology',
-        price: 1600,
-        description: 'Explore programming languages, web development, algorithms, and modern computing.',
-        link: 'coding.html'
-      },
-      {
-        id: 'subject-5',
-        title: 'World History & Culture',
-        price: 800,
-        description: 'Placeholder for your 5th subject—edit the title, price, and description in the code.',
-        link: 'history.html'
-      }
-    ];
-
-    // --- 3. UI & PURCHASE FUNCTIONS ---
-    function updateBalanceUI() {
+    function refreshShop() {
       document.getElementById('gem-balance').textContent = userGems;
       document.getElementById('gems-left').textContent = userGems;
+
+      purchasedSubjects.forEach(item => {
+        const btn = document.getElementById('btn-' + item.id);
+        if (btn) {
+          btn.textContent = 'Purchased ✓';
+          btn.classList.add('purchased');
+          btn.disabled = true;
+        }
+      });
     }
 
-    function showErrorPopup() {
+    function showNotEnoughGemsPopup() {
       const popup = document.getElementById('error-popup');
       popup.classList.add('show');
       setTimeout(() => {
         popup.classList.remove('show');
-   
+      }, 3000);
+    }
+
+    function purchaseSubject(id, title, price, description, link) {
+      // Prevent buying twice
+      if (purchasedSubjects.some(item => item.id === id)) return;
+
+      // Check balance
+      if (userGems < price) {
+        showNotEnoughGemsPopup();
+        return;
+      }
+
+      // Deduct gems & save
+      userGems -= price;
+      localStorage.setItem('userGems', userGems.toString());
+
+      // Save to purchasedSubjects so index.html displays it immediately
+      purchasedSubjects.push({ id, title, description, link });
+      localStorage.setItem('purchasedSubjects', JSON.stringify(purchasedSubjects));
+
+      refreshShop();
+    }
+
+    refreshShop();
+  </script>
+</body>
+</html>
+     
+
  
+     
 
 
   
