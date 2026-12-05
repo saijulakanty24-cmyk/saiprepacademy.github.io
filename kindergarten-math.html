@@ -628,7 +628,7 @@ document.getElementById("topics-view").style.display = "block";
 function handleVideoUpload(event) {
 const file = event.target.files[0];
 if (!file) return;
-const key = ${currentTopicIndex}-${currentLessonIndex};
+const key = currentTopicIndex + "-" + currentLessonIndex;
 const videoURL = URL.createObjectURL(file);
 uploadedVideos[key] = videoURL;
 const videoPlayer = document.getElementById("lesson-video-player");
@@ -641,7 +641,7 @@ function gradeQuiz() {
 const lesson = courseData[currentTopicIndex].lessons[currentLessonIndex];
 let score = 0;
 lesson.quiz.forEach((item, qIdx) => {
-const selected = document.querySelector(input[name="q${qIdx}"]:checked);
+const selected = document.querySelector('input[name="q' + qIdx + '"]:checked');
 if (selected && parseInt(selected.value, 10) === item.ans) {
 score++;
 }
@@ -649,7 +649,7 @@ score++;
 const total = lesson.quiz.length;
 const percent = Math.round((score / total) * 100);
 const resultEl = document.getElementById("quiz-result");
-resultEl.textContent = You scored ${score} out of ${total} (${percent}%)!;
+resultEl.textContent = "You scored " + score + " out of " + total + " (" + percent + "%)!";
 resultEl.style.color = percent >= 70 ? "#4ade80" : "#facc15";
 if (percent >= 70) {
 updateStudentProgress();
@@ -659,7 +659,7 @@ function updateStudentProgress() {
 const profileRaw = localStorage.getItem("saiPrepProfile");
 if (!profileRaw) return;
 const profile = JSON.parse(profileRaw);
-const completedKey = kmath_${currentTopicIndex}_${currentLessonIndex};
+const completedKey = "kmath_" + currentTopicIndex + "_" + currentLessonIndex;
 profile.completedLessons = profile.completedLessons || {};
 profile.completedLessons[completedKey] = true;
 const totalLessons = courseData.reduce((sum, t) => sum + t.lessons.length, 0);
