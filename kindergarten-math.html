@@ -575,7 +575,7 @@ lesson.quiz.forEach((item, qIdx) => {
 const card = document.createElement("div");
 card.className = "question-card";
 const qTitle = document.createElement("p");
-qTitle.textContent = ${qIdx + 1}. ${item.q};
+qTitle.textContent = (qIdx + 1) + ". " + item.q;
 card.appendChild(qTitle);
 item.options.forEach((opt, optIdx) => {
 const label = document.createElement("label");
