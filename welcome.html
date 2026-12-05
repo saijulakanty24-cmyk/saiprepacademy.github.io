@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Welcome to Sai Prep Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #f0f4ff 0%, #e2e8f0 100%);
+      padding: 20px;
+    }
+
+    .welcome-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 440px;
+      padding: 40px 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      text-align: center;
+    }
+
+    .welcome-card h1 {
+      font-size: 1.85rem;
+      color: #1e293b;
+      margin-bottom: 10px;
+    }
+
+    .welcome-card p {
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 28px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 18px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-group input:focus {
+      border-color: #2563eb;
+    }
+
+    .enter-btn {
+      width: 100%;
+      padding: 14px;
+      margin-top: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: #ffffff;
+      background-color: #2563eb;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .enter-btn:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="welcome-card">
+    <h1>Welcome to Sai Prep Academy</h1>
+    <p>Enter your details below to start learning and save your progress.</p>
+
+    <form id="onboardingForm">
+      <div class="input-group">
+        <label for="studentName">Your Name</label>
+        <input type="text" id="studentName" placeholder="e.g., Alex" required />
+      </div>
+
+      <div class="input-group">
+        <label for="studentGrade">Your Grade</label>
+        <input type="text" id="studentGrade" placeholder="e.g., 5th Grade or College Prep" required />
+      </div>
+
+      <button type="submit" class="enter-btn">Enter &rarr;</button>
+    </form>
+  </div>
+
+  <script>
+    // If the user already saved their profile earlier, go straight to index.html
+    const existingProfile = localStorage.getItem("saiPrepProfile");
+    if (existingProfile) {
+      window.location.replace("index.html");
+    }
+
+    // Save name, grade, and initial progress when clicking Enter (or pressing Enter key)
+    document.getElementById("onboardingForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const name = document.getElementById("studentName").value.trim();
+      const grade = document.getElementById("studentGrade").value.trim();
+
+      if (!name || !grade) return;
+
+      const userProfile = {
+        name: name,
+        grade: grade,
+        progress: {
+          math: 0,
+          ela: 0,
+          science: 0,
+          history: 0,
+          spellingVocabulary: 0
+        },
+        lastVisited: new Date().toISOString()
+      };
+
+      // Save permanently in browser storage
+      localStorage.setItem("saiPrepProfile", JSON.stringify(userProfile));
+
+      // Redirect to homepage
+      window.location.href = "index.html";
+    });
+  </script>
+
+</body>
+</html>
