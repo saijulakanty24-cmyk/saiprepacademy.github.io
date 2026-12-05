@@ -1,0 +1,1327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1st Grade Math</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: #141414;
+    color: #f3f4f6;
+    padding: 40px 20px;
+    line-height: 1.6;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .back-link {
+    text-decoration: none;
+    color: #9ca3af;
+    font-size: 0.95rem;
+    font-weight: 500;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s;
+  }
+
+  .back-link:hover {
+    color: #ffffff;
+  }
+
+  .admin-toggle {
+    background-color: #262626;
+    color: #e5e7eb;
+    border: 1px solid #3f3f46;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+
+  .admin-toggle:hover {
+    background-color: #333333;
+  }
+
+  .admin-toggle.active {
+    background-color: #d97706;
+    border-color: #f59e0b;
+    color: #ffffff;
+  }
+
+  h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: #ffffff;
+  }
+
+  .subtitle {
+    color: #9ca3af;
+    margin-bottom: 28px;
+    font-size: 1rem;
+  }
+
+  details.topic-box {
+    background-color: #1f1f1f;
+    border: 1px solid #2e2e2e;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+
+  details.topic-box:hover {
+    border-color: #454545;
+  }
+
+  summary.topic-header {
+    padding: 20px 24px;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #ffffff;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  summary.topic-header::-webkit-details-marker {
+    display: none;
+  }
+
+  summary.topic-header::after {
+    content: "\25BC";
+    font-size: 0.85rem;
+    color: #9ca3af;
+  }
+
+  details[open] summary.topic-header::after {
+    content: "\25B2";
+  }
+
+  .lesson-list {
+    padding: 12px 24px 24px;
+    border-top: 1px solid #2e2e2e;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lesson-btn {
+    text-align: left;
+    background-color: #292929;
+    border: 1px solid #3a3a3a;
+    padding: 14px 18px;
+    border-radius: 6px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #f3f4f6;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background-color 0.2s, border-color 0.2s;
+  }
+
+  .lesson-btn:hover {
+    background-color: #333333;
+    border-color: #525252;
+  }
+
+  .lesson-btn span {
+    color: #9ca3af;
+    font-size: 0.9rem;
+  }
+
+  #lesson-view {
+    display: none;
+    background-color: #1f1f1f;
+    border: 1px solid #2e2e2e;
+    padding: 32px;
+    border-radius: 10px;
+  }
+
+  .topic-badge {
+    display: inline-block;
+    margin-top: 14px;
+    padding: 4px 12px;
+    background-color: #1e3a8a;
+    color: #93c5fd;
+    border-radius: 999px;
+    font-size: 0.82rem;
+    font-weight: 600;
+  }
+
+  #lesson-title {
+    font-size: 1.65rem;
+    margin: 10px 0 22px;
+    color: #ffffff;
+  }
+
+  .section-heading {
+    font-size: 1.15rem;
+    margin-bottom: 12px;
+    color: #ffffff;
+  }
+
+  .video-section {
+    margin-bottom: 28px;
+  }
+
+  .video-placeholder {
+    background-color: #0d0d0d;
+    border: 1px solid #2e2e2e;
+    color: #71717a;
+    height: 340px;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+
+  video {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: none;
+  }
+
+  .admin-upload-box {
+    display: none;
+    margin-top: 14px;
+    padding: 16px;
+    background-color: #292218;
+    border: 1px dashed #d97706;
+    border-radius: 8px;
+    color: #fbbf24;
+    font-size: 0.95rem;
+  }
+
+  .admin-upload-box input[type="file"] {
+    margin-top: 10px;
+    color: #e5e7eb;
+  }
+
+  .lesson-section {
+    margin-bottom: 32px;
+  }
+
+  .lesson-content {
+    font-size: 1.05rem;
+    color: #e5e7eb;
+    background-color: #262626;
+    padding: 24px;
+    border-radius: 8px;
+    border-left: 4px solid #60a5fa;
+    white-space: pre-line;
+    line-height: 1.75;
+  }
+
+  .quiz-section {
+    border-top: 1px solid #2e2e2e;
+    padding-top: 28px;
+    margin-bottom: 28px;
+  }
+
+  .question-card {
+    margin-bottom: 16px;
+    padding: 18px;
+    background-color: #262626;
+    border: 1px solid #333333;
+    border-radius: 8px;
+  }
+
+  .question-card p {
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #ffffff;
+  }
+
+  .option-label {
+    display: block;
+    margin: 8px 0;
+    cursor: pointer;
+    color: #d1d5db;
+  }
+
+  .submit-quiz-btn {
+    background-color: #16a34a;
+    color: #ffffff;
+    border: none;
+    padding: 13px 26px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .submit-quiz-btn:hover {
+    background-color: #15803d;
+  }
+
+  #quiz-result {
+    margin-top: 14px;
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+
+  .lesson-footer {
+    border-top: 1px solid #2e2e2e;
+    padding-top: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .next-lesson-btn {
+    background-color: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 14px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+  }
+
+  .next-lesson-btn:hover {
+    background-color: #1d4ed8;
+  }
+
+  .topic-completed-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background-color: rgba(22, 163, 74, 0.2);
+    color: #4ade80;
+    border: 1px solid #16a34a;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-left: 10px;
+  }
+
+  .lesson-done-tag {
+    color: #4ade80 !important;
+    font-weight: 600;
+    margin-right: 8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="top-bar">
+    <a href="math.html" class="back-link">&larr; Back to All Courses</a>
+    <button id="admin-btn" class="admin-toggle" onclick="toggleAdminMode()">Admin Mode: OFF</button>
+  </div>
+
+  <div id="topics-view">
+    <h1>1st Grade Math</h1>
+    <p class="subtitle">Select a topic below to view lessons, watch video lectures, and take 10-question quizzes.</p>
+    <div id="topics-container"></div>
+  </div>
+
+  <div id="lesson-view">
+    <button class="back-link" onclick="showTopics()">&larr; Back to 1st Grade Topics</button>
+    <div><span class="topic-badge" id="lesson-topic-badge"></span></div>
+    <h2 id="lesson-title"></h2>
+
+    <div class="video-section">
+      <h3 class="section-heading">Video Lecture</h3>
+      <div class="video-placeholder" id="video-box">
+        <span id="no-video-msg">No video lecture uploaded for this lesson yet.</span>
+        <video id="lesson-video-player" controls></video>
+      </div>
+      
+      <div class="admin-upload-box" id="admin-uploader">
+        <strong>Admin Video Upload:</strong> Choose a video lecture file for this lesson:
+        <br>
+        <input type="file" id="video-file-input" accept="video/*" onchange="handleVideoUpload(event)">
+      </div>
+    </div>
+
+    <div class="lesson-section">
+      <h3 class="section-heading">Lesson Guide</h3>
+      <div id="lesson-text" class="lesson-content"></div>
+    </div>
+
+    <div class="quiz-section">
+      <h3 class="section-heading">Lesson Quiz (10 Questions)</h3>
+      <div id="quiz-questions"></div>
+      <button class="submit-quiz-btn" onclick="gradeQuiz()">Submit Quiz</button>
+      <div id="quiz-result"></div>
+    </div>
+
+    <div class="lesson-footer">
+      <button class="back-link" onclick="showTopics()">&larr; All Topics</button>
+      <button class="next-lesson-btn" id="next-lesson-btn" onclick="goToNextLesson()">Next Lesson &rarr;</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const courseData = [
+  {
+    topic: "1. Addition and Subtraction Within 20",
+    lessons: [
+      {
+        title: "Lesson 1: Counting On and Number Line Addition",
+        text: "When we add two numbers together, we are combining two groups to find the total sum. Instead of starting all the way back at 1 every single time, smart mathematicians use the Counting On strategy!\n\nHow Counting On Works:\n1. Look at the two numbers in your addition equation, such as 8 + 4.\n2. Find the BIGGER number first (8) and lock it in your head.\n3. Count forward by the smaller number (4): say '8' out loud, then count 9, 10, 11, 12! Your answer is 12.\n\nUsing a Number Line:\nYou can also use a number line from 0 to 20. Place your finger on the first number and hop to the right for each number you add. Because addition works in any order (Commutative Property), 3 + 11 gives the exact same sum as 11 + 3 = 14—so always start on the larger number to take fewer hops!",
+        quiz: [
+          { q: "Using the Counting On strategy for 9 + 3, which number should you start with in your head?", options: ["3", "9", "1"], ans: 1 },
+          { q: "Start at 11 and count on 4 more. What number do you land on?", options: ["14", "15", "16"], ans: 1 },
+          { q: "On a number line, which direction do you hop when adding?", options: ["To the right (forward)", "To the left (backward)", "Stay in place"], ans: 0 },
+          { q: "What is 12 + 5?", options: ["16", "18", "17"], ans: 2 },
+          { q: "Which equation gives the exact same sum as 4 + 13?", options: ["13 + 4", "13 - 4", "4 + 10"], ans: 0 },
+          { q: "Start at 14 and count on 3 hops: 15, 16, ___.", options: ["18", "17", "15"], ans: 1 },
+          q: "What is 7 + 6?",
+        options:,
+        ans: 2
+      },
+      {
+        q: "If you are on 15 on a number line and hop right 5 spaces, where do you land?",
+        options:,
+        ans: 1
+      },
+      {
+        q: "What is 8 + 5?",
+        options:,
+        ans: 0
+      },
+      {
+        q: "Why is starting with the bigger number helpful when counting on?",
+        options: [
+          "It makes the answer bigger",
+          "You have fewer steps to count",
+          "You cannot start with small numbers"
+        ],
+        ans: 1
+      }
+    ]
+  },
+  {
+    title: "Lesson 2: Doubles and Doubles Plus One",
+    text: "Doubles facts happen when you add a number to itself, like 4 + 4 or 7 + 7. Memorizing your doubles up to 10 + 10 makes adding fast and easy!\n\nKey Doubles Facts to Know:\n• 5 + 5 = 10 (two hands of fingers)\n• 6 + 6 = 12 (one dozen eggs)\n• 7 + 7 = 14 (two weeks of days)\n• 8 + 8 = 16 (two spider legs sets)\n• 9 + 9 = 18\n• 10 + 10 = 20\n\nDoubles Plus One (Near Doubles):\nWhen two numbers are right next to each other on the number line—like 6 + 7—you can use a double you already know! Since 6 + 6 = 12, and 7 is just 1 more than 6, simply add 1 more: 12 + 1 = 13! Similarly, for 8 + 9, think 8 + 8 = 16, plus 1 equals 17.",
+    quiz: [
+      {
+        q: "What is the doubles fact 7 + 7?",
+        options:,
+        ans: 1
+      },
+      {
+        q: "Which equation is a doubles fact?",
+        options: ["6 + 7", "8 + 8", "5 + 4"],
+        ans: 1
+      },
+      {
+        q: "If 6 + 6 = 12, how can you solve 6 + 7 using Doubles Plus One?",
+        options: ["12 + 1 = 13", "12 - 1 = 11", "12 + 2 = 14"],
+        ans: 0
+      },
+      {
+        q: "What is 9 + 9?",
+        options:,
+        ans: 2
+      },
+      {
+        q: "A spider has 8 legs. How many legs do 2 spiders have in all?",
+        options:,
+        ans: 1
+      },
+      {
+        q: "Solve 8 + 9 using Doubles Plus One:",
+        options:,
+        ans: 1
+      },
+      {
+        q: "What is 10 + 10?",
+        options:,
+        ans: 1
+      },
+      {
+        q: "Which near-double can be solved using 5 + 5 = 10?",
+        options: ["5 + 6 = 11", "5 + 8 = 13", "4 + 7 = 11"],
+        ans: 0
+      },
+      {
+        q: "What is 4 + 5?",
+        options:,
+        ans: 2
+      },
+      {
+        q: "If 9 + 9 = 18, what is 9 + 10?",
+        options:,
+        ans: 0
+      }
+    ]
+  },
+  {
+    title: "Lesson 3: Making 10 to Add Three Numbers",
+    text: "The number 10 is the most important friendly number in math! Knowing all the pairs that make 10 helps you solve harder problems quickly.\n\nPartners of 10:\n• 1 + 9 = 10\n• 2 + 8 = 10\n• 3 + 7 = 10\n• 4 + 6 = 10\n• 5 + 5 = 10\n\nAdding Three Numbers:\nSuppose you need to solve 7 + 5 + 3. You can add numbers in ANY order! Look for two numbers that make 10 first: 7 + 3 = 10. Now just add the leftover number: 10 + 5 = 15!\n\nBridging Through 10:\nYou can also break apart a number to make 10. For 8 + 5, split 5 into 2 and 3. Give 2 to the 8 to make 10 (8 + 2 = 10), then add the remaining 3 to get 13.",
+    quiz: [
+      {
+        q: "Which number pairs with 7 to make 10?",
+        options:,
+        ans: 1
+      },
+      {
+        q: "In the problem 6 + 8 + 4, which two numbers make 10 first?",
+        options: ["6 and 8", "8 and 4", "6 and 4"],
+        ans: 2
+      },
+      {
+        q: "Solve: 6 + 8 + 4 = ___",
+        options:,
+        ans: 0
+      },
+      {
+        q: "Which number pairs with 2 to make 10?",
+        options:,
+        ans: 1
+      },
+      {
+        q: "Solve: 9 + 6 + 1 = ___",
+        options:,
+        ans: 2
+      },
+      {
+        q: "To solve 8 + 5 by making 10, split 5 into 2 and ___.",
+        options:,
+        ans: 0
+      },
+      {
+        q: "What is 10 + 7?",
+        options:,
+        ans: 1
+      },
+      {
+        q: "Solve: 5 + 9 + 5 = ___",
+        options:,
+        ans: 1
+      },
+      {
+        q: "Which pair does NOT equal 10?",
+        options: ["3 + 7", "4 + 6", "3 + 8"],
+        ans: 2
+      },
+      {
+        q: "Solve: 3 + 8 + 7 = ___",
+        options:,
+        ans: 0
+      }
+    ]
+  },
+  {
+    title: "Lesson 4: Subtraction Strategies Within 20",
+    text: "Subtraction means finding the difference between two numbers or finding out how many are left after taking some away.\n\nStrategy 1: Counting Back\nWhen subtracting a small number (1, 2, or 3), start at the bigger number and count backward. For 16 - 3, say 16, then count down three steps: 15, 14, 13! So 16 - 3 = 13.\n\nStrategy 2: Think Addition (Fact Families)\nEvery subtraction problem is related to an addition problem! To solve 15 - 8, ask yourself: 8 plus WHAT equals 15? Since 8 + 7 = 15, we know 15 - 8 = 7!\n\nStrategy 3: Get Back to 10\nFor 14 - 6, subtract 4 first to land right on 10 (14 - 4 = 10), then subtract the remaining 2 (10 - 2 = 8).",
+    quiz: [
+      {
+        q: "Count back 3 from 17: 16, 15, ___.",
+        options:,
+        ans: 1
+      },
+      {
+        q: "Which addition fact helps you solve 14 - 6 = ___?",
+        options: ["6 + 8 = 14", "6 + 7 = 13", "14 + 6 = 20"],
+        ans: 0
+      },
+      {
+        q: "What is 18 - 2?",
+        options:,
+        ans: 1
+      },
+      {
+        q: "What is 15 - 8?",
+        options:,
+        ans: 2
+      },
+      {
+        q: "If 9 + 4 = 13, then 13 - 9 = ___.",
+        options:,
+        ans: 0
+      },
+      {
+        q: "What is 20 - 10?",
+        options:,
+        ans: 1
+      },
+      {
+        q: "To solve 13 - 5 by getting to 10, first do 13 - 3 = 10, then 10 - ___.",
+        options:,
+        ans: 1
+      },
+      {
+        q: "What is 16 - 9?",
+        options:,
+        ans: 0
+      },
+      {
+        q: "What is 19 - 0?",
+        options:,
+        ans: 2
+      },
+      {
+        q: "What is 12 - 7?",
+        options:,
+        ans: 2
+      }
+    ]
+  },
+  {
+    title: "Lesson 5: Solving Word Problems & Missing Numbers",
+    text: "In 1st grade, math stories ask us to figure out whether to add, subtract, or find a missing part.\n\nClue Words & Meanings:\n• In all, altogether, joined, more usually tell us to ADD.\n• Left, gave away, fewer than, how many more usually tell us to SUBTRACT or compare.\n\nMissing Addend Problems:\nSometimes the middle number is missing, like 9 + ___ = 16. You can start at 9 and count up until you reach 16 (10, 11, 12, 13, 14, 15, 16—that's 7 steps!), or subtract 16 - 9 = 7.\n\nAlways read the question twice, write an equation that matches the story, and check if your answer makes sense!",
+    quiz: [
+      {
+        q: "Maya had 14 crayons. She gave 5 to Leo. How many crayons does Maya have left?",
+        options:,
+        ans: 1
+      },
+      {
+        q: "Find the missing number: 8 + ___ = 15",
+        options:,
+        ans: 1
+      },
+      {
+        q: "There are 9 red birds and 8 blue birds in a tree. How many birds are there in all?",
+        options:,
+        ans: 0
+      },
+      {
+        q: "Find the missing number: 16 - ___ = 9",
+        options:,
+        ans: 2
+      },
+      {
+        q: "Liam collected 12 shells. Nora collected 7 shells. How many MORE shells did Liam collect?",
+        options:,
+        ans: 0
+      },
+      {
+        q: "Find the missing number: ___ + 6 = 14",
+        options:,
+        ans: 1
+      },
+      {
+        q: "A basket has 11 apples. Mom puts 6 more apples inside. How many apples now?",
+        options:,
+        ans: 2
+      },
+      {
+        q: "Which equation matches: 15 frogs were on a log. Some hopped away. Now 9 are left.",
+        options: ["15 + 9 = 24", "15 - ___ = 9", "9 - 15 = ___"],
+        ans: 1
+      },
+      {
+        q: "Solve the frog problem: 15 - ___ = 9",
+        options:,
+        ans: 0
+      },
+      {
+        q: "Sam read 6 pages on Monday, 4 pages on Tuesday, and 5 pages on Wednesday. Total pages?",
+        options:,
+        ans: 1
+      }
+    ]
+  }
+];const topic2 = {
+  topic: "2. Deeper Understanding of Ones and Tens Place",
+  lessons: [
+    {
+      title: "Lesson 1: Bundling 10 Ones into 1 Ten",
+      text: "Our number system is built on groups of ten! Imagine you have 10 loose popsicle sticks. When you wrap a rubber band around all 10 sticks, those 10 ones become 1 bundle of ten.\n\nWhy Bundles Matter:\n• 10 ones = 1 ten (10)\n• 20 ones = 2 tens (20)\n• 30 ones = 3 tens (30)\n• 50 ones = 5 tens (50)\n• 100 ones = 10 tens (100)\n\nAny two-digit number shows how many full bundles of ten you have on the left, and how many loose single ones are left over on the right. For example, 34 means 3 full bundles of ten and 4 single ones!",
+      quiz: [
+        {
+          q: "How many single ones make 1 bundle of ten?",
+          options: ["1", "10", "100"],
+          ans: 1
+        },
+        {
+          q: "If you have 4 full bundles of ten sticks and 0 loose sticks, what number is that?",
+          options: ["4", "14", "40"],
+          ans: 2
+        },
+        {
+          q: "How many tens are in the number 60?",
+          options: ["6", "60", "0"],
+          ans: 0
+        },
+        {
+          q: "30 single cubes can be traded for how many ten-rods?",
+          options: ["30", "3", "13"],
+          ans: 1
+        },
+        {
+          q: "What number is made of 7 tens and 0 ones?",
+          options: ["7", "17", "70"],
+          ans: 2
+        },
+        {
+          q: "How many tens make 100?",
+          options: ["10", "100", "5"],
+          ans: 0
+        },
+        {
+          q: "If you have 2 ten-rods and 10 single ones, how many tens do you have in all?",
+          options: ["2", "3", "12"],
+          ans: 1
+        },
+        {
+          q: "Which number has 9 tens?",
+          options: ["19", "90", "9"],
+          ans: 1
+        },
+        {
+          q: "5 tens is equal to what number?",
+          options: ["15", "50", "5"],
+          ans: 1
+        },
+        {
+          q: "How many ones are in 8 tens?",
+          options: ["8", "18", "80"],
+          ans: 2
+        }
+      ]
+    },
+    {
+      title: "Lesson 2: Reading Two-Digit Numbers & Expanded Form",
+      text: "Every digit in a two-digit number has its own special home called a Place Value:\n• The TENS place is on the LEFT.\n• The ONES place is on the RIGHT.\n\nLook at the number 58:\n• The 5 is in the tens place, so its value is 50 (5 tens).\n• The 8 is in the ones place, so its value is 8 (8 ones).\n\nExpanded Form:\nExpanded form stretches a number out to show the value of each digit added together: 58 = 50 + 8. Notice how 47 is completely different from 74! 47 has 4 tens and 7 ones (40 + 7), while 74 has 7 tens and 4 ones (70 + 4).",
+      quiz: [
+        {
+          q: "In the number 63, which digit is in the TENS place?",
+          options: ["3", "6", "60"],
+          ans: 1
+        },
+        {
+          q: "In the number 63, what is the VALUE of the 6?",
+          options: ["6", "60", "63"],
+          ans: 1
+        },
+        {
+          q: "What is the expanded form of 84?",
+          options: ["8 + 4", "80 + 4", "40 + 8"],
+          ans: 1
+        },
+        {
+          q: "Which number equals 30 + 9?",
+          options: ["93", "39", "309"],
+          ans: 1
+        },
+        {
+          q: "In the number 42, which digit is in the ONES place?",
+          options: ["4", "2", "40"],
+          ans: 1
+        },
+        {
+          q: "6 tens and 7 ones makes which number?",
+          options: ["76", "67", "13"],
+          ans: 1
+        },
+        {
+          q: "What is the value of the 5 in 95?",
+          options: ["50", "5", "90"],
+          ans: 1
+        },
+        {
+          q: "Which number has 2 in the tens place and 8 in the ones place?",
+          options: ["82", "28", "208"],
+          ans: 1
+        },
+        {
+          q: "Write 71 in expanded form:",
+          options: ["70 + 1", "10 + 7", "7 + 1"],
+          ans: 0
+        },
+        {
+          q: "How many tens and ones are in 49?",
+          options: ["9 tens and 4 ones", "4 tens and 9 ones", "40 tens and 9 ones"],
+          ans: 1
+        }
+      ]
+    },
+    {
+      title: "Lesson 3: Comparing Two-Digit Numbers (<, >, =)",
+      text: "When comparing two-digit numbers, we use three symbols:\n• > means GREATER THAN (the open alligator mouth eats the bigger number!)\n• < means LESS THAN\n• = means EQUAL TO\n\nTwo-Step Rule for Comparing:\nStep 1: ALWAYS compare the TENS place first! In 62 vs. 59, 62 has 6 tens while 59 has only 5 tens—so 62 > 59, even though 9 is bigger than 2!\nStep 2: If the tens digits are the SAME, compare the ONES place! In 43 vs. 48, both have 4 tens, so look at the ones: 3 is less than 8, so 43 < 48.",
+      quiz: [
+        {
+          q: "When comparing two-digit numbers, which place value do you look at FIRST?",
+          options: ["The ones place", "The tens place", "The bigger single digit"],
+          ans: 1
+        },
+        {
+          q: "Choose the correct symbol: 71 ___ 69",
+          options: [">", "<", "="],
+          ans: 0
+        },
+        {
+          q: "Choose the correct symbol: 34 ___ 38",
+          options: [">", "<", "="],
+          ans: 1
+        },
+        {
+          q: "Which number is GREATER: 52 or 29?",
+          options: ["29", "52", "They are equal"],
+          ans: 1
+        },
+        {
+          q: "Choose the correct symbol: 80 ___ 8 tens",
+          options: [">", "<", "="],
+          ans: 2
+        },
+        {
+          q: "Which statement is TRUE?",
+          options: ["45 > 54", "67 < 63", "82 > 79"],
+          ans: 2
+        },
+        {
+          q: "Why is 51 greater than 49?",
+          options: ["51 has more tens (5 tens vs 4 tens)", "9 is bigger than 1", "49 is an odd number"],
+          ans: 0
+        },
+        {
+          q: "Choose the correct symbol: 19 ___ 91",
+          options: [">", "<", "="],
+          ans: 1
+        },
+        {
+          q: "Which number is LESS than 64?",
+          options: ["68", "71", "59"],
+          ans: 2
+        },
+        {
+          q: "Choose the correct symbol: 40 + 6 ___ 46",
+          options: [">", "<", "="],
+          ans: 2
+        }
+      ]
+    },
+    {
+      title: "Lesson 4: 10 More, 10 Less, 1 More, 1 Less",
+      text: "Using a 120 chart helps us see how numbers change when we add or subtract 1 or 10!\n\n• 1 MORE: Move 1 step RIGHT. Only the ONES digit goes up by 1 (e.g., 1 more than 45 is 46).\n• 1 LESS: Move 1 step LEFT. Only the ONES digit goes down by 1 (e.g., 1 less than 45 is 44).\n• 10 MORE: Move 1 row DOWN. The TENS digit goes up by 1, while the ones digit stays the exact same! (e.g., 10 more than 45 is 55).\n• 10 LESS: Move 1 row UP. The TENS digit goes down by 1, while the ones digit stays the same! (e.g., 10 less than 45 is 35).",
+      quiz: [
+        {
+          q: "What is 10 MORE than 37?",
+          options: ["38", "47", "27"],
+          ans: 1
+        },
+        {
+          q: "What is 10 LESS than 64?",
+          options: ["54", "74", "63"],
+          ans: 0
+        },
+        {
+          q: "What is 1 MORE than 59?",
+          options: ["69", "58", "60"],
+          ans: 2
+        },
+        {
+          q: "What is 1 LESS than 80?",
+          options: ["70", "79", "81"],
+          ans: 1
+        },
+        {
+          q: "When you find 10 more than 23, which digit changes?",
+          options: ["The tens digit (2 becomes 3)", "The ones digit (3 becomes 4)", "Both digits change"],
+          ans: 0
+        },
+        {
+          q: "What is 10 more than 82?",
+          options: ["83", "72", "92"],
+          ans: 2
+        },
+        {
+          q: "What is 10 less than 41?",
+          options: ["31", "51", "40"],
+          ans: 0
+        },
+        {
+          q: "On a 100 chart, moving straight DOWN one box adds how much?",
+          options: ["1", "10", "5"],
+          ans: 1
+        },
+        {
+          q: "What number is 10 less than 95?",
+          options: ["85", "94", "105"],
+          ans: 0
+        },
+        {
+          q: "Start at 56. Find 10 more, then 1 more:",
+          options: ["66", "67", "57"],
+          ans: 1
+        }
+      ]
+    },
+    {
+      title: "Lesson 5: Adding Two-Digit Numbers Using Tens & Ones",
+      text: "Now we can use place value to add big two-digit numbers without counting by ones!\n\nAdding Tens to Any Number:\nSuppose we want to solve 36 + 20. Since 20 is 2 tens and 0 ones, add 2 tens to the 3 tens in 36 (30 + 20 = 50), and keep the 6 ones: 36 + 20 = 56!\n\nAdding Tens and Ones Together:\nFor 42 + 15:\n1. Add the TENS together: 40 + 10 = 50.\n2. Add the ONES together: 2 + 5 = 7.\n3. Combine them: 50 + 7 = 57!\n\nBreaking numbers into tens and ones turns big addition problems into two easy mental math steps.",
+      quiz: [
+        {
+          q: "What is 45 + 10?",
+          options: ["46", "55", "35"],
+          ans: 1
+        },
+        {
+          q: "What is 32 + 30?",
+          options: ["62", "35", "52"],
+          ans: 0
+        },
+        {
+          q: "To solve 24 + 13, first add the tens: 20 + 10 = ___.",
+          options: ["3", "30", "37"],
+          ans: 1
+        },
+        {
+          q: "What is 24 + 13?",
+          options: ["37", "31", "27"],
+          ans: 0
+        },
+        {
+          q: "What is 51 + 20?",
+          options: ["53", "71", "61"],
+          ans: 1
+        },
+        {
+          q: "Solve: 63 + 14 = ___",
+          options: ["77", "67", "87"],
+          ans: 0
+        },
+        {
+          q: "What is 40 + 50?",
+          options: ["9", "90", "80"],
+          ans: 1
+        },
+        {
+          q: "Solve: 35 + 22 = ___",
+          options: ["57", "53", "67"],
+          ans: 0
+        },
+        {
+          q: "What is 70 - 30?",
+          options: ["4", "40", "50"],
+          ans: 1
+        },
+        {
+          q: "Liam has 25 marbles and gets 20 more. How many marbles does he have now?",
+          options: ["27", "45", "55"],
+          ans: 1
+        }
+      ]
+    }
+  ]topic: "3. Measuring Lengths in Inches and Feet",
+lessons: [
+{
+title: "Lesson 1: Ordering Objects & Indirect Measurement",
+text: "Before using a ruler, we can compare and order three objects by length—from shortest to longest or longest to shortest.\n\nGolden Rule of Measuring:\nAlways line up the ends of the objects at the exact same starting line! If one pencil starts further ahead than another, your comparison won't be fair.\n\nIndirect Comparison:\nWhat if two objects can't be placed side by side—like a doorway and a desk? Use a third object (like a piece of string) to compare them! If the desk is longer than the string, and the string is longer than the chair, then the desk MUST be longer than the chair.",
+quiz: [
+{ q: "What is the most important rule when lining up objects to compare their lengths?", options: ["Line up one end at the exact same starting point", "Put the biggest one in the middle", "Measure from the middle"], ans: 0 },
+{ q: "Order from SHORTEST to LONGEST: crayon, school bus, shoe.", options: ["Crayon, shoe, school bus", "School bus, shoe, crayon", "Shoe, crayon, school bus"], ans: 0 },
+{ q: "A red ribbon is longer than a blue ribbon. The blue ribbon is longer than a green ribbon. Which ribbon is SHORTEST?", options: ["Red ribbon", "Blue ribbon", "Green ribbon"], ans: 2 },
+{ q: "Using the same ribbons, how does the red ribbon compare to the green ribbon?", options: ["Red is longer than green", "Red is shorter than green", "They are the same"], ans: 0 },
+{ q: "Which object is tallest?", options: ["A coffee mug", "A classroom door", "A backpack"], ans: 1 },
+{ q: "Pencil A is shorter than a marker. Pencil B is longer than the marker. Which pencil is LONGER?", options: ["Pencil A", "Pencil B", "Both are equal"], ans: 1 },
+{ q: "Order from LONGEST to SHORTEST: worm, snake, ant.", options: ["Ant, worm, snake", "Snake, worm, ant", "Worm, snake, ant"], ans: 1 },
+{ q: "Why can't you compare two pencils if one sticks out crookedly at the bottom?", options: ["They don't share the same starting line", "Pencils cannot be measured", "You need a scale"], ans: 0 },
+{ q: "A table is 5 hands wide. A shelf is 3 hands wide. Which is WIDER?", options: ["The shelf", "The table", "They are equal"], ans: 1 },
+{ q: "If Stick X is the same length as Stick Y, and Stick Y is shorter than Stick Z, then Stick X is ___ Stick Z.", options: ["Longer than", "Shorter than", "Equal to"], ans: 1 }
+]
+},
+{
+title: "Lesson 2: Measuring With Non-Standard Units",
+text: "We can measure the length of an object by laying smaller, same-sized units—like paperclips, cubes, or tiles—end to end along the object.\n\nThree Rules for Accurate Measuring:\n1. Start right at the very edge of the object (no hanging over!).\n2. Leave NO GAPS between your cubes or paperclips.\n3. Do NOT OVERLAP the cubes on top of each other.\n\nWhy Unit Size Matters:\nIf you measure a book with small paperclips and large blocks, it will take MORE paperclips than blocks to cover the same book because smaller units take more pieces to fill the same space.",
+quiz: [
+{ q: "Which is a mistake when measuring a pencil with paperclips?", options: ["Leaving empty spaces/gaps between paperclips", "Starting at the edge of the pencil", "Using paperclips that are all the same size"], ans: 0 },
+{ q: "Why shouldn't you overlap cubes when measuring?", options: ["It will make your count too high and inaccurate", "Cubes break easily", "You are supposed to overlap them"], ans: 0 },
+{ q: "A paintbrush is 6 cubes long. A marker is 4 cubes long. How many cubes longer is the paintbrush?", options: ["10 cubes", "2 cubes", "4 cubes"], ans: 1 },
+{ q: "If you measure a desk with small paperclips and big blocks, which unit will you need MORE of?", options: ["Small paperclips", "Big blocks", "The exact same number"], ans: 0 },
+{ q: "When measuring an eraser with tiles, where should the first tile begin?", options: ["At the very left edge of the eraser", "In the center of the eraser", "One inch before the eraser"], ans: 0 },
+{ q: "Can you mix large paperclips and tiny paperclips together to measure one book?", options: ["Yes, size doesn't matter", "No, all measuring units must be the same size", "Only for heavy books"], ans: 1 },
+{ q: "A toy car is 5 paperclips long. Two toy cars lined up end-to-end are how many paperclips long?", options: ["5", "10", "7"], ans: 1 },
+{ q: "What happens if you leave big gaps between your measuring cubes?", options: ["You will count too few cubes", "Your measurement will be exact", "Nothing changes"], ans: 0 },
+{ q: "A fork is 7 cubes long and a spoon is 7 cubes long. Their lengths are ___.", options: ["Different", "Equal", "Impossible to tell"], ans: 1 },
+{ q: "Which rule keeps non-standard measurement fair?", options: ["End-to-end with no gaps and no overlaps", "Stacking cubes upward", "Leaving spaces between each unit"], ans: 0 }
+]
+},
+{
+title: "Lesson 3: Measuring in Inches With a Ruler",
+text: "Using standard units like INCHES (in.) means everyone around the country gets the exact same measurement!\n\nHow to Read an Inch Ruler:\n• An inch is about the width of a quarter or the top part of your thumb.\n• Standard classroom rulers are 12 inches long.\n• Line up the LEFT EDGE of the object with the 0 mark on the ruler—NOT the physical wooden edge of the ruler if there is a tiny blank space before 0!\n• Look at the number directly under the other end of the object to read its length in inches.",
+quiz: [
+{ q: "Where should you line up the start of an object on a ruler?", options: ["At the 0 mark", "At the 1 mark", "At the 12 mark"], ans: 0 },
+{ q: "Which everyday item is about 1 inch wide?", options: ["A quarter coin", "A bicycle", "A bed"], ans: 0 },
+{ q: "If a crayon starts at 0 and ends at 4 on an inch ruler, how long is it?", options: ["3 inches", "4 inches", "5 inches"], ans: 1 },
+{ q: "How many inches are on a standard classroom ruler?", options: ["6 inches", "10 inches", "12 inches"], ans: 2 },
+{ q: "A sticky note starts at 0 and ends at 3. How long is it?", options: ["3 inches", "2 inches", "4 inches"], ans: 0 },
+{ q: "What is the short abbreviation for inches?", options: ["ft.", "in.", "cm."], ans: 1 },
+{ q: "Why is measuring in inches better than measuring with handprints?", options: ["Everyone's hands are different sizes, but an inch is always the same", "Inches are only for adults", "Hands cannot touch paper"], ans: 0 },
+{ q: "If an object starts at the 2-inch mark and ends at the 7-inch mark, how long is it?", options: ["7 inches", "5 inches", "9 inches"], ans: 1 },
+{ q: "Which object is best measured in inches?", options: ["A pencil", "A highway", "An airplane"], ans: 0 },
+{ q: "A leaf measures 5 inches. A twig measures 8 inches. How much longer is the twig?", options: ["13 inches", "3 inches", "4 inches"], ans: 1 }
+]
+},
+{
+title: "Lesson 4: Understanding Feet (12 Inches = 1 Foot)",
+text: "When measuring bigger things—like a bookshelf, a doorway, or how tall you are—counting dozens of single inches takes too long! Instead, we group 12 inches together into 1 FOOT (ft.).\n\nKey Measurement Facts:\n• 12 inches = 1 foot\n• A standard 12-inch ruler is 1 foot long!\n• 24 inches = 2 feet (12 + 12 = 24)\n• 36 inches = 3 feet (which is also 1 yard)\n\nChoosing Inches vs. Feet:\n• Use INCHES for small objects (erasers, books, shoes, phones).\n• Use FEET for large objects (couches, classrooms, trees, cars).",
+quiz: [
+{ q: "How many inches are equal to 1 foot?", options: ["10 inches", "12 inches", "20 inches"], ans: 1 },
+{ q: "A standard 12-inch ruler is equal to ___.", options: ["1 foot", "2 feet", "12 feet"], ans: 0 },
+{ q: "Which unit is best for measuring the height of a classroom door?", options: ["Inches", "Feet", "Paperclips"], ans: 1 },
+{ q: "Which unit is best for measuring the length of a paperclip?", options: ["Feet", "Inches", "Miles"], ans: 1 },
+{ q: "How many inches are in 2 feet?", options: ["14 inches", "20 inches", "24 inches"], ans: 2 },
+{ q: "What is the short abbreviation for feet?", options: ["in.", "ft.", "yd."], ans: 1 },
+{ q: "A rug is 5 feet long. A mat is 3 feet long. How long are they together?", options: ["2 feet", "8 feet", "15 feet"], ans: 1 },
+{ q: "Which is LONGER: 10 inches or 1 foot?", options: ["10 inches", "1 foot (12 inches)", "They are equal"], ans: 1 },
+{ q: "A bookshelf is 4 feet tall. A lamp is 2 feet tall. How much taller is the bookshelf?", options: ["2 feet", "6 feet", "4 feet"], ans: 0 },
+{ q: "Why do we use feet instead of inches to measure a swimming pool?", options: ["Feet are larger units, so it is faster to measure big things", "Inches don't work near water", "Pools are always 1 foot long"], ans: 0 }
+]
+},
+{
+title: "Lesson 5: Solving Length Word Problems",
+text: "We can add and subtract lengths in inches or feet just like regular numbers—as long as both lengths use the SAME unit!\n\nExample 1 (Putting Lengths Together):\nA green ribbon is 9 inches long and a yellow ribbon is 6 inches long. Taped end to end, their total length is 9 + 6 = 15 inches.\n\nExample 2 (Cutting or Comparing Lengths):\nA wooden board is 18 feet long. Dad cuts off 7 feet to build a shelf. How much wood is left? Subtract: 18 - 7 = 11 feet left!\n\nAlways include the unit word ('inches' or 'feet') in your answer so everyone knows what size unit you measured with.",
+quiz: [
+{ q: "A blue string is 8 inches long. A red string is 7 inches long. How long are they together?", options: ["1 inch", "15 inches", "14 inches"], ans: 1 },
+{ q: "A jump rope was 14 feet long. After cutting off 4 feet, how long is it now?", options: ["10 feet", "18 feet", "11 feet"], ans: 0 },
+{ q: "A sunflower grew 6 inches in May and 9 inches in June. How tall is it now?", options: ["3 inches", "15 inches", "16 inches"], ans: 1 },
+{ q: "A hallway is 20 feet long. Sam walked 12 feet. How many more feet to the end?", options: ["8 feet", "32 feet", "9 feet"], ans: 0 },
+{ q: "A snake is 16 inches long and a lizard is 9 inches long. How much longer is the snake?", options: ["25 inches", "7 inches", "8 inches"], ans: 1 },
+{ q: "Two 1-foot rulers placed end-to-end measure how many inches in total?", options: ["12 inches", "24 inches", "2 inches"], ans: 1 },
+{ q: "A ribbon is 19 inches long. Sara cuts it into two pieces. One piece is 10 inches. How long is the other piece?", options: ["9 inches", "29 inches", "8 inches"], ans: 0 },
+{ q: "Ben's desk is 3 feet wide. Mia's desk is 4 feet wide. If pushed together, how wide are both desks?", options: ["1 foot", "7 feet", "12 feet"], ans: 1 },
+{ q: "A puppy was 11 inches long and grew 5 inches. How long is the puppy now?", options: ["6 inches", "16 inches", "15 inches"], ans: 1 },
+{ q: "Which answer is written properly for a length problem?", options: ["12", "12 inches", "12 points"], ans: 1 }
+]
+}
+]
+}{
+    topic: "4. Telling Time to the Hour and Half-Hour",
+    lessons: [
+      {
+        title: "Lesson 1: Parts of an Analog Clock",
+        text: "An analog clock is a circular clock with numbers 1 through 12 around the edge and two moving pointers called HANDS.\n\nMeet the Two Clock Hands:\n• The HOUR HAND is the SHORT hand. It moves slowly and points to the current hour.\n• The MINUTE HAND is the LONG hand. It moves faster around the clock to count the minutes.\n\nThere are 60 minutes in 1 full hour. As the minute hand travels all the way around the circle from 12 back to 12, the hour hand moves forward by just one number!",
+        quiz: [
+          { q: "Which hand on an analog clock is the SHORT hand?", options: ["The minute hand", "The hour hand", "The second hand"], ans: 1 },
+          { q: "Which hand on an analog clock is the LONG hand?", options: ["The hour hand", "The minute hand", "The day hand"], ans: 1 },
+          { q: "What numbers are shown around the edge of a standard clock?", options: ["1 to 10", "1 to 12", "1 to 60"], ans: 1 },
+          { q: "How many minutes are in 1 full hour?", options: ["12 minutes", "30 minutes", "60 minutes"], ans: 2 },
+          { q: "When 1 hour passes, how far does the short hour hand move?", options: ["From one number to the very next number", "All the way around the clock", "Halfway around the clock"], ans: 0 },
+          { q: "Which number is at the very TOP of an analog clock?", options: ["6", "3", "12"], ans: 2 },
+          { q: "Which number is at the very BOTTOM of an analog clock?", options: ["6", "12", "9"], ans: 0 },
+          { q: "What does the long hand tell us?", options: ["The month", "The minutes", "The temperature"], ans: 1 },
+          { q: "What does the short hand tell us?", options: ["The hour", "The minutes", "The year"], ans: 0 },
+          { q: "A digital clock shows numbers like 4:00, while a clock with hands is called an ___ clock.", options: ["Analog", "Alarm", "Hourglass"], ans: 0 }
+        ]
+      },
+      {
+        title: "Lesson 2: Telling Time to the Hour (O'Clock)",
+        text: "When the long MINUTE hand points straight up at the 12, a brand-new hour is starting! We say 'o'clock' and write :00 on a digital clock.\n\nHow to Read Time to the Hour:\n1. Check the LONG minute hand: Is it pointing straight up at 12? Yes! That means :00 (o'clock).\n2. Look at where the SHORT hour hand is pointing: If it points at 3, the time is 3:00 (three o'clock).\n3. At 12:00, both the short hour hand and the long minute hand point straight up at the 12 together!",
+        quiz: [
+          { q: "When it is 5 o'clock, what number does the LONG minute hand point to?", options: ["5", "12", "6"], ans: 1 },
+          { q: "When it is 5 o'clock, what number does the SHORT hour hand point to?", options: ["12", "6", "5"], ans: 2 },
+          { q: "How do you write 'eight o'clock' in digital time?", options: ["8:30", "8:00", "12:08"], ans: 1 },
+          { q: "The short hand is on 9 and the long hand is on 12. What time is it?", options: ["12:09", "9:30", "9:00"], ans: 2 },
+          { q: "At what time do BOTH clock hands point straight up to 12?", options: ["6:00", "12:00", "12:30"], ans: 1 },
+          { q: "School starts at 8:00. Where is the minute hand?", options: ["On the 8", "On the 12", "On the 6"], ans: 1 },
+          { q: "The hour hand points to 2 and the minute hand points to 12. What time is it?", options: ["2:00", "12:02", "2:30"], ans: 0 },
+          { q: "What does ':00' mean when reading a digital clock?", options: ["Half past", "O'clock", "Quarter past"], ans: 1 },
+          { q: "If it is 4:00 now, what time will it be in 1 hour?", options: ["3:00", "4:30", "5:00"], ans: 2 },
+          { q: "Dinner is at 6:00. The hour hand points at ___ and the minute hand points at ___.", options: ["12, 6", "6, 12", "6, 6"], ans: 1 }
+        ]
+      },
+      {
+        title: "Lesson 3: Telling Time to the Half-Hour (:30)",
+        text: "Half of 60 minutes is 30 minutes. When the long minute hand travels halfway around the clock, it points straight down at the 6!\n\nHow to Read Half-Hour Times:\n1. When the LONG minute hand points straight down at 6, it is :30 (also called 'half past').\n2. Look carefully at the SHORT hour hand: Because half an hour has passed, the short hour hand sits halfway between two numbers! Always choose the number it just passed (the smaller number, except between 12 and 1 where it is 12:30).\n3. For example, if the hour hand is halfway between 4 and 5 and the minute hand is on 6, the time is 4:30 (half past 4).",
+        quiz: [
+          { q: "At a half-hour time (:30), which number does the LONG minute hand point to?", options: ["12", "3", "6"], ans: 2 },
+          { q: "How many minutes are in a half-hour?", options: ["15 minutes", "30 minutes", "60 minutes"], ans: 1 },
+          { q: "The hour hand is halfway between 7 and 8, and the minute hand is on 6. What time is it?", options: ["8:30", "7:30", "6:07"], ans: 1 },
+          { q: "Another way to say '2:30' is ___.", options: ["2 o'clock", "Half past 2", "Half past 3"], ans: 1 },
+          { q: "Where is the SHORT hour hand at 10:30?", options: ["Right on the 10", "Halfway between 10 and 11", "Right on the 6"], ans: 1 },
+          { q: "Write 'half past 9' in digital time:", options: ["9:00", "9:30", "6:09"], ans: 1 },
+          { q: "The hour hand is halfway between 12 and 1, and the minute hand is on 6. What time is it?", options: ["1:30", "12:30", "6:12"], ans: 1 },
+          { q: "If it is 3:00 now, what time will it be in half an hour?", options: ["3:30", "4:00", "2:30"], ans: 0 },
+          { q: "At 5:30, which number is at the bottom of the clock where the minute hand points?", options: ["5", "6", "12"], ans: 1 },
+          { q: "The minute hand is on 6 and the hour hand is halfway between 1 and 2. What time is it?", options: ["2:30", "1:00", "1:30"], ans: 2 }
+        ]
+      },
+      {
+        title: "Lesson 4: Matching Analog and Digital Clocks",
+        text: "We see two kinds of clocks every day:\n• Analog Clocks have round faces and moving hands.\n• Digital Clocks (on phones, ovens, and alarm clocks) show exact numbers separated by a colon, like 11:30.\n\nReading Digital Time:\n• The number BEFORE the colon (:) tells the hour.\n• The two digits AFTER the colon (:) tell the minutes.\n\nQuick Matching Guide:\n• Minute hand on 12 = :00\n• Minute hand on 6 = :30",
+        quiz: [
+          { q: "On a digital clock showing 6:30, what does the 6 tell you?", options: ["The minutes", "The hour", "The date"], ans: 1 },
+          { q: "On a digital clock showing 6:30, what does the 30 tell you?", options: ["The hour", "The minutes", "Seconds"], ans: 1 },
+          { q: "An analog clock has the short hand on 11 and the long hand on 12. Which digital clock matches?", options: ["12:11", "11:30", "11:00"], ans: 2 },
+          { q: "A digital clock reads 3:30. Where should the long minute hand be on an analog clock?", options: ["On the 3", "On the 6", "On the 12"], ans: 1 },
+          { q: "A digital clock reads 1:00. Where are the hands on an analog clock?", options: ["Short hand on 1, long hand on 12", "Short hand on 12, long hand on 1", "Both hands on 6"], ans: 0 },
+          { q: "Which digital time shows 'half past 5'?", options: ["5:00", "5:30", "6:30"], ans: 1 },
+          { q: "An analog clock has the minute hand on 6 and hour hand between 8 and 9. Digital time?", options: ["8:30", "9:30", "8:06"], ans: 0 },
+          { q: "Which clock shows 10 o'clock?", options: ["10:30", "10:00", "12:10"], ans: 1 },
+          { q: "If a digital clock changes from 4:00 to 4:30, how much time passed?", options: ["1 full hour", "Half an hour (30 minutes)", "1 minute"], ans: 1 },
+          { q: "True or False: 7:30 on a digital clock means the minute hand on an analog clock points to 6.", options: ["True", "False", "Only at night"], ans: 0 }
+        ]
+      },
+      {
+        title: "Lesson 5: Daily Schedules and Elapsed Time",
+        text: "Knowing how to tell time helps us follow our daily routine from morning until bedtime!\n\nMorning, Afternoon, and Night:\n• 7:00 AM: Waking up and eating breakfast.\n• 8:30 AM: Morning reading at school.\n• 12:00 PM: Eating lunch at noon.\n• 3:30 PM: Playing after school.\n• 8:00 PM: Getting ready for bed.\n\nFinding Elapsed Time:\n• Adding 1 hour changes the hour number by +1 while keeping the minutes the same (e.g., 1 hour after 2:30 is 3:30).\n• Adding 30 minutes (half an hour) moves from :00 to :30, or from :30 to the next :00!",
+        quiz: [
+          { q: "Soccer practice starts at 4:00 and lasts 1 hour. What time does practice end?", options: ["4:30", "5:00", "3:00"], ans: 1 },
+          { q: "Lunch starts at 11:30 and lasts 30 minutes (half an hour). What time does lunch end?", options: ["12:00", "11:00", "12:30"], ans: 0 },
+          { q: "Leo wakes up at 7:00 in the morning. Is this AM or PM?", options: ["PM", "AM", "Midnight"], ans: 1 },
+          { q: "Art class begins at 1:30 and ends 1 hour later. When does art class end?", options: ["2:00", "2:30", "3:30"], ans: 1 },
+          { q: "Recess starts at 10:00 and ends at 10:30. How long is recess?", options: ["1 hour", "30 minutes", "10 minutes"], ans: 1 },
+          { q: "Mia reads from 6:00 to 7:00 before bed. How long did she read?", options: ["30 minutes", "1 hour", "2 hours"], ans: 1 },
+          { q: "What time is 1 hour BEFORE 9:00?", options: ["10:00", "8:30", "8:00"], ans: 2 },
+          { q: "The bus arrives at 7:30. Sam is ready 30 minutes early. What time is Sam ready?", options: ["7:00", "8:00", "6:30"], ans: 0 },
+          { q: "A movie starts at 2:00 and is 2 hours long. When does the movie finish?", options: ["3:00", "4:00", "2:30"], ans: 1 },
+          { q: "Which activity usually happens at 8:00 PM?", options: ["Eating breakfast", "Going to bed", "Starting school"], ans: 1 }
+        ]
+      }
+    ]
+  },
+  {const topic5 = {
+  topic: "5. Shapes and Halves & Quarters",
+  lessons: [
+    {
+      title: "Lesson 1: Defining Attributes of 2D Shapes",
+      text: "Flat shapes are called 2D (two-dimensional) shapes. Every shape has defining attributes—rules that always make that shape what it is—and non-defining attributes like color, size, or which way it is turned.\n\nKey 2D Shapes & Defining Attributes:\n• Triangle: Closed shape with 3 straight sides and 3 vertices (corners).\n• Rectangle: Closed shape with 4 straight sides and 4 square corners (right angles). Opposite sides are equal.\n• Square: A special rectangle with 4 equal sides and 4 square corners.\n• Trapezoid: Closed shape with 4 straight sides and 1 pair of parallel sides.\n• Circle: Closed round shape with 0 straight sides and 0 vertices.",
+      quiz: [
+        {
+          q: "How many straight sides and vertices does a triangle have?",
+          options: ["3 sides and 3 vertices", "4 sides and 4 vertices", "0 sides and 0 vertices"],
+          ans: 0
+        },
+        {
+          q: "Which is a DEFINING attribute of every square?",
+          options: ["It must be blue", "It has 4 equal sides and 4 square corners", "It must be huge"],
+          ans: 1
+        },
+        {
+          q: "Which is a NON-defining attribute of a triangle?",
+          options: ["Having 3 sides", "Being painted red", "Being a closed shape"],
+          ans: 1
+        },
+        {
+          q: "How many vertices (corners) does a circle have?",
+          options: ["1", "2", "0"],
+          ans: 2
+        },
+        {
+          q: "What makes a square different from other rectangles?",
+          options: ["All 4 sides are the exact same length", "It has 3 corners", "It is curved"],
+          ans: 0
+        },
+        {
+          q: "A closed shape with 4 straight sides and 1 pair of parallel sides is a ___.",
+          options: ["Circle", "Trapezoid", "Triangle"],
+          ans: 1
+        },
+        {
+          q: "If you turn a triangle upside down, is it still a triangle?",
+          options: ["Yes, turning a shape does not change its sides or corners", "No, it becomes a square", "Only if it is green"],
+          ans: 0
+        },
+        {
+          q: "How many square corners does a rectangle have?",
+          options: ["2", "3", "4"],
+          ans: 2
+        },
+        {
+          q: "Which shape has 6 straight sides and 6 vertices?",
+          options: ["Hexagon", "Pentagon", "Square"],
+          ans: 0
+        },
+        {
+          q: "Why is an open shape with 3 lines NOT a triangle?",
+          options: ["Triangles must be completely closed shapes", "Triangles have 4 lines", "Triangles are round"],
+          ans: 0
+        }
+      ]
+    },
+    {
+      title: "Lesson 2: Exploring 3D Shapes",
+      text: "Solid objects that take up space are called 3D (three-dimensional) shapes. Instead of just flat sides, 3D shapes have flat faces, edges, and vertices (points).\n\nImportant 3D Shapes:\n• Cube: Has 6 square faces, 12 edges, and 8 vertices (like a dice or ice cube).\n• Rectangular Prism: Has 6 rectangular faces (like a cereal box or brick).\n• Cylinder: Has 2 flat circular faces on the top and bottom and a curved surface that can roll (like a soup can).\n• Cone: Has 1 flat circular face and 1 vertex point at the top (like a party hat).\n• Sphere: Completely round with 0 flat faces and 0 vertices (like a basketball).",
+      quiz: [
+        {
+          q: "Which 3D shape looks like a basketball and has 0 flat faces?",
+          options: ["Cube", "Sphere", "Cylinder"],
+          ans: 1
+        },
+        {
+          q: "How many flat square faces does a cube have?",
+          options: ["4", "6", "8"],
+          ans: 1
+        },
+        {
+          q: "Which 3D shape has 2 flat circular faces and rolls easily?",
+          options: ["Cylinder", "Cone", "Rectangular prism"],
+          ans: 0
+        },
+        {
+          q: "A party hat or ice cream cone is an example of which 3D shape?",
+          options: ["Sphere", "Cube", "Cone"],
+          ans: 2
+        },
+        {
+          q: "How many flat circular faces does a cone have?",
+          options: ["0", "1", "2"],
+          ans: 1
+        },
+        {
+          q: "A cereal box is shaped like a ___.",
+          options: ["Rectangular prism", "Sphere", "Cone"],
+          ans: 0
+        },
+        {
+          q: "Which 3D shape can both STACK flat and ROLL?",
+          options: ["Sphere", "Cylinder", "Cube"],
+          ans: 1
+        },
+        {
+          q: "What shape are the flat faces on a cube?",
+          options: ["Circles", "Triangles", "Squares"],
+          ans: 2
+        },
+        {
+          q: "Why can't you stack two spheres on top of each other?",
+          options: ["Spheres have no flat faces", "Spheres are too heavy", "Spheres have 6 faces"],
+          ans: 0
+        },
+        {
+          q: "How many vertices (corners) does a cube have?",
+          options: ["4", "6", "8"],
+          ans: 2
+        }
+      ]
+    },
+    {
+      title: "Lesson 3: Composing New 2D and 3D Shapes",
+      text: "Just like building blocks, we can put smaller shapes together—called composing shapes—to create brand-new composite shapes!\n\nComposing 2D Shapes:\n• Put 2 squares side-by-side to make a rectangle.\n• Put 2 right triangles together along their long side to make a square or rectangle.\n• Put 2 trapezoids together along their long bases to make a hexagon.\n• Put 6 equilateral triangles together in a circle to make a hexagon.\n\nComposing 3D Shapes:\n• Stack a cone on top of a cylinder to build a rocket or tower!\n• Put 2 cubes together to build a rectangular prism.",
+      quiz: [
+        {
+          q: "If you place 2 identical squares side-by-side, what new shape do you make?",
+          options: ["A circle", "A rectangle", "A triangle"],
+          ans: 1
+        },
+        {
+          q: "How many trapezoids put together make a hexagon?",
+          options: ["2 trapezoids", "3 trapezoids", "5 trapezoids"],
+          ans: 0
+        },
+        {
+          q: "What shape do you get when you put 2 cubes together end-to-end?",
+          options: ["A sphere", "A rectangular prism", "A cone"],
+          ans: 1
+        },
+        {
+          q: "How many small triangles can fit together to form a regular hexagon?",
+          options: ["2", "4", "6"],
+          ans: 2
+        },
+        {
+          q: "If you cut a square diagonally from corner to corner, what 2 shapes do you get?",
+          options: ["2 circles", "2 triangles", "2 hexagons"],
+          ans: 1
+        },
+        {
+          q: "Putting smaller shapes together to build a larger shape is called ___ shapes.",
+          options: ["Composing", "Erasing", "Weighing"],
+          ans: 0
+        },
+        {
+          q: "Which two 3D shapes can be stacked to look like a pencil or rocket?",
+          options: ["A cone on top of a cylinder", "Two spheres", "A sphere on top of a cone"],
+          ans: 0
+        },
+        {
+          q: "Can you build a large square using 4 small squares?",
+          options: ["Yes, arranged 2 on top and 2 on bottom", "No, squares cannot touch", "Only with circles"],
+          ans: 0
+        },
+        {
+          q: "If you fold a rectangle piece of paper in half, what shape do you see?",
+          options: ["A smaller rectangle (or square)", "A circle", "A sphere"],
+          ans: 0
+        },
+        {
+          q: "Which shape CANNOT be made using only straight-sided triangles?",
+          options: ["A hexagon", "A circle", "A square"],
+          ans: 1
+        }
+      ]
+    },
+    {
+      title: "Lesson 4: Partitioning Shapes Into Halves",
+      text: "When we split a shape into equal shares (parts that are the exact same size), we are partitioning the shape!\n\nWhat Are Halves?\n• When you split 1 whole shape into 2 equal parts, each part is called one half (or 1/2).\n• Both halves MUST be the exact same size to be fair! If one piece is giant and the other piece is tiny, they are unequal parts—NOT halves.\n• Two halves put back together always make 1 whole.",
+      quiz: [
+        {
+          q: "When a shape is split into 2 EQUAL shares, each share is called ___.",
+          options: ["One fourth", "One half", "One whole"],
+          ans: 1
+        },
+        {
+          q: "How many halves make 1 whole pizza?",
+          options: ["2 halves", "3 halves", "4 halves"],
+          ans: 0
+        },
+        {
+          q: "Mia cuts a sandwich into 2 pieces, but one piece is huge and one is tiny. Are they halves?",
+          options: ["Yes, because there are 2 pieces", "No, because halves must be EQUAL in size", "Yes, if it is square"],
+          ans: 1
+        },
+        {
+          q: "Which line splits a circle into 2 equal halves?",
+          options: ["A straight line right through the center", "A tiny line near the top edge", "A crooked squiggle"],
+          ans: 0
+        },
+        {
+          q: "You eat half of an apple and your friend eats the other half. How much is left?",
+          options: ["Half an apple", "None (0)", "Two apples"],
+          ans: 1
+        },
+        {
+          q: "How many equal parts do you get when you partition a rectangle into halves?",
+          options: ["2", "3", "4"],
+          ans: 0
+        },
+        {
+          q: "Which fraction symbol means 'one half'?",
+          options: ["1/4", "1/2", "2/4"],
+          ans: 1
+        },
+        {
+          q: "Can a square be split into halves vertically, horizontally, OR diagonally?",
+          options: ["Yes, all three ways make 2 equal halves", "No, only vertically", "No, squares cannot be halved"],
+          ans: 0
+        },
+        {
+          q: "If a whole brownie is cut in half, each piece is ___ than the whole brownie.",
+          options: ["Smaller", "Larger", "The exact same size"],
+          ans: 0
+        },
+        {
+          q: "Two equal halves together equal ___.",
