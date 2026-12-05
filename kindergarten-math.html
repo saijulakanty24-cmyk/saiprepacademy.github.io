@@ -580,12 +580,12 @@ card.appendChild(qTitle);
 item.options.forEach((opt, optIdx) => {
 const label = document.createElement("label");
 label.className = "option-label";
-label.innerHTML = <input type="radio" name="q${qIdx}" value="${optIdx}"> ${opt};
+label.innerHTML = '<input type="radio" name="q' + qIdx + '" value="' + optIdx + '"> ' + opt;
 card.appendChild(label);
 });
 quizContainer.appendChild(card);
 });
-const key = ${tIdx}-${lIdx};
+const key = tIdx + "-" + lIdx;
 const videoPlayer = document.getElementById("lesson-video-player");
 const noVideoMsg = document.getElementById("no-video-msg");
 if (uploadedVideos[key]) {
