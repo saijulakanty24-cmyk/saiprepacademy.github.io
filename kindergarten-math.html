@@ -536,7 +536,7 @@ lessonList.className = "lesson-list";
 topicObj.lessons.forEach((lesson, lIdx) => {
 const btn = document.createElement("button");
 btn.className = "lesson-btn";
-btn.innerHTML = ${lesson.title} <span>Start &rarr;</span>;
+btn.innerHTML = lesson.title + " <span>Start &rarr;</span>";
 btn.onclick = () => openLesson(tIdx, lIdx);
 lessonList.appendChild(btn);
 });
