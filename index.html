@@ -1,42 +1,19 @@
 <!DOCTYPE html>
-<a href="kindergarten-math.html" class="course-card">...</a>
-<script>
-  window.addEventListener('DOMContentLoaded', () => {
-    // 1. Automatically remove any stray top-left links before your layout starts
-    document.querySelectorAll('body > a').forEach(link => link.remove());
-
-    // 2. Find your existing "Gem Shop" button in your dashboard/sidebar and wire it up
-    document.querySelectorAll('a, div, li, button, span').forEach(el => {
-      if (el.children.length === 0 && el.textContent.trim() === 'Gem Shop') {
-        const clickable = el.closest('a, li, button') || el;
-        clickable.style.cursor = 'pointer';
-        if (clickable.tagName === 'A') {
-          clickable.setAttribute('href', 'shop.html');
-        } else {
-          clickable.onclick = () => {
-            window.location.href = 'shop.html';
-          };
-        }
-      }
-    });
-  });
-</script>
 <html lang="en">
 <head>
- <script>
-  // Redirect to welcome.html if no student profile is saved yet
-  const savedData = localStorage.getItem("saiPrepProfile");
-  if (!savedData) {
-    window.location.replace("welcome.html");
-  }
-</script>
+  <script>
+    // Redirect to welcome.html if no student profile is saved yet
+    const savedData = localStorage.getItem("saiPrepProfile");
+    if (!savedData) {
+      window.location.replace("welcome.html");
+    }
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sai Prep Academy | Homepage</title>
-  <!-- Professional Geometric & Clean Sans-Serif Fonts -->
   <link rel="preconnect" href="https://googleapis.com">
   <link rel="preconnect" href="https://gstatic.com" crossorigin>
-  <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * {
       box-sizing: border-box;
@@ -255,7 +232,7 @@
       letter-spacing: -0.01em;
     }
 
-    /* 7 Subject Boxes Grid */
+    /* Subject Boxes Grid */
     .subjects-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
@@ -301,7 +278,6 @@
       color: #38bdf8;
     }
 
-    /* Responsive layout for smaller screens */
     @media (max-width: 768px) {
       body {
         flex-direction: column;
@@ -329,7 +305,6 @@
   <aside class="sidebar">
     <div class="brand">
       <div class="logo-s" aria-label="Sai Prep Academy Lightning S Logo">
-        <!-- Custom Blue & White Lightning Bolt S Logo -->
         <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
           <path d="M32 6L14 23H26L16 42L36 24H23L32 6Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2" stroke-linejoin="round"/>
         </svg>
@@ -352,18 +327,18 @@
     <!-- Top Welcome & Status Square -->
     <header class="top-bar">
       <div class="welcome-section">
-        <h1>Welcome Sai</h1>
+        <h1 id="welcome-heading">Welcome Sai</h1>
         <p>Select a subject below to continue learning.</p>
       </div>
 
       <div class="status-square">
         <div class="status-details">
           <span class="date-text" id="current-date">Loading date...</span>
-          <span class="gems-badge" id="top-gems-display">&#128142; 0 Gems</span>
+          <span class="gems-badge" id="top-gems-display">💎 0 Gems</span>
         </div>
         <div class="profile-box">
-          <div class="avatar">S</div>
-          <span class="profile-name">Sai</span>
+          <div class="avatar" id="profile-avatar">S</div>
+          <span class="profile-name" id="profile-name-label">Sai</span>
         </div>
       </div>
     </header>
@@ -378,7 +353,7 @@
 
       <div class="stat-box">
         <span class="stat-label">Gems</span>
-        <span class="stat-value" id="gems-display">&#128142; 0</span>
+        <span class="stat-value" id="gems-display">💎 0</span>
         <span class="stat-subtext">Spend in Gem Shop</span>
       </div>
 
@@ -389,54 +364,101 @@
       </div>
     </section>
 
-   <!-- 7 Subject Boxes -->
-<section>
-  <h2 class="section-heading">Explore Subjects</h2>
-  <div class="subjects-grid">
-    
-    <a href="math.html" class="subject-card">
-      <div>
-        <h3>Math</h3>
-        <p>All grades, all courses, beginner to advanced, Kindergarten to College Prep.</p>
-      </div>
-      <span class="card-link">Start Math &rarr;</span>
-    </a>
+    <!-- Subject Boxes -->
+    <section>
+      <h2 class="section-heading">Explore Subjects</h2>
+      <div class="subjects-grid">
+        
+        <a href="math.html" class="subject-card">
+          <div>
+            <h3>Math</h3>
+            <p>All grades, all courses, beginner to advanced, Kindergarten to College Prep.</p>
+          </div>
+          <span class="card-link">Start Math &rarr;</span>
+        </a>
 
-    <a href="ela.html" class="subject-card">
-      <div>
-        <h3>ELA</h3>
-        <p>Intro to ELA, covers every topic from reading comprehension to writing and grammar.</p>
-      </div>
-      <span class="card-link">Start ELA &rarr;</span>
-    </a>
+        <a href="ela.html" class="subject-card">
+          <div>
+            <h3>ELA</h3>
+            <p>Intro to ELA, covers every topic from reading comprehension to writing and grammar.</p>
+          </div>
+          <span class="card-link">Start ELA &rarr;</span>
+        </a>
 
-    <a href="science.html" class="subject-card">
-      <div>
-        <h3>Science</h3>
-        <p>Explore life, earth, and physical sciences—from foundational concepts to advanced lab topics.</p>
-      </div>
-      <span class="card-link">Start Science &rarr;</span>
-    </a>
+        <a href="science.html" class="subject-card">
+          <div>
+            <h3>Science</h3>
+            <p>Explore life, earth, and physical sciences—from foundational concepts to advanced lab topics.</p>
+          </div>
+          <span class="card-link">Start Science &rarr;</span>
+<a href="history.html" class="subject-card">
+          <div>
+            <h3>History</h3>
+            <p>Journey through world civilizations, US history, and key historical events across all eras.</p>
+          </div>
+          <span class="card-link">Start History &rarr;</span>
+        </a>
 
-    <a href="history.html" class="subject-card">
-      <div>
-        <h3>History</h3>
-        <p>Journey through world civilizations, US history, and key historical events across all eras.</p>
-      </div>
-      <span class="card-link">Start History &rarr;</span>
-    </a>
+        <a href="spelling-vocabulary.html" class="subject-card">
+          <div>
+            <h3>Spelling &amp; Vocabulary</h3>
+            <p>Build word mastery, phonics, roots, and definitions from basic spelling to advanced terms.</p>
+          </div>
+          <span class="card-link">Start Spelling &amp; Vocabulary &rarr;</span>
+        </a>
 
-    <a href="spelling-vocabulary.html" class="subject-card">
-      <div>
-        <h3>Spelling &amp; Vocabulary</h3>
-        <p>Build word mastery, phonics, roots, and definitions from basic spelling to advanced terms.</p>
       </div>
-      <span class="card-link">Start Spelling &amp; Vocabulary &rarr;</span>
-    </a>
+    </section>
 
-  </div>
-</section>
-    
+  </main>
+
+  <script>
+    window.addEventListener("DOMContentLoaded", function() {
+      // Remove any stray top-level links if present
+      document.querySelectorAll("body > a").forEach(function(link) { link.remove(); });
+
+      // Display today's date
+      const dateEl = document.getElementById("current-date");
+      if (dateEl) {
+        dateEl.textContent = new Date().toLocaleDateString("en-US", {
+          weekday: "long",
+          month: "short",
+          day: "numeric",
+          year: "numeric"
+        });
+      }
+
+      // Load student profile stats (Points, Accuracy, Gems, Name)
+      const profileRaw = localStorage.getItem("saiPrepProfile");
+      if (!profileRaw) return;
+
+      const profile = JSON.parse(profileRaw);
+      const studentName = profile.name || "Student";
+      const points = profile.points || 0;
+      const gems = profile.gems || 0;
+      const totalCorrect = profile.totalCorrect || 0;
+      const totalAnswered = profile.totalAnswered || 0;
+      const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+
+      // Update Name & Avatar
+      document.getElementById("welcome-heading").textContent = "Welcome " + studentName;
+      document.getElementById("profile-name-label").textContent = studentName;
+      document.getElementById("profile-avatar").textContent = studentName.charAt(0).toUpperCase();
+
+      // Update Points Box
+      document.getElementById("points-display").textContent = points;
+
+      // Update Gems Displays
+      document.getElementById("gems-display").textContent = "💎 " + gems;
+      document.getElementById("top-gems-display").textContent = "💎 " + gems + " Gems";
+
+      // Update Accuracy Box & Subtext
+      document.getElementById("accuracy-display").textContent = accuracy + "%";
+      document.getElementById("accuracy-detail").textContent = totalCorrect + " / " + totalAnswered + " questions correct";
+    });
+  </script>
+</body>
+</html>
   
      
     
