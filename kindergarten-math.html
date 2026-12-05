@@ -540,28 +540,67 @@ let currentTopicIndex = 0;
 let currentLessonIndex = 0;
 const uploadedVideos = {};
 function renderTopics() {
-const container = document.getElementById("topics-container");
-container.innerHTML = "";
-courseData.forEach((topicObj, tIdx) => {
-const details = document.createElement("details");
-details.className = "topic-box";
-if (tIdx === 0) details.open = true;
-const summary = document.createElement("summary");
-summary.className = "topic-header";
-summary.textContent = topicObj.topic;
-details.appendChild(summary);
-const lessonList = document.createElement("div");
-lessonList.className = "lesson-list";
-topicObj.lessons.forEach((lesson, lIdx) => {
-const btn = document.createElement("button");
-btn.className = "lesson-btn";
-btn.innerHTML = lesson.title + " <span>Start &rarr;</span>";
-btn.onclick = () => openLesson(tIdx, lIdx);
-lessonList.appendChild(btn);
-});
-details.appendChild(lessonList);
-container.appendChild(details);
-});
+  const container = document.getElementById("topics-container");
+  container.innerHTML = "";
+
+  const profile = JSON.parse(localStorage.getItem("saiPrepProfile") || "{}");
+  const completedLessons = profile.completedLessons || {};
+
+  courseData.forEach(function(topicObj, tIdx) {
+    const details = document.createElement("details");
+    details.className = "topic-box";
+    if (tIdx === 0) details.open = true;
+
+    const allLessonsDone = topicObj.lessons.every(function(_, lIdx) {
+      return completedLessons["kmath_" + tIdx + "_" + lIdx] === true;
+    });
+
+    const summary = document.createElement("summary");
+    summary.className = "topic-header";
+
+    const titleWrap = document.createElement("span");
+    titleWrap.textContent = topicObj.topic;
+
+    if (allLessonsDone) {
+      const badge = document.createElement("span");
+      badge.className = "topic-completed-badge";
+      badge.textContent = "\u2713 Completed";
+      titleWrap.appendChild(badge);
+    }
+
+    summary.appendChild(titleWrap);
+    details.appendChild(summary);
+
+    const lessonList = document.createElement("div");
+    lessonList.className = "lesson-list";
+
+    topicObj.lessons.forEach(function(lesson, lIdx) {
+      const btn = document.createElement("button");
+      btn.className = "lesson-btn";
+
+      const isLessonDone = completedLessons["kmath_" + tIdx + "_" + lIdx] === true;
+      btn.textContent = lesson.title + " ";
+
+      const rightSide = document.createElement("span");
+      if (isLessonDone) {
+        const doneMark = document.createElement("span");
+        doneMark.className = "lesson-done-tag";
+        doneMark.textContent = "\u2713 Done";
+        rightSide.appendChild(doneMark);
+      }
+
+      const startText = document.createElement("span");
+      startText.textContent = isLessonDone ? "Redo \u2192" : "Start \u2192";
+      rightSide.appendChild(startText);
+
+      btn.appendChild(rightSide);
+      btn.onclick = function() { openLesson(tIdx, lIdx); };
+      lessonList.appendChild(btn);
+    });
+
+    details.appendChild(lessonList);
+    container.appendChild(details);
+  });
 }
 function toggleAdminMode() {
 isAdminMode = !isAdminMode;
@@ -656,39 +695,68 @@ videoPlayer.src = videoURL;
 videoPlayer.style.display = "block";
 noVideoMsg.style.display = "none";
 }
-function gradeQuiz() {
-const lesson = courseData[currentTopicIndex].lessons[currentLessonIndex];
-let score = 0;
-lesson.quiz.forEach((item, qIdx) => {
-const selected = document.querySelector('input[name="q' + qIdx + '"]:checked');
-if (selected && parseInt(selected.value, 10) === item.ans) {
-score++;
+unction gradeQuiz() {
+  const lesson = courseData[currentTopicIndex].lessons[currentLessonIndex];
+  let score = 0;
+
+  lesson.quiz.forEach(function(item, qIdx) {
+    const selected = document.querySelector('input[name="q' + qIdx + '"]:checked');
+    if (selected && parseInt(selected.value, 10) === item.ans) {
+      score++;
+    }
+  });
+
+  const total = lesson.quiz.length;
+  const percent = Math.round((score / total) * 100);
+  const resultEl = document.getElementById("quiz-result");
+  resultEl.textContent = "You scored " + score + " out of " + total + " (" + percent + "%)! +" + score + " points earned!";
+  resultEl.style.color = percent >= 70 ? "#4ade80" : "#facc15";
+
+  updateStudentProgress(score, total, percent >= 70);
 }
-});
-const total = lesson.quiz.length;
-const percent = Math.round((score / total) * 100);
-const resultEl = document.getElementById("quiz-result");
-resultEl.textContent = "You scored " + score + " out of " + total + " (" + percent + "%)!";
-resultEl.style.color = percent >= 70 ? "#4ade80" : "#facc15";
-if (percent >= 70) {
-updateStudentProgress();
+
+function updateStudentProgress(earnedPoints, totalQuestions, passedLesson) {
+  const profileRaw = localStorage.getItem("saiPrepProfile");
+  if (!profileRaw) return;
+
+  const profile = JSON.parse(profileRaw);
+
+  profile.points = (profile.points || 0) + earnedPoints;
+  profile.totalCorrect = (profile.totalCorrect || 0) + earnedPoints;
+  profile.totalAnswered = (profile.totalAnswered || 0) + totalQuestions;
+  profile.accuracy = profile.totalAnswered > 0
+    ? Math.round((profile.totalCorrect / profile.totalAnswered) * 100)
+    : 0;
+
+  profile.completedLessons = profile.completedLessons || {};
+  if (passedLesson) {
+    const completedKey = "kmath_" + currentTopicIndex + "_" + currentLessonIndex;
+    profile.completedLessons[completedKey] = true;
+  }
+
+  const totalLessons = courseData.reduce(function(sum, t) { return sum + t.lessons.length; }, 0);
+  const completedCount = Object.keys(profile.completedLessons).filter(function(k) {
+    return k.startsWith("kmath_");
+  }).length;
+
+  profile.progress = profile.progress || {};
+  profile.progress.math = Math.min(100, Math.round((completedCount / totalLessons) * 100));
+  profile.lastVisited = new Date().toISOString();
+
+  localStorage.setItem("saiPrepProfile", JSON.stringify(profile));
+
+  const allStudents = JSON.parse(localStorage.getItem("saiPrepStudents") || "[]");
+  const idx = allStudents.findIndex(function(s) {
+    return s.name.toLowerCase() === profile.name.toLowerCase() &&
+           s.grade.toLowerCase() === profile.grade.toLowerCase();
+  });
+  if (idx !== -1) {
+    allStudents[idx] = profile;
+    localStorage.setItem("saiPrepStudents", JSON.stringify(allStudents));
+  }
+
+  renderTopics();
 }
-}
-function updateStudentProgress() {
-const profileRaw = localStorage.getItem("saiPrepProfile");
-if (!profileRaw) return;
-const profile = JSON.parse(profileRaw);
-const completedKey = "kmath_" + currentTopicIndex + "_" + currentLessonIndex;
-profile.completedLessons = profile.completedLessons || {};
-profile.completedLessons[completedKey] = true;
-const totalLessons = courseData.reduce((sum, t) => sum + t.lessons.length, 0);
-const completedCount = Object.keys(profile.completedLessons).filter(k => k.startsWith("kmath_")).length;
-profile.progress = profile.progress || {};
-profile.progress.math = Math.min(100, Math.round((completedCount / totalLessons) * 100));
-profile.lastVisited = new Date().toISOString();
-localStorage.setItem("saiPrepProfile", JSON.stringify(profile));
-}
-renderTopics();
 </script>
 </body>
 </html>
