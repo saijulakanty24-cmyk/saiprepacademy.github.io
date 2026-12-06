@@ -473,11 +473,28 @@
       document.getElementById("accuracy-display").textContent = accuracy + "%";
       document.getElementById("accuracy-detail").textContent = totalCorrect + " / " + totalAnswered + " questions correct";
     });
-  function logout() {
-    localStorage.clear();
+ function logout() {
+    // Only remove session data instead of localStorage.clear() so avatars stay saved
+    localStorage.removeItem('currentUser'); 
     sessionStorage.clear();
     window.location.href = 'welcome.html';
   }
+</script>
+
+<script src="avatars.js"></script>
+<script>
+  function renderDashboardAvatar() {
+    const data = getAvatarData();
+    const avatar = AVATARS[data.equipped] || AVATARS.default;
+    const container = document.getElementById('dashboard-avatar');
+    
+    if (container) {
+      container.style.background = avatar.bg;
+      container.innerHTML = avatar.svg;
+    }
+  }
+
+  document.addEventListener('DOMContentLoaded', renderDashboardAvatar);
 </script>
 </body>
 </html>
