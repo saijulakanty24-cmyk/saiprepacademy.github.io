@@ -188,6 +188,54 @@
     .buy-btn.purchased {
       background-color: #10b981;
       cursor: default;
+      .shop-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 20px;
+}
+
+.avatar-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-top: 4px solid #3b82f6;
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+.avatar-preview {
+  width: 72px;
+  height: 72px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.shop-btn {
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  align-self: flex-end;
+  margin-top: 16px;
+}
+
+.shop-btn.equip {
+  background-color: #16a34a;
+}
+
+.shop-btn.equipped {
+  background-color: #64748b;
+  cursor: default;
     }
   </style>
 </head>
@@ -256,6 +304,8 @@
       </div>
 
     </div>
+    <h2 style="margin-top: 40px; margin-bottom: 20px; font-family: sans-serif;">Avatars</h2>
+<div id="avatar-shop-grid" class="shop-grid"></div>
   </section>
 
   <script>
@@ -316,7 +366,88 @@
     }
 
     refreshShop();
-  </script>
+</script>
+
+<script src="avatars.js"></script>
+<script>
+  function handleAvatarAction(avatarId) {
+    const avatar = AVATARS[avatarId];
+    const data = getAvatarData();
+
+    if (data.owned.includes(avatarId)) {
+      // Equip an already-owned avatar
+      data.equipped = avatarId;
+      saveAvatarData(data);
+      renderAvatarShop();
+    } else {
+      // Buy a new avatar using your existing userGems variable
+      if (userGems >= avatar.price) {
+        userGems -= avatar.price;
+        localStorage.setItem('userGems', userGems.toString());
+        data.owned.push(avatarId);
+        data.equipped = avatarId;
+        saveAvatarData(data);
+        refreshShop();
+        renderAvatarShop();
+      } else {
+        // Trigger your existing popup
+        showNotEnoughGemsPopup();
+      }
+    }
+  }
+
+  function renderAvatarShop() {
+    const grid = document.getElementById('avatar-shop-grid');
+    const data = getAvatarData();
+    const shopIds = ['original', 'rare', 'legendary', 'king'];
+
+    const descriptions = {
+      original: 'The classic blue and white lightning bolt emblem.',
+      rare: 'A vibrant green lightning bolt set against a bright yellow backdrop.',
+      legendary: 'A blazing hot red bolt striking through pure black.',
+      king: 'A royal deep blue bolt outlined in gold on a dark slate background.'
+    };
+
+    grid.innerHTML = shopIds.map(id => {
+      const item = AVATARS[id];
+      const isOwned = data.owned.includes(id);
+      const isEquipped = data.equipped === id;
+
+      let btnText = `Buy for ${item.price} gems`;
+      let btnClass = 'shop-btn';
+
+      if (isEquipped) {
+        btnText = 'Equipped';
+        btnClass = 'shop-btn equipped';
+      } else if (isOwned) {
+        btnText = 'Equip';
+        btnClass = 'shop-btn equip';
+      }
+
+      return `
+        <div class="avatar-card">
+          <div>
+            <div class="avatar-preview" style="background: ${item.bg};">
+              ${item.svg}
+            </div>
+            <h3 style="margin: 0 0 8px 0; color: #0284c7;">${item.name}</h3>
+            <p style="margin: 0; color: #475569; font-size: 14px; line-height: 1.4;">
+              ${descriptions[id]}
+            </p>
+          </div>
+          <button 
+            class="${btnClass}" 
+            onclick="handleAvatarAction('${id}')"
+            ${isEquipped ? 'disabled' : ''}>
+            ${btnText}
+          </button>
+        </div>
+      `;
+    }).join('');
+  }
+
+  document.addEventListener('DOMContentLoaded', renderAvatarShop);
+</script>
 </body>
 </html>
      
