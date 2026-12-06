@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Problems - Sai Prep Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      display: flex;
+      min-height: 100vh;
+      background-color: #0b0e14;
+      color: #e2e8f0;
+    }
+
+    /* Top Popup Banner */
+    #top-popup {
+      position: fixed;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background-color: #10b981;
+      color: #06281e;
+      font-weight: 700;
+      padding: 14px 28px;
+      border-radius: 10px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+      transition: top 0.35s ease;
+      z-index: 1000;
+      font-size: 16px;
+    }
+
+    #top-popup.show {
+      top: 24px;
+    }
+
+    #top-popup.error {
+      background-color: #ef4444;
+      color: #ffffff;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 240px;
+      background-color: #111622;
+      border-right: 1px solid #1e293b;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .logo-box {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+    }
+
+    .brand-title {
+      color: #60a5fa;
+      font-weight: 700;
+      font-size: 18px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #94a3b8;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 500;
+      font-size: 15px;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: #1e293b;
+      color: #f8fafc;
+    }
+
+    .nav-links a.active {
+      background-color: #1e293b;
+      color: #60a5fa;
+      font-weight: 600;
+    }
+
+    /* Main Content */
+    .main-content {
+      flex: 1;
+      padding: 48px;
+      max-width: 800px;
+    }
+
+    h1 {
+      color: #60a5fa;
+      font-size: 32px;
+      margin-bottom: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .concern-card {
+      background-color: #151b28;
+      border: 1px solid #232d42;
+      border-radius: 12px;
+      padding: 28px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 150px;
+      background-color: #0b0e14;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 16px;
+      color: #f8fafc;
+      font-size: 16px;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    textarea:focus {
+      border-color: #60a5fa;
+    }
+
+    textarea:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .footer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+
+    .limit-text {
+      color: #94a3b8;
+      font-size: 14px;
+    }
+
+    button {
+      background-color: #2563eb;
+      color: #ffffff;
+      border: none;
+      padding: 10px 22px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    button:hover:not(:disabled) {
+      background-color: #3b82f6;
+    }
+
+    button:disabled {
+      background-color: #334155;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Notification Popup -->
+  <div id="top-popup">Your concern has been sent to the admin.</div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="logo-box">⚡</div>
+      <div class="brand-title">Sai Prep Academy</div>
+    </div>
+    <nav class="nav-links">
+      <a href="index.html">Homepage</a>
+      <a href="info.html">Help Center & Info</a>
+      <a href="report.html" class="active">Report Problems</a>
+    </nav>
+  </aside>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <h1>CONCERNS</h1>
+
+    <div class="concern-card">
+      <textarea id="concern-box" placeholder="Please address your concern"></textarea>
+      <div class="footer-row">
+        <span class="limit-text" id="remaining-text">Submissions used: 0 / 10</span>
+        <button id="submit-btn" onclick="submitConcern()">Submit (or press Enter)</button>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const MAX_SUBMISSIONS = 10;
+    const box = document.getElementById("concern-box");
+    const submitBtn = document.getElementById("submit-btn");
+    const remainingText = document.getElementById("remaining-text");
+    const popup = document.getElementById("top-popup");
+
+    function getSubmissionCount() {
+      return parseInt(localStorage.getItem("saiPrepConcernCount") || "0", 10);
+    }
+
+    function updateUI() {
+      const count = getSubmissionCount();
+      remainingText.textContent = `Submissions used: ${count} / ${MAX_SUBMISSIONS}`;
+
+      if (count >= MAX_SUBMISSIONS) {
+        box.disabled = true;
+        box.placeholder = "You have reached the maximum limit of 10 concern submissions.";
+        submitBtn.disabled = true;
+      }
+    }
+
+    function showPopup(message, isError = false) {
+      popup.textContent = message;
+      popup.className = isError ? "show error" : "show";
+      setTimeout(() => {
+        popup.className = "";
+      }, 3500);
+    }
+
+    function submitConcern() {
+      const count = getSubmissionCount();
+      if (count >= MAX_SUBMISSIONS) {
+        showPopup("Maximum limit of 10 submissions reached.", true);
+        return;
+      }
+
+      const message = box.value.trim();
+      if (!message) {
+        showPopup("Please type a concern before submitting.", true);
+        return;
+      }
+
+      // Grab student profile if available
+      const profile = JSON.parse(localStorage.getItem("saiPrepProfile") || "{}");
+      const studentName = profile.name || "Student";
+
+      // Load existing concerns for admin.html
+      const concerns = JSON.parse(localStorage.getItem("saiPrepConcerns") || "[]");
+      concerns.unshift({
+        id: Date.now(),
+        student: studentName,
+        text: message,
+        time: new Date().toLocaleString(),
+        read: false
+      });
+
+      // Save updated concerns and increment user's submission counter
+      localStorage.setItem("saiPrepConcerns", JSON.stringify(concerns));
+      localStorage.setItem("saiPrepConcernCount", (count + 1).toString());
+
+      box.value = "";
+      updateUI();
+      showPopup("Your concern has been sent to the admin.");
+    }
+
+    // Submit when pressing Enter (Shift+Enter allows a new line)
+    box.addEventListener("keydown", function (event) {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        submitConcern();
+      }
+    });
+
+    updateUI();
+  </script>
+
+</body>
+</html>
