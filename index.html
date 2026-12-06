@@ -16,6 +16,21 @@
   <link href="https://googleapis.com" rel="stylesheet">
   <style>
     * {
+      .logout-btn {
+      background-color: transparent;
+      color: #9ca3af;
+      border: 1px solid #374151;
+      border-radius: 4px;
+      padding: 2px 8px;
+      font-size: 11px;
+      margin-top: 4px;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      color: #f87171;
+      border-color: #f87171;
+    }
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -340,6 +355,7 @@
         <div class="profile-box">
           <div class="avatar" id="profile-avatar">S</div>
           <span class="profile-name" id="profile-name-label">Sai</span>
+          <button onclick="logout()" class="logout-btn">Log Out</button>
         </div>
       </div>
     </header>
@@ -457,7 +473,12 @@
       document.getElementById("accuracy-display").textContent = accuracy + "%";
       document.getElementById("accuracy-detail").textContent = totalCorrect + " / " + totalAnswered + " questions correct";
     });
-  </script>
+  function logout() {
+    localStorage.clear();
+    sessionStorage.clear();
+    window.location.href = 'welcome.html';
+  }
+</script>
 </body>
 </html>
   
