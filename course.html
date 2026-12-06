@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Courses - Sai Prep Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: #0b1120;
+      color: #f8fafc;
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation (Matches Dashboard) */
+    .sidebar {
+      width: 240px;
+      background-color: #111827;
+      border-right: 1px solid #1e293b;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+
+    .brand-icon {
+      width: 52px;
+      height: 52px;
+      background: linear-gradient(135deg, #2563eb, #38bdf8);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+    }
+
+    .brand h2 {
+      font-size: 1.1rem;
+      color: #60a5fa;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      display: block;
+      padding: 12px 16px;
+      color: #94a3b8;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .nav-links a:hover {
+      background-color: #1e293b;
+      color: #f8fafc;
+    }
+
+    .nav-links a.active {
+      background-color: #1e293b;
+      color: #60a5fa;
+      font-weight: 600;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 36px 48px;
+      max-width: 1200px;
+    }
+
+    /* Top Header & User Status */
+    .top-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 36px;
+      gap: 20px;
+    }
+
+    .page-title h1 {
+      font-size: 2.25rem;
+      color: #60a5fa;
+      margin-bottom: 8px;
+    }
+
+    .page-title p {
+      color: #94a3b8;
+      font-size: 1rem;
+    }
+
+    .user-badge {
+      background-color: #111827;
+      border: 1px solid #1e293b;
+      border-radius: 12px;
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .gem-status {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      font-weight: 600;
+    }
+
+    .avatar-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .avatar-circle {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid #3b82f6;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      margin-bottom: 4px;
+    }
+
+    .username-label {
+      font-size: 0.8rem;
+      color: #94a3b8;
+    }
+
+    /* Vertical Stack of Horizontal Subject Rows */
+    .subjects-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .subject-row {
+      background-color: #111827;
+      border: 1px solid #1e293b;
+      border-top: 4px solid #3b82f6;
+      border-radius: 14px;
+      padding: 26px 28px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+    }
+
+    .subject-header {
+      margin-bottom: 20px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #1e293b;
+    }
+
+    .subject-header h2 {
+      font-size: 1.5rem;
+      color: #60a5fa;
+    }
+
+    /* Two-Part Split inside Subject Row */
+    .subject-parts {
+      display: grid;
+      grid-template-columns: 1.6fr 1fr;
+      gap: 28px;
+    }
+
+    .subject-parts.single-part {
+      grid-template-columns: 1fr;
+    }
+
+    .course-group h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+
+    .course-group.advanced h3 {
+      color: #38bdf8;
+    }
+
+    /* Horizontal Wrapping Course Pills */
+    .course-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      list-style: none;
+    }
+
+    .course-pill {
+      background-color: #1e293b;
+      border: 1px solid #334155;
+      color: #e2e8f0;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: default;
+      user-select: none;
+    }
+
+    .course-group.advanced .course-pill {
+      background-color: rgba(37, 99, 235, 0.14);
+      border-color: rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+    }
+
+    @media (max-width: 900px) {
+      body {
+        flex-direction: column;
+      }
+      .sidebar {
+        width: 100%;
+        border-right: none;
+        border-bottom: 1px solid #1e293b;
+      }
+      .main-content {
+        padding: 24px;
+      }
+      .subject-parts {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Left Sidebar -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" width="28" height="28">
+          <path fill="#ffffff" d="M13 2L4.5 13.5h6.5L10 22l8.5-11.5h-6.5L13 2z"/>
+        </svg>
+      </div>
+      <h2>Sai Prep Academy</h2>
+    </div>
+
+    <ul class="nav-links">
+      <li><a href="index.html">Homepage</a></li>
+      <li><a href="course.html" class="active">Courses</a></li>
+      <li><a href="shop.html">Gem Shop</a></li>
+      <li><a href="progress.html">Progress</a></li>
+      <li><a href="help.html">Help Center &amp; Info</a></li>
+    </ul>
+  </aside>
+
+  <!-- Main Catalog Content -->
+  <main class="main-content">
+    <div class="top-header">
+      <div class="page-title">
+        <h1>Course Catalog</h1>
+        <p>Browse all Grade Level and Advanced courses offered at Sai Prep Academy.</p>
+      </div>
+
+      <div class="user-badge">
+        <div class="gem-status">💎 <span id="gem-count">0</span> Gems</div>
+        <div class="avatar-wrapper">
+          <div id="dashboard-avatar" class="avatar-circle"></div>
+          <span id="display-username" class="username-label">Sai</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="subjects-stack">
+
+      <!-- 1. MATH -->
+      <section class="subject-row">
+        <div class="subject-header">
+          <h2>Math</h2>
+        </div>
+        <div class="subject-parts">
+          <div class="course-group">
+            <h3>Grade Level Courses</h3>
+            <ul class="course-list">
+              <li class="course-pill">Kindergarten Prep</li>
+              <li class="course-pill">1st Grade Math</li>
+              <li class="course-pill">2nd Grade Math</li>
+              <li class="course-pill">3rd Grade Math</li>
+              <li class="course-pill">4th Grade Math</li>
+              <li class="course-pill">5th Grade Math</li>
+              <li class="course-pill">6th Grade Math</li>
+              <li class="course-pill">7th Grade Math</li>
+              <li class="course-pill">8th Grade Math</li>
+              <li class="course-pill">9th Grade Math / Algebra 1</li>
+              <li class="course-pill">10th Grade Math / Honors Geometry</li>
+              <li class="course-pill">11th Grade Math / Algebra 2</li>
+              <li class="course-pill">12th Grade Math / Pre-Calculus</li>
+              <li class="course-pill">Level 1 College</li>
+            </ul>
+          </div>
+
+          <div class="course-group advanced">
+            <h3>Advanced Courses</h3>
+            <ul class="course-list">
+              <li class="course-pill">Intro To Geometry</li>
+              <li class="course-pill">Intro To Algebra</li>
+              <li class="course-pill">Intro To Trigonometry</li>
+              <li class="course-pill">AP Calculus AB</li>
+              <li class="course-pill">AP Statistics</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. ENGLISH LANGUAGE ARTS / ELA -->
+      <section class="subject-row">
+        <div class="subject-header">
+          <h2>English Language Arts / ELA</h2>
+        </div>
+        <div class="subject-parts">
+          <div class="course-group">
+            <h3>Grade Level Courses</h3>
+            <ul class="course-list">
+              <li class="course-pill">Kindergarten Prep</li>
+              <li class="course-pill">1st Grade ELA</li>
+              <li class="course-pill">2nd Grade ELA</li>
+              <li class="course-pill">3rd Grade ELA</li>
+              <li class="course-pill">4th Grade ELA</li>
+              <li class="course-pill">5th Grade ELA</li>
+              <li class="course-pill">6th Grade ELA</li>
+              <li class="course-pill">7th Grade ELA</li>
+              <li class="course-pill">8th Grade ELA</li>
+              <li class="course-pill">9th Grade ELA</li>
+              <li class="course-pill">10th Grade ELA</li>
+              <li class="course-pill">11th Grade ELA</li>
+              <li class="course-pill">12th Grade ELA</li>
+              <li class="course-pill">Level 1 College</li>
+            </ul>
+          </div>
+
+          <div class="course-group advanced">
+            <h3>Advanced Courses</h3>
+            <ul class="course-list">
+              <li class="course-pill">AP Literature</li>
+              <li class="course-pill">English 1</li>
+              <li class="course-pill">AP English Language</li>
+              <li class="course-pill">Intro To Creative Writing</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. SCIENCE -->
+      <section class="subject-row">
+        <div class="subject-header">
+          <h2>Science</h2>
+        </div>
+        <div class="subject-parts">
+          <div class="course-group">
+            <h3>Grade Level Courses</h3>
+            <ul class="course-list">
+              <li class="course-pill">Kindergarten Prep</li>
+               <li class="course-pill">1st Grade Science</li>
+              <li class="course-pill">2nd Grade Science</li>
+              <li class="course-pill">3rd Grade Science</li>
+              <li class="course-pill">4th Grade Science</li>
+              <li class="course-pill">5th Grade Science</li>
+              <li class="course-pill">6th Grade Science</li>
+              <li class="course-pill">7th Grade Science</li>
+              <li class="course-pill">8th Grade Science</li>
+              <li class="course-pill">9th Grade Science</li>
+              <li class="course-pill">10th Grade Science</li>
+              <li class="course-pill">11th Grade Science</li>
+              <li class="course-pill">12th Grade Science</li>
+              <li class="course-pill">Level 1 College</li>
+            </ul>
+          </div>
+
+          <div class="course-group advanced">
+            <h3>Advanced Courses</h3>
+            <ul class="course-list">
+              <li class="course-pill">AP Biology</li>
+              <li class="course-pill">AP Chemistry</li>
+              <li class="course-pill">Basic Physics</li>
+              <li class="course-pill">Diseases</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. HISTORY / SOCIAL STUDIES -->
+      <section class="subject-row">
+        <div class="subject-header">
+          <h2>History / Social Studies</h2>
+        </div>
+        <div class="subject-parts">
+          <div class="course-group">
+            <h3>Grade Level Courses</h3>
+            <ul class="course-list">
+              <li class="course-pill">Kindergarten Prep</li>
+              <li class="course-pill">1st Grade History</li>
+              <li class="course-pill">2nd Grade History</li>
+              <li class="course-pill">3rd Grade History</li>
+              <li class="course-pill">4th Grade History</li>
+              <li class="course-pill">5th Grade History</li>
+              <li class="course-pill">6th Grade History</li>
+              <li class="course-pill">7th Grade History</li>
+              <li class="course-pill">8th Grade History</li>
+              <li class="course-pill">9th Grade History</li>
+              <li class="course-pill">10th Grade History</li>
+              <li class="course-pill">11th Grade History</li>
+              <li class="course-pill">12th Grade History</li>
+              <li class="course-pill">Level 1 College</li>
+            </ul>
+          </div>
+
+          <div class="course-group advanced">
+            <h3>Advanced Courses</h3>
+            <ul class="course-list">
+              <li class="course-pill">World History</li>
+              <li class="course-pill">American History</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. SPELLING & VOCABULARY -->
+      <section class="subject-row">
+        <div class="subject-header">
+          <h2>Spelling &amp; Vocabulary</h2>
+        </div>
+        <div class="subject-parts single-part">
+          <div class="course-group">
+            <h3>All Courses</h3>
+            <ul class="course-list">
+              <li class="course-pill">Basic Spelling</li>
+              <li class="course-pill">Basic Vocabulary</li>
+              <li class="course-pill">Intro To Romance Languages In Spelling</li>
+              <li class="course-pill">Moderate Spelling</li>
+              <li class="course-pill">Moderate Vocabulary</li>
+              <li class="course-pill">Advanced Spelling</li>
+              <li class="course-pill">Advanced Vocabulary</li>
+              <li class="course-pill">Origins and Roots</li>
+              <li class="course-pill">Mastering Pronunciations</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <script src="avatars.js"></script>
+  <script>
+    function loadCourseHeader() {
+      // Load equipped avatar
+      if (typeof getAvatarData === 'function' && typeof AVATARS !== 'undefined') {
+        const data = getAvatarData();
+        const avatar = AVATARS[data.equipped] || AVATARS.default;
+        const container = document.getElementById('dashboard-avatar');
+        if (container) {
+          container.style.background = avatar.bg;
+          container.innerHTML = avatar.svg;
+        }
+      }
+
+      // Load gems & username
+      const gems = localStorage.getItem('userGems') || '0';
+      const gemEl = document.getElementById('gem-count');
+      if (gemEl) gemEl.textContent = gems;
+
+      const user = localStorage.getItem('currentUser') || 'Sai';
+      const userEl = document.getElementById('display-username');
+      if (userEl) userEl.textContent = user;
+    }
+
+    document.addEventListener('DOMContentLoaded', loadCourseHeader);
+  </script>
+</body>
+</html>
