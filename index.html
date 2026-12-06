@@ -473,12 +473,17 @@
       document.getElementById("accuracy-display").textContent = accuracy + "%";
       document.getElementById("accuracy-detail").textContent = totalCorrect + " / " + totalAnswered + " questions correct";
     });
- function logout() {
-    // Only remove session data instead of localStorage.clear() so avatars stay saved
-    localStorage.removeItem('currentUser'); 
-    sessionStorage.clear();
-    window.location.href = 'welcome.html';
-  }
+function logout() {
+  // Only clear active login flags so welcome.html knows you signed out
+  localStorage.removeItem('currentUser');
+  localStorage.removeItem('username');
+  localStorage.removeItem('user');
+  localStorage.removeItem('isLoggedIn');
+  localStorage.removeItem('loggedInUser');
+  
+  sessionStorage.clear();
+  window.location.href = 'welcome.html';
+}
 </script>
 
 <script src="avatars.js"></script>
