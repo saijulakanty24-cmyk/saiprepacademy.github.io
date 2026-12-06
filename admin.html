@@ -170,21 +170,67 @@
   </style>
 </head>
 <body>
-
-  <div class="container">
+ <div class="container">
     <header>
       <div>
-        <h1>Sai Prep Academy &mdash; Student Progress</h1>
-        <p>Monitor lesson completion across all subjects</p>
+        <h1 id="admin-page-title">Sai Prep Academy &mdash; Student Progress</h1>
+        <p id="admin-page-subtitle">Monitor lesson completion across all subjects</p>
       </div>
       <div class="header-actions">
+        <!-- New Reports & Concerns Button -->
+        <button class="btn btn-outline" id="nav-reports-btn" onclick="toggleReportsView()">
+          Reports &amp; Concerns
+          <span id="sidebar-report-badge" style="background:#ef4444; color:#fff; font-size:12px; padding:2px 8px; border-radius:999px; margin-left:6px; display:none;">0</span>
+        </button>
+
         <button class="btn btn-outline" onclick="renderStudents()">Refresh Data</button>
         <button class="btn btn-danger" onclick="clearAllData()">Clear Records</button>
         <button class="btn btn-outline" onclick="logoutAdmin()">Log Out</button>
       </div>
     </header>
 
+    <!-- Existing Student Progress View -->
     <div class="table-card" id="dashboardContent"></div>
+
+    <!-- New Organized Reports & Concerns View (Hidden until clicked) -->
+    <section id="reports-section" style="display:none; background:#ffffff; border-radius:14px; padding:24px; box-shadow:0 1px 3px rgba(0,0,0,0.08);">
+      
+      <!-- Top Bar -->
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; flex-wrap:wrap; gap:12px;">
+        <h2 style="margin:0; font-size:20px; color:#0f172a;">Incoming Concerns &amp; Reports</h2>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-outline" onclick="toggleReportsView()">&larr; Back to Student Progress</button>
+          <button class="btn btn-danger" onclick="clearAllConcerns()">Clear All Reports</button>
+        </div>
+      </div>
+
+      <!-- Summary Counters -->
+      <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-bottom:20px;">
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px;">
+          <div style="color:#64748b; font-size:13px;">Total Reports</div>
+          <div id="stat-total" style="color:#0f172a; font-size:24px; font-weight:700; margin-top:4px;">0</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px;">
+          <div style="color:#64748b; font-size:13px;">Unread / Open</div>
+          <div id="stat-unread" style="color:#2563eb; font-size:24px; font-weight:700; margin-top:4px;">0</div>
+        </div>
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px;">
+          <div style="color:#64748b; font-size:13px;">Resolved</div>
+          <div id="stat-resolved" style="color:#16a34a; font-size:24px; font-weight:700; margin-top:4px;">0</div>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div style="display:flex; gap:8px; margin-bottom:18px;">
+        <button onclick="setReportFilter('all')" id="filter-all" class="btn" style="background:#2563eb; color:#fff; border:none;">All</button>
+        <button onclick="setReportFilter('unread')" id="filter-unread" class="btn btn-outline">Unread</button>
+        <button onclick="setReportFilter('resolved')" id="filter-resolved" class="btn btn-outline">Resolved</button>
+      </div>
+
+      <!-- Organized Reports List -->
+      <div id="organized-reports-list"></div>
+    </section>
+  </div>
   </div>
 
   <script>
@@ -298,6 +344,133 @@
     }
 
     renderStudents();
+    let currentReportFilter = "all";
+  let isViewingReports = false;
+
+  function toggleReportsView() {
+    isViewingReports = !isViewingReports;
+    const dashboardEl = document.getElementById("dashboardContent");
+    const reportsEl = document.getElementById("reports-section");
+    const titleEl = document.getElementById("admin-page-title");
+    const subEl = document.getElementById("admin-page-subtitle");
+    const navBtn = document.getElementById("nav-reports-btn");
+
+    if (isViewingReports) {
+      dashboardEl.style.display = "none";
+      reportsEl.style.display = "block";
+      titleEl.innerHTML = "Sai Prep Academy &mdash; Reports &amp; Concerns";
+      subEl.textContent = "Review and manage student concerns submitted from report.html";
+      navBtn.style.borderColor = "#2563eb";
+      navBtn.style.color = "#2563eb";
+      renderOrganizedReports();
+    } else {
+      dashboardEl.style.display = "block";
+      reportsEl.style.display = "none";
+      titleEl.innerHTML = "Sai Prep Academy &mdash; Student Progress";
+      subEl.textContent = "Monitor lesson completion across all subjects";
+      navBtn.style.borderColor = "";
+      navBtn.style.color = "";
+    }
+  }
+
+  function setReportFilter(filter) {
+    currentReportFilter = filter;
+    ["all", "unread", "resolved"].forEach(tab => {
+      const btn = document.getElementById(`filter-${tab}`);
+      if (tab === filter) {
+        btn.className = "btn";
+        btn.style.background = "#2563eb";
+        btn.style.color = "#ffffff";
+        btn.style.border = "none";
+      } else {
+        btn.className = "btn btn-outline";
+        btn.style.background = "";
+        btn.style.color = "";
+        btn.style.border = "";
+      }
+    });
+    renderOrganizedReports();
+  }
+
+  function renderOrganizedReports() {
+    const concerns = JSON.parse(localStorage.getItem("saiPrepConcerns") || "[]");
+    const unreadCount = concerns.filter(c => !c.read).length;
+    const resolvedCount = concerns.filter(c => c.read).length;
+
+    document.getElementById("stat-total").textContent = concerns.length;
+    document.getElementById("stat-unread").textContent = unreadCount;
+    document.getElementById("stat-resolved").textContent = resolvedCount;
+
+    const badge = document.getElementById("sidebar-report-badge");
+    badge.textContent = unreadCount;
+    badge.style.display = unreadCount > 0 ? "inline-block" : "none";
+
+    const filtered = concerns
+      .map((item, originalIndex) => ({ ...item, originalIndex }))
+      .filter(item => {
+        if (currentReportFilter === "unread") return !item.read;
+        if (currentReportFilter === "resolved") return item.read;
+        return true;
+      });
+
+    const listEl = document.getElementById("organized-reports-list");
+
+    if (filtered.length === 0) {
+      listEl.innerHTML = `
+        <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:28px; text-align:center; color:#64748b;">
+          No reports in this category yet.
+        </div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(item => `
+      <div style="background:#f8fafc; border:1px solid ${item.read ? '#e2e8f0' : '#93c5fd'}; border-left:4px solid ${item.read ? '#16a34a' : '#2563eb'}; border-radius:10px; padding:16px; margin-bottom:12px;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; flex-wrap:wrap; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="background:${item.read ? '#dcfce7' : '#dbeafe'}; color:${item.read ? '#166534' : '#1e40af'}; font-size:12px; font-weight:700; padding:2px 10px; border-radius:999px;">
+              ${item.read ? 'RESOLVED' : 'NEW'}
+            </span>
+            <strong style="color:#0f172a; font-size:15px;">${item.student}</strong>
+            <span style="color:#64748b; font-size:13px;">&bull; ${item.time}</span>
+          </div>
+          <div style="display:flex; gap:6px;">
+            <button onclick="toggleResolveConcern(${item.originalIndex})" class="btn btn-outline" style="padding:5px 10px; font-size:12px;">
+              ${item.read ? 'Reopen' : 'Mark Resolved'}
+            </button>
+            <button onclick="deleteSingleConcern(${item.originalIndex})" class="btn btn-danger" style="padding:5px 10px; font-size:12px;">
+              Delete
+            </button>
+          </div>
+        </div>
+        <p style="margin:0; color:#1e293b; font-size:15px; line-height:1.5; white-space:pre-wrap;">${item.text}</p>
+      </div>
+    `).join("");
+  }
+
+  function toggleResolveConcern(index) {
+    const concerns = JSON.parse(localStorage.getItem("saiPrepConcerns") || "[]");
+    if (concerns[index]) {
+      concerns[index].read = !concerns[index].read;
+      localStorage.setItem("saiPrepConcerns", JSON.stringify(concerns));
+      renderOrganizedReports();
+    }
+  }
+
+  function deleteSingleConcern(index) {
+    const concerns = JSON.parse(localStorage.getItem("saiPrepConcerns") || "[]");
+    concerns.splice(index, 1);
+    localStorage.setItem("saiPrepConcerns", JSON.stringify(concerns));
+    renderOrganizedReports();
+  }
+
+  function clearAllConcerns() {
+    localStorage.removeItem("saiPrepConcerns");
+    renderOrganizedReports();
+  }
+
+  // Load badge count right away & update automatically when new reports come in
+  renderOrganizedReports();
+  window.addEventListener("storage", renderOrganizedReports);
   </script>
 </body>
 </html>
