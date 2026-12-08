@@ -352,10 +352,9 @@
           <span class="date-text" id="current-date">Loading date...</span>
           <span class="gems-badge" id="top-gems-display">💎 0 Gems</span>
         </div>
-        <div class="profile-box">
-          <div id="dashboard-avatar" class="avatar-circle"></div>
-          <span class="profile-name" id="profile-name-label">Sai</span>
-          <button onclick="logout()" class="logout-btn">Log Out</button>
+        <div id="dashboard-avatar" class="avatar-circle"></div>
+<span class="profile-name" id="profile-name-label">Sai</span>
+<button type="button" onclick="logout()" class="logout-btn">Log Out</button>
         </div>
       </div>
     </header>
@@ -456,31 +455,36 @@
       const totalCorrect = profile.totalCorrect || 0;
       const totalAnswered = profile.totalAnswered || 0;
       const accuracy = totalAnswered > 0 ? Math.round((totalCorrect / totalAnswered) * 100) : 0;
+// Update Name & Avatar
+const welcomeEl = document.getElementById("welcome-heading");
+if (welcomeEl) welcomeEl.textContent = "Welcome " + studentName;
 
-      // Update Name & Avatar
-      document.getElementById("welcome-heading").textContent = "Welcome " + studentName;
-      document.getElementById("profile-name-label").textContent = studentName;
-      document.getElementById("profile-avatar").textContent = studentName.charAt(0).toUpperCase();
+const profileNameEl = document.getElementById("profile-name-label");
+if (profileNameEl) profileNameEl.textContent = studentName;
 
-      // Update Points Box
-      document.getElementById("points-display").textContent = points;
+const avatarEl = document.getElementById("dashboard-avatar");
+if (avatarEl) avatarEl.textContent = studentName.charAt(0).toUpperCase();
 
-      // Update Gems Displays
-      document.getElementById("gems-display").textContent = "💎 " + gems;
-      document.getElementById("top-gems-display").textContent = "💎 " + gems + " Gems";
+// Update Points Box
+const pointsEl = document.getElementById("points-display");
+if (pointsEl) pointsEl.textContent = points;
 
+// Update Gems Displays
+const gemsEl = document.getElementById("gems-display");
+if (gemsEl) gemsEl.textContent = "💎 " + gems;
       // Update Accuracy Box & Subtext
       document.getElementById("accuracy-display").textContent = accuracy + "%";
       document.getElementById("accuracy-detail").textContent = totalCorrect + " / " + totalAnswered + " questions correct";
     });
 function logout() {
-  // Only clear active login flags so welcome.html knows you signed out
+  // Clear all active login keys
   localStorage.removeItem('currentUser');
   localStorage.removeItem('username');
   localStorage.removeItem('user');
   localStorage.removeItem('isLoggedIn');
   localStorage.removeItem('loggedInUser');
-  
+  localStorage.removeItem('studentName');
+
   sessionStorage.clear();
   window.location.href = 'welcome.html';
 }
