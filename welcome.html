@@ -272,10 +272,10 @@
     });
 
     // If the user already saved their profile earlier, go straight to index.html
-    const existingProfile = localStorage.getItem("saiPrepProfile");
-    if (existingProfile) {
-      window.location.replace("index.html");
-    }
+    const isLoggedIn = localStorage.getItem("saiPrepLoggedIn");
+if (isLoggedIn === "true") {
+  window.location.replace("index.html");
+}
 
     // Save name, grade, and initial progress when clicking Enter
     document.getElementById("onboardingForm").addEventListener("submit", function (event) {
@@ -319,6 +319,7 @@
       // Save active session AND update the master student list
       localStorage.setItem("saiPrepProfile", JSON.stringify(userProfile));
       localStorage.setItem("saiPrepStudents", JSON.stringify(allStudents));
+      localStorage.setItem("saiPrepLoggedIn", "true");
 
       // Redirect to homepage
       window.location.href = "index.html";
