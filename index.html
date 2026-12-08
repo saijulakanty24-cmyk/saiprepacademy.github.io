@@ -477,13 +477,12 @@ if (gemsEl) gemsEl.textContent = "💎 " + gems;
       document.getElementById("accuracy-detail").textContent = totalCorrect + " / " + totalAnswered + " questions correct";
     });
 function logout() {
-  // Clear all active login keys
+  localStorage.removeItem('saiPrepProfile');
   localStorage.removeItem('currentUser');
   localStorage.removeItem('username');
   localStorage.removeItem('user');
   localStorage.removeItem('isLoggedIn');
   localStorage.removeItem('loggedInUser');
-  localStorage.removeItem('studentName');
 
   sessionStorage.clear();
   window.location.href = 'welcome.html';
