@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Science | Sai Prep Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    header {
+      background-color: #1c1c1c;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 18px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #d4d4d4;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 32px 80px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .page-header h1 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .page-header p {
+      color: #b5b5b5;
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Course Grid */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .course-card {
+      background-color: #1e1e1e;
+      border: 1px solid #2b2b2b;
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .course-card:hover {
+      background-color: #2c2c2c;
+      border-color: #555555;
+      transform: translateY(-6px);
+    }
+
+    .course-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .course-card p {
+      color: #b8b8b8;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .start-link {
+      color: #e0e0e0;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .course-card:hover .start-link {
+      color: #ffffff;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 16px 24px;
+      }
+
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Sai Prep Academy</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="course.html">Courses</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>Science</h1>
+      <p>Select a grade level or specialized science subject below to start practicing concepts, theories, and problem sets.</p>
+    </div>
+
+    <div class="course-grid">
+      <a href="#" class="course-card">
+        <div>
+          <h2>Kindergarten Prep</h2>
+          <p>Basic living things, how motion works, basic weather, and what Earth is.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>1st Grade</h2>
+          <p>Light and sound waves, plant and animal body parts, seasonal sky patterns, and basic survival traits.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>2nd Grade</h2>
+          <p>Solids and liquids, properties of materials, pollination, animal habitats, and Earth's landforms and water.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>3rd Grade</h2>
+          <p>Balanced and unbalanced forces, magnetism, life cycles, inherited traits, ecosystems, and climate patterns.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>4th Grade</h2>
+          <p>Forms of energy, wave motion, animal senses, rock layers, weathering, erosion, and natural hazards.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>5th Grade</h2>
+          <p>States of matter, chemical changes, food webs, Earth's spheres, gravity, and the sun and stars.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>6th Grade</h2>
+          <p>Cell structures, human body systems, thermal energy, plate tectonics, the water cycle, and weather forecasting.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>7th Grade</h2>
+          <p>Atoms and molecules, chemical reactions, photosynthesis, ecosystem interactions, genetics, and natural selection.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>8th Grade</h2>
+          <p>Newton's laws of motion, electricity and magnetism, light and sound waves, geologic time, and the solar system.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>9th Grade</h2>
+          <p>Earth systems, cosmology, climate change, natural resource management, and foundational physical science concepts.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>10th Grade</h2>
+          <p>Cellular biology, DNA and protein synthesis, Mendelian genetics, biological evolution, and ecological systems.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>11th Grade</h2>
+          <p>Atomic structure, periodic trends, chemical bonding, stoichiometry, states of matter, and acid-base chemistry.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>12th Grade</h2>
+          <p>Advanced mechanics, thermodynamics, electromagnetism, human anatomy, and environmental science applications.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>Level 1 College</h2>
+          <p>Introductory university-level lab methods, general biology, foundational chemistry, and quantitative scientific analysis.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>AP Biology</h2>
+          <p>Macromolecules, cellular energetics, cell communication, gene expression, evolutionary mechanisms, and ecology.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>AP Chemistry</h2>
+          <p>Intermolecular forces, chemical kinetics, thermodynamics, equilibrium, electrochemistry, and advanced stoichiometry.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>Basic Physics</h2>
+          <p>Kinematics, forces, work and energy, momentum, circular motion, waves, sound, and introductory circuits.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>Diseases</h2>
+          <p>Pathogens, infectious vs. chronic conditions, immune system responses, epidemiology, and disease prevention.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+    </div>
+  </main>
+
+</body>
+</html>
