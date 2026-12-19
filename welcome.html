@@ -1,329 +1,502 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to Sai Prep Academy</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Sai Prep Academy</title>
+<style>
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
 
-    body {
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: linear-gradient(135deg, #f0f4ff 0%, #e2e8f0 100%);
-      padding: 20px;
-      position: relative;
-    }
+  body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    position: relative;
+  }
 
-    /* Corner Admin Login Button */
-    .admin-corner-btn {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      background: rgba(255, 255, 255, 0.85);
-      color: #475569;
-      border: 1px solid #cbd5e1;
-      padding: 8px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s;
-      backdrop-filter: blur(4px);
-    }
+  .admin-login-btn {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    padding: 9px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s;
+  }
 
-    .admin-corner-btn:hover {
-      background: #ffffff;
-      color: #1e293b;
-      border-color: #94a3b8;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    }
+  .admin-login-btn:hover {
+    background: #f9fafb;
+    border-color: #9ca3af;
+  }
 
-    .welcome-card {
-      background: #ffffff;
-      width: 100%;
-      max-width: 440px;
-      padding: 40px 32px;
-      border-radius: 16px;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
-      text-align: center;
-    }
+  .auth-card {
+    background: #ffffff;
+    max-width: 420px;
+    width: 100%;
+    padding: 38px 32px;
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+    text-align: center;
+  }
 
-    .welcome-card h1 {
-      font-size: 1.85rem;
-      color: #1e293b;
-      margin-bottom: 10px;
-    }
+  .auth-card h1 {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: #111827;
+    margin-bottom: 8px;
+    line-height: 1.25;
+  }
 
-    .welcome-card p {
-      color: #64748b;
-      font-size: 0.95rem;
-      margin-bottom: 28px;
-    }
+  .auth-subtitle {
+    color: #6b7280;
+    font-size: 0.92rem;
+    margin-bottom: 22px;
+  }
 
-    .input-group {
-      text-align: left;
-      margin-bottom: 18px;
-    }
+  .auth-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    background: #f3f4f6;
+    padding: 5px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+  }
 
-    .input-group label {
-      display: block;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #334155;
-      margin-bottom: 6px;
-    }
+  .auth-tab-btn {
+    border: none;
+    background: transparent;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: #4b5563;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
 
-    .input-group input {
-      width: 100%;
-      padding: 12px 14px;
-      font-size: 1rem;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 10px;
-      outline: none;
-      transition: border-color 0.2s;
-    }
+  .auth-tab-btn.active {
+    background: #ffffff;
+    color: #1d4ed8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
 
-    .input-group input:focus {
-      border-color: #2563eb;
-    }
+  .form-group {
+    text-align: left;
+    margin-bottom: 16px;
+  }
 
-    .enter-btn {
-      width: 100%;
-      padding: 14px;
-      margin-top: 8px;
-      font-size: 1rem;
-      font-weight: 600;
-      color: #ffffff;
-      background-color: #2563eb;
-      border: none;
-      border-radius: 10px;
-      cursor: pointer;
-      transition: background-color 0.2s;
-    }
+  .form-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #374151;
+    margin-bottom: 6px;
+  }
 
-    .enter-btn:hover {
-      background-color: #1d4ed8;
-    }
+  .form-group input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
 
-    /* Admin Modal Styles */
-    .modal-overlay {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.5);
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-      z-index: 100;
-    }
+  .form-group input:focus {
+    border-color: #2563eb;
+  }
 
-    .modal-overlay.active {
-      display: flex;
-    }
+  .primary-auth-btn {
+    width: 100%;
+    background: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 4px;
+    transition: background 0.2s;
+  }
 
-    .modal-box {
-      background: #ffffff;
-      width: 100%;
-      max-width: 360px;
-      padding: 28px 24px;
-      border-radius: 14px;
-      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.15);
-      text-align: center;
-    }
+  .primary-auth-btn:hover {
+    background: #1e40af;
+  }
 
-    .modal-box h2 {
-      font-size: 1.35rem;
-      color: #1e293b;
-      margin-bottom: 8px;
-    }
+  .divider {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    color: #9ca3af;
+    font-size: 0.82rem;
+    margin: 18px 0;
+  }
 
-    .modal-box p {
-      font-size: 0.88rem;
-      color: #64748b;
-      margin-bottom: 18px;
-    }
+  .divider::before,
+  .divider::after {
+    content: "";
+    flex: 1;
+    border-bottom: 1px solid #e5e7eb;
+  }
 
-    .error-msg {
-      color: #dc2626;
-      font-size: 0.85rem;
-      margin-bottom: 12px;
-      display: none;
-    }
+  .divider span {
+    padding: 0 10px;
+  }
 
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 12px;
-    }
+  .gmail-btn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #ffffff;
+    color: #374151;
+    border: 1px solid #d1d5db;
+    padding: 11px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
 
-    .btn-secondary {
-      flex: 1;
-      padding: 11px;
-      background: #f1f5f9;
-      color: #475569;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+  .gmail-btn:hover {
+    background: #f9fafb;
+  }
 
-    .btn-secondary:hover {
-      background: #e2e8f0;
-    }
+  .forgot-link {
+    display: inline-block;
+    margin-top: 14px;
+    font-size: 0.85rem;
+    color: #2563eb;
+    text-decoration: none;
+    cursor: pointer;
+    background: none;
+    border: none;
+  }
 
-    .btn-primary {
-      flex: 1;
-      padding: 11px;
-      background: #2563eb;
-      color: #ffffff;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      cursor: pointer;
-    }
+  .forgot-link:hover {
+    text-decoration: underline;
+  }
 
-    .btn-primary:hover {
-      background: #1d4ed8;
-    }
-  </style>
+  .auth-msg {
+    font-size: 0.85rem;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(17, 24, 39, 0.55);
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+  }
+
+  .modal-overlay.active {
+    display: flex;
+  }
+
+  .modal-box {
+    background: #ffffff;
+    max-width: 360px;
+    width: 100%;
+    padding: 28px 24px;
+    border-radius: 14px;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.18);
+    position: relative;
+    text-align: center;
+  }
+
+  .modal-box h2 {
+    font-size: 1.3rem;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+
+  .modal-box p {
+    font-size: 0.88rem;
+    color: #6b7280;
+    margin-bottom: 18px;
+  }
+
+  .close-modal-btn {
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    font-size: 1.3rem;
+    color: #9ca3af;
+    cursor: pointer;
+  }
+
+  .close-modal-btn:hover {
+    color: #111827;
+  }
+
+  #adminError {
+    display: none;
+    color: #dc2626;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-top: 10px;
+  }
+</style>
 </head>
 <body>
 
-  <!-- Admin Login Button in Corner -->
-  <button type="button" class="admin-corner-btn" id="openAdminModal">Admin Login</button>
+  <button type="button" id="openAdminBtn" class="admin-login-btn">Admin Login</button>
 
-  <!-- Student Welcome Card -->
-  <div class="welcome-card">
+  <div class="auth-card">
     <h1>Welcome to Sai Prep Academy</h1>
-    <p>Enter your details below to start learning and save your progress.</p>
+    <p class="auth-subtitle">Sign in or create an account to save your progress.</p>
 
-    <form id="onboardingForm">
-      <div class="input-group">
-        <label for="studentName">Your Name</label>
-        <input type="text" id="studentName" placeholder="e.g., Alex" required />
+    <div class="auth-tabs">
+      <button type="button" id="tab-login" class="auth-tab-btn active" onclick="switchAuthTab('login')">Login</button>
+      <button type="button" id="tab-signup" class="auth-tab-btn" onclick="switchAuthTab('signup')">Sign Up</button>
+    </div>
+
+    <form id="loginForm" onsubmit="handleLogin(event)">
+      <div class="form-group">
+        <label for="login-username">Username</label>
+        <input type="text" id="login-username" placeholder="Enter your username" required>
       </div>
-
-      <div class="input-group">
-        <label for="studentGrade">Your Grade</label>
-        <input type="text" id="studentGrade" placeholder="e.g., 5th Grade or College Prep" required />
+      <div class="form-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" placeholder="Enter your password" required>
       </div>
+      <button type="submit" class="primary-auth-btn">Login &rarr;</button>
 
-      <button type="submit" class="enter-btn">Enter &rarr;</button>
+      <div class="divider"><span>OR</span></div>
+
+      <button type="button" class="gmail-btn" onclick="handleGmailLogin()">
+        <svg width="18" height="18" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        Login with Gmail
+      </button>
+
+      <div>
+        <button type="button" class="forgot-link" onclick="handleForgotPassword()">Forgot Password?</button>
+      </div>
+      <div id="login-msg" class="auth-msg"></div>
+    </form>
+
+    <form id="signupForm" style="display:none;" onsubmit="handleSignup(event)">
+      <div class="form-group">
+        <label for="signup-username">Create Username</label>
+        <input type="text" id="signup-username" placeholder="Create a username" required>
+      </div>
+      <div class="form-group">
+        <label for="signup-password">Create Password</label>
+        <input type="password" id="signup-password" placeholder="Create a password" required>
+      </div>
+      <button type="submit" class="primary-auth-btn">Sign Up &rarr;</button>
+      <div id="signup-msg" class="auth-msg"></div>
     </form>
   </div>
 
-  <!-- Admin Password Modal -->
-  <div class="modal-overlay" id="adminModal">
+  <div id="adminModal" class="modal-overlay">
     <div class="modal-box">
-      <h2>Admin Access</h2>
-      <p>Enter the admin password to view student progress.</p>
-      <div class="error-msg" id="adminError">Incorrect password. Please try again.</div>
+      <button type="button" id="closeAdminBtn" class="close-modal-btn">&times;</button>
+      <h2>Admin Login</h2>
+      <p>Enter the administrator password to continue.</p>
       <form id="adminLoginForm">
-        <div class="input-group" style="margin-bottom: 8px;">
-          <input type="password" id="adminPassword" placeholder="Enter password" required />
+        <div class="form-group">
+          <input type="password" id="adminPasswordInput" placeholder="Admin Password" required>
         </div>
-        <div class="modal-actions">
-          <button type="button" class="btn-secondary" id="closeAdminModal">Cancel</button>
-          <button type="submit" class="btn-primary">Login</button>
-        </div>
+        <button type="submit" class="primary-auth-btn">Enter Admin Panel</button>
+        <div id="adminError">Incorrect admin password.</div>
       </form>
     </div>
   </div>
-
   <script>
-    // CHANGE YOUR ADMIN PASSWORD HERE
-    const ADMIN_PASSWORD = "admin123";
+  const ADMIN_PASSWORD = "admin";
 
-    // Modal controls
-    const adminModal = document.getElementById("adminModal");
-    const openAdminBtn = document.getElementById("openAdminModal");
-    const closeAdminBtn = document.getElementById("closeAdminModal");
-    const adminPasswordInput = document.getElementById("adminPassword");
-    const adminError = document.getElementById("adminError");
+  const isLoggedIn = localStorage.getItem("saiPrepLoggedIn");
+  if (isLoggedIn === "true") {
+    window.location.replace("index.html");
+  }
 
-    openAdminBtn.addEventListener("click", () => {
-      adminModal.classList.add("active");
-      adminPasswordInput.value = "";
-      adminError.style.display = "none";
-      adminPasswordInput.focus();
-    });
+  const adminModal = document.getElementById("adminModal");
+  const openAdminBtn = document.getElementById("openAdminBtn");
+  const closeAdminBtn = document.getElementById("closeAdminBtn");
+  const adminPasswordInput = document.getElementById("adminPasswordInput");
+  const adminError = document.getElementById("adminError");
 
-    closeAdminBtn.addEventListener("click", () => {
-      adminModal.classList.remove("active");
-    });
+  openAdminBtn.addEventListener("click", () => {
+    adminError.style.display = "none";
+    adminPasswordInput.value = "";
+    adminModal.classList.add("active");
+    adminPasswordInput.focus();
+  });
 
-    // Handle Admin Login
-    document.getElementById("adminLoginForm").addEventListener("submit", function (event) {
-      event.preventDefault();
-      if (adminPasswordInput.value === ADMIN_PASSWORD) {
-        sessionStorage.setItem("saiPrepAdminAuth", "true");
-        window.location.href = "admin.html";
-      } else {
-        adminError.style.display = "block";
-      }
-    });
+  closeAdminBtn.addEventListener("click", () => {
+    adminModal.classList.remove("active");
+  });
 
-    // If the user already saved their profile earlier, go straight to index.html
-    const isLoggedIn = localStorage.getItem("saiPrepLoggedIn");
-if (isLoggedIn === "true") {
-  window.location.replace("index.html");
-}
+  document.getElementById("adminLoginForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+    if (adminPasswordInput.value === ADMIN_PASSWORD) {
+      sessionStorage.setItem("saiPrepAdminAuth", "true");
+      window.location.href = "admin.html";
+    } else {
+      adminError.style.display = "block";
+    }
+  });
 
-    // Save name, grade, and initial progress when clicking Enter
-    document.getElementById("onboardingForm").addEventListener("submit", function (event) {
-      event.preventDefault();
+  function switchAuthTab(tab) {
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+    const tabLogin = document.getElementById("tab-login");
+    const tabSignup = document.getElementById("tab-signup");
 
-      const name = document.getElementById("studentName").value.trim();
-      const grade = document.getElementById("studentGrade").value.trim();
+    document.getElementById("login-msg").textContent = "";
+    document.getElementById("signup-msg").textContent = "";
 
-      if (!name || !grade) return;
+    if (tab === "login") {
+      loginForm.style.display = "block";
+      signupForm.style.display = "none";
+      tabLogin.classList.add("active");
+      tabSignup.classList.remove("active");
+    } else {
+      loginForm.style.display = "none";
+      signupForm.style.display = "block";
+      tabSignup.classList.add("active");
+      tabLogin.classList.remove("active");
+    }
+  }
 
-      const allStudents = JSON.parse(localStorage.getItem("saiPrepStudents") || "[]");
-      const existingIndex = allStudents.findIndex(
-        (s) => s.name.toLowerCase() === name.toLowerCase() && s.grade.toLowerCase() === grade.toLowerCase()
-      );
+  function handleSignup(event) {
+    event.preventDefault();
+    const username = document.getElementById("signup-username").value.trim();
+    const password = document.getElementById("signup-password").value;
+    const msgEl = document.getElementById("signup-msg");
 
-      let userProfile;
+    let allStudents = JSON.parse(localStorage.getItem("saiPrepStudents")) || [];
+    const exists = allStudents.some(s => s.name.toLowerCase() === username.toLowerCase());
 
-      if (existingIndex !== -1) {
-        // Resume existing student's saved progress
-        userProfile = allStudents[existingIndex];
-        userProfile.lastVisited = new Date().toISOString();
-        allStudents[existingIndex] = userProfile;
-      } else {
-        // Create new student record
-        userProfile = {
-          id: Date.now().toString(),
-          name: name,
-          grade: grade,
-          progress: {
-            math: 0,
-            ela: 0,
-            science: 0,
-            history: 0,
-            spellingVocabulary: 0
-          },
-          lastVisited: new Date().toISOString()
-        };
-        allStudents.push(userProfile);
-      }
+    if (exists) {
+      msgEl.style.color = "#dc2626";
+      msgEl.textContent = "That username already exists. Please log in.";
+      return;
+    }
 
-      // Save active session AND update the master student list
-      localStorage.setItem("saiPrepProfile", JSON.stringify(userProfile));
-      localStorage.setItem("saiPrepStudents", JSON.stringify(allStudents));
-      localStorage.setItem("saiPrepLoggedIn", "true");
+    const userProfile = {
+      name: username,
+      password: password,
+      grade: "Student",
+      points: parseInt(localStorage.getItem("totalPoints") || "0", 10),
+      gems: parseInt(localStorage.getItem("totalGems") || "0", 10)
+    };
 
-      // Redirect to homepage
-      window.location.href = "index.html";
-    });
-  </script>
+    allStudents.push(userProfile);
+    localStorage.setItem("saiPrepStudents", JSON.stringify(allStudents));
+    localStorage.setItem("saiPrepProfile", JSON.stringify(userProfile));
+    localStorage.setItem("saiPrepLoggedIn", "true");
+
+    window.location.href = "index.html";
+  }
+
+  function handleLogin(event) {
+    event.preventDefault();
+    const username = document.getElementById("login-username").value.trim();
+    const password = document.getElementById("login-password").value;
+    const msgEl = document.getElementById("login-msg");
+
+    const allStudents = JSON.parse(localStorage.getItem("saiPrepStudents")) || [];
+    const matchedUser = allStudents.find(
+      s => s.name.toLowerCase() === username.toLowerCase() && s.password === password
+    );
+
+    if (!matchedUser) {
+      msgEl.style.color = "#dc2626";
+      msgEl.textContent = "Incorrect username or password.";
+      return;
+    }
+
+    localStorage.setItem("saiPrepProfile", JSON.stringify(matchedUser));
+    localStorage.setItem("saiPrepLoggedIn", "true");
+    window.location.href = "index.html";
+  }
+
+  function handleGmailLogin() {
+    const email = prompt("Enter your Gmail address to log in and save progress:");
+    if (!email) return;
+
+    const cleanEmail = email.trim().toLowerCase();
+    if (!cleanEmail.includes("@")) {
+      alert("Please enter a valid Gmail address.");
+      return;
+    }
+
+    const displayName = cleanEmail.split("@")[0];
+    let allStudents = JSON.parse(localStorage.getItem("saiPrepStudents")) || [];
+    let userProfile = allStudents.find(s => s.email === cleanEmail);
+
+    if (!userProfile) {
+      userProfile = {
+        name: displayName,
+        email: cleanEmail,
+        grade: "Student",
+        points: parseInt(localStorage.getItem("totalPoints") || "0", 10),
+        gems: parseInt(localStorage.getItem("totalGems") || "0", 10)
+      };
+      allStudents.push(userProfile);
+    }
+
+    localStorage.setItem("saiPrepStudents", JSON.stringify(allStudents));
+    localStorage.setItem("saiPrepProfile", JSON.stringify(userProfile));
+    localStorage.setItem("saiPrepLoggedIn", "true");
+    window.location.href = "index.html";
+  }
+
+  function handleForgotPassword() {
+    const username = prompt("Enter your username to reset your password:");
+    if (!username) return;
+
+    let allStudents = JSON.parse(localStorage.getItem("saiPrepStudents")) || [];
+    const userIndex = allStudents.findIndex(
+      s => s.name.toLowerCase() === username.trim().toLowerCase()
+    );
+
+    if (userIndex === -1) {
+      alert("No account found with that username.");
+      return;
+    }
+
+    const newPass = prompt("Enter your new password:");
+    if (!newPass) return;
+
+    allStudents[userIndex].password = newPass;
+    localStorage.setItem("saiPrepStudents", JSON.stringify(allStudents));
+    alert("Password updated! You can now log in.");
+  }
+</script>
+
 </body>
 </html>
