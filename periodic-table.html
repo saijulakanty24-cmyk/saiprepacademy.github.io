@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Periodic Table of Elements | Sai Prep Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    header {
+      background-color: #1c1c1c;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 18px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #d4d4d4;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 56px 28px 80px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+
+    .page-header p {
+      color: #b5b5b5;
+      font-size: 1.05rem;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    /* Interactive Periodic Table Container */
+    .ptable-wrapper {
+      background-color: #1a1a1a;
+      border: 1px solid #2b2b2b;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 64px;
+      overflow-x: auto;
+    }
+
+    .ptable-grid {
+      display: grid;
+      grid-template-columns: repeat(18, minmax(58px, 1fr));
+      grid-template-rows: repeat(7, 68px) 16px repeat(2, 68px);
+      gap: 5px;
+      min-width: 1120px;
+    }
+
+    .el-cell {
+      border-radius: 6px;
+      padding: 4px 5px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+      user-select: none;
+      position: relative;
+    }
+
+    .el-cell:hover {
+      transform: scale(1.14);
+      z-index: 10;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.7);
+      border-color: #ffffff;
+    }
+
+    .el-cell.dimmed {
+      opacity: 0.22;
+    }
+
+    .el-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.62rem;
+      font-weight: 600;
+      line-height: 1;
+      opacity: 0.9;
+    }
+
+    .el-sym {
+      font-size: 1.15rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    .el-name {
+      font-size: 0.56rem;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.92;
+    }
+
+    /* Element Category Colors (Dark-Mode Adapted) */
+    .cat-alkali     { background: #163844; color: #5ce1e6; border-color: #215366; }
+    .cat-alkaline   { background: #3f1d24; color: #ff7b89; border-color: #632c37; }
+    .cat-transition { background: #292244; color: #b69eff; border-color: #3f3569; }
+    .cat-post       { background: #193829; color: #6ee7b7; border-color: #26573f; }
+    .cat-metalloid  { background: #3d3117; color: #fcd34d; border-color: #5e4c23; }
+    .cat-nonmetal   { background: #193052; color: #7cc4fa; border-color: #274a7d; }
+    .cat-noble      { background: #3d1c38; color: #f472b6; border-color: #5e2b56; }
+    .cat-lanthanide { background: #143642; color: #67e8f9; border-color: #1f5366; }
+    .cat-actinide   { background: #422719; color: #fdba74; border-color: #663c26; }
+    .cat-unknown    { background: #26292e; color: #cbd5e1; border-color: #3b4048; }
+
+    /* Legend */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px 22px;
+      margin-top: 22px;
+      padding-top: 18px;
+      border-top: 1px solid #2b2b2b;
+      justify-content: center;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #d4d4d4;
+      cursor: pointer;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .legend-item:hover,
+    .legend-item.active {
+      background-color: #282828;
+      border-color: #555555;
+      color: #ffffff;
+    }
+
+    .legend-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px solid currentColor;
+    }
+
+    /* Section Divider Heading for Courses */
+    .courses-heading {
+      text-align: center;
+      margin-bottom: 36px;
+    }
+
+    .courses-heading h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .courses-heading p {
+      color: #b5b5b5;
+      font-size: 0.98rem;
+    }
+
+    /* Course Grid (Matches Mathematics Page) */
+    .course-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .course-card {
+      background-color: #1e1e1e;
+      border: 1px solid #2b2b2b;
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .course-card:hover {
+      background-color: #2c2c2c;
+      border-color: #555555;
+      transform: translateY(-6px);
+    }
+
+    .course-card h3 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .course-card p {
+      color: #b8b8b8;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .start-link {
+      color: #e0e0e0;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .course-card:hover .start-link {
+      color: #ffffff;
+    }
+
+    /* Element Detail Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+      backdrop-filter: blur(4px);
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background-color: #1c1c1c;
+      border: 1px solid #363636;
+      border-radius: 16px;
+      max-width: 500px;
+      width: 100%;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.85);
+      animation: popIn 0.18s ease-out;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.94); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #2f2f2f;
+      color: #ffffff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s ease;
+    }
+
+    .modal-close:hover {
+      background: #484848;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .modal-tile {
+      width: 82px;
+      height: 88px;
+      border-radius: 10px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid;
+      flex-shrink: 0;
+    }
+
+    .modal-tile-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+
+    .modal-tile-sym {
+      font-size: 1.9rem;
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.05;
+    }
+
+    .modal-tile-name {
+      font-size: 0.68rem;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    .modal-title h2 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .modal-title span {
+      font-size: 0.95rem;
+      color: #a8a8a8;
+    }
+
+    .bohr-box {
+      background: #131313;
+      border: 1px solid #292929;
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+
+    .bohr-caption {
+      font-size: 0.78rem;
+      color: #9ca3af;
+      margin-top: 4px;
+    }
+
+    .modal-desc {
+      color: #dcdcdc;
+      font-size: 0.93rem;
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+
+    .modal-specs {
+      border-top: 1px solid #2d2d2d;
+      padding-top: 14px;
+      display: grid;
+      gap: 8px;
+      font-size: 0.9rem;
+    }
+
+    .modal-specs div strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .modal-specs div span {
+      color: #bdbdbd;
+    }
+
+    @media (max-width: 1024px) {
+      .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 16px 24px;
+      }
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Sai Prep Academy</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="course.html">Courses</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>Periodic Table of Elements</h1>
+      <p>Click any element below to inspect its 3D Bohr atomic model, properties, discovery history, and real-world uses, or choose an element family course below.</p>
+    </div>
+
+    <!-- Interactive Periodic Table -->
+    <section class="ptable-wrapper">
+Use code with caution.
+Element Family Courses
+Select a chemical group below to master its periodic trends, reactions, and applications.
+Alkali Metals
+Group 1 elements (Lithium through Francium) with a single valence electron, soft metallic texture, violent water reactivity, and uses in batteries and medicine.
+Start Course →
+Alkali Earth Metals
+Group 2 elements (Beryllium through Radium) with two valence electrons, known for lightweight aerospace alloys, fireworks, bone structure, and minerals.
+Start Course →
+Transition Metals
+Groups 3–12 d-block metals including Iron, Copper, Gold, and Titanium, prized for electrical conductivity, high melting points, catalysts, and structural alloys.
+Start Course →
+Boron Group
+Group 13 elements (Boron, Aluminum, Gallium, Indium, Thallium) spanning metalloids to post-transition metals used in semiconductors, aircraft, and touchscreens.
+Start Course →
+Carbon Group
+Group 14 elements (Carbon, Silicon, Germanium, Tin, Lead) forming the backbone of organic life, computer microchips, solder, and radiation shielding.
+Start Course →
+Nitrogen Group
+Group 15 pnictogens (Nitrogen, Phosphorus, Arsenic, Antimony, Bismuth) vital for DNA, agricultural fertilizers, flame retardants, and pharmaceuticals.
+Start Course →
+Oxygen Group
+Group 16 chalcogens (Oxygen, Sulfur, Selenium, Tellurium, Polonium) essential for cellular respiration, industrial acids, solar cells, and vulcanized rubber.
+Start Course →
+Halogens
+Group 17 highly reactive nonmetals (Fluorine, Chlorine, Bromine, Iodine, Astatine) that form salts with metals and are used in water purification and antiseptics.
+Start Course →
+Noble Gases
+Group 18 odorless, colorless gases (Helium through Oganesson) with full outer electron shells, used in MRI cooling, neon lighting, welding, and insulation.
+Start Course →
+
+
+×
+
+
+
+
+
+
+
+
+
+
+
+
+
+Atomic mass: 
+Electron shells: 
+Melting point: 
+Boiling point: 
+Discovery date: 
+Discovered by: 
+
+
+const CATEGORIES = {
+alkali:     { label: "Alkali metals",           color: "#5ce1e6" },
+alkaline:   { label: "Alkaline earth metals",   color: "#ff7b89" },
+transition: { label: "Transition metals",       color: "#b69eff" },
+post:       { label: "Post-transition metals",  color: "#6ee7b7" },
+metalloid:  { label: "Metalloids",              color: "#fcd34d" },
+nonmetal:   { label: "Reactive nonmetals",      color: "#7cc4fa" },
+noble:      { label: "Noble gases",             color: "#f472b6" },
+lanthanide: { label: "Lanthanides",             color: "#67e8f9" },
+actinide:   { label: "Actinides",               color: "#fdba74" },
+unknown:    { label: "Unknown properties",      color: "#cbd5e1" }
+};
+// [Z, Symbol, Name, AtomicMass, Category, Row, Col, MeltC, BoilC, Year, Discoverer, Summary & Uses]
+const ELEMENTS = [
+[1,"H","Hydrogen","1.008","nonmetal",1,1,-259.16,-252.87,"1766","Henry Cavendish","The lightest and most abundant element in the universe, essential for water, organic molecules, ammonia fertilizers, and clean fuel cells."],
+[2,"He","Helium","4.0026","noble",1,18,-272.2,-268.93,"1868","Pierre Janssen & Norman Lockyer","A colorless, inert noble gas with the lowest boiling point of any element, used to cool MRI magnets, lift balloons, and pressurize rockets."],
+[3,"Li","Lithium","6.94","alkali",2,1,180.5,1342,"1817","Johan August Arfwedson","The lightest solid metal, highly reactive with water and widely used in rechargeable lithium-ion batteries, ceramics, and mood-stabilizing medicines."],
+[4,"Be","Beryllium","9.0122","alkaline",2,2,1287,2469,"1798","Louis Nicolas Vauquelin","A lightweight, stiff alkaline earth metal transparent to X-rays, used in aerospace structures, satellite mirrors, and X-ray windows."],
+[5,"B","Boron","10.81","metalloid",2,13,2076,3927,"1808","Joseph Louis Gay-Lussac & Louis Jacques Thénard","A tough metalloid essential for plant growth and used in borosilicate laboratory glass, fiberglass insulation, and neodymium magnets."],
+[6,"C","Carbon","12.011","nonmetal",2,14,3550,4027,"Ancient","Known since antiquity","The chemical foundation of all known life, forming diamonds, graphite, graphene, steel alloys, plastics, and organic compounds."],
+[7,"N","Nitrogen","14.007","nonmetal",2,15,-210.0,-195.79,"1772","Daniel Rutherford","Makes up 78% of Earth's atmosphere and is critical for DNA, proteins, agricultural fertilizers, and liquid nitrogen cryogenics."],
+[8,"O","Oxygen","15.999","nonmetal",2,16,-218.79,-182.96,"1774","Carl Wilhelm Scheele & Joseph Priestley","Vital for aerobic respiration and combustion, making up nearly half of Earth's crust by mass and used in steelmaking and medical therapy."],
+[9,"F","Fluorine","18.998","nonmetal",2,17,-219.67,-188.11,"1886","Henri Moissan","The most electronegative and reactive nonmetal, used in dental fluoride compounds, nonstick PTFE coatings, and refrigerants."],
+[10,"Ne","Neon","20.180","noble",2,18,-248.59,-246.05,"1898","William Ramsay & Morris Travers","An inert noble gas that emits a bright reddish-orange glow when electrically excited, famously used in advertising signs and high-voltage indicators."],
+[11,"Na","Sodium","22.990","alkali",3,1,97.79,882.9,"1807","Humphry Davy","A soft, silvery alkali metal that reacts vigorously with water; essential for nerve signaling in living organisms and table salt (NaCl)."],
+[12,"Mg","Magnesium","24.305","alkaline",3,2,650,1091,"1755","Joseph Black","A lightweight structural metal essential for chlorophyll in plants and human enzymes, widely used in automotive alloys and flares."],
+[13,"Al","Aluminium","26.982","post",3,13,660.32,2470,"1825","Hans Christian Ørsted","The most abundant metal in Earth's crust, prized for its low density, corrosion resistance, and use in aircraft, cans, and power lines."],
+[14,"Si","Silicon","28.085","metalloid",3,14,1414,3265,"1824","Jöns Jacob Berzelius","The second most abundant element in Earth's crust and the core semiconductor material powering computer microchips and solar panels."],
+[15,"P","Phosphorus","30.974","nonmetal",3,15,44.15,280.5,"1669","Hennig Brand","Essential for DNA, RNA, ATP energy transfer, and bones; heavily used in agricultural fertilizers, detergents, and safety matches."],
+[16,"S","Sulfur","32.06","nonmetal",3,16,115.21,444.6,"Ancient","Known since antiquity","A bright yellow nonmetal used primarily to manufacture sulfuric acid, vulcanize rubber, and produce fertilizers and pharmaceuticals."],
+[17,"Cl","Chlorine","35.45","nonmetal",3,17,-101.5,-34.04,"1774","Carl Wilhelm Scheele","A yellow-green halogen gas widely used to disinfect drinking water and swimming pools, and to produce PVC plastics and bleaches."],
+[18,"Ar","Argon","39.948","noble",3,18,-189.34,-185.85,"1894","Lord Rayleigh & William Ramsay","The third most abundant gas in Earth's atmosphere, providing an inert shielding atmosphere for arc welding and insulated windows."],
+[19,"K","Potassium","39.098","alkali",4,1,63.5,759,"1807","Humphry Davy","A reactive alkali metal vital for cellular fluid balance and nerve impulses, primarily mined for agricultural potash fertilizers."],
+[20,"Ca","Calcium","40.078","alkaline",4,2,842,1484,"1808","Humphry Davy","The most abundant metal in the human body, essential for bones, teeth, and muscle contraction, as well as cement and limestone."],
+[21,"Sc","Scandium","44.956","transition",4,3,1541,2836,"1879","Lars Fredrik Nilson","A lightweight rare transition metal added to aluminum alloys for high-performance aerospace components and stadium lighting."],
+[22,"Ti","Titanium","47.867","transition",4,4,1668,3287,"1791","William Gregor","Known for an exceptional strength-to-weight ratio and corrosion resistance, used in jet engines, spacecraft, and medical implants."],
+[23,"V","Vanadium","50.942","transition",4,5,1910,3407,"1801","Andrés Manuel del Río","A hard transition metal used to strengthen high-speed tool steels and in grid-scale vanadium redox flow batteries."],
+[24,"Cr","Chromium","51.996","transition",4,6,1907,2671,"1797","Louis Nicolas Vauquelin","A lustrous, hard metal essential for making stainless steel corrosion-resistant and for bright decorative chrome plating."],
+[25,"Mn","Manganese","54.938","transition",4,7,1246,2061,"1774","Johan Gottlieb Gahn","Critical for steel production to improve hardness and wear resistance, and widely used in alkaline and EV battery cathodes."],
+[26,"Fe","Iron","55.845","transition",4,8,1538,2862,"Ancient","Known since antiquity","The backbone of modern infrastructure via steel manufacturing and the oxygen-carrying core of hemoglobin in red blood cells."],
+[27,"Co","Cobalt","58.933","transition",4,9,1495,2927,"1735","Georg Brandt","A ferromagnetic metal used in lithium-ion battery cathodes, superalloys for jet turbines, and vibrant blue pigments."],
+[28,"Ni","Nickel","58.693","transition",4,10,1455,2913,"1751","Axel Fredrik Cronstedt","A corrosion-resistant metal essential for stainless steel, coins, rechargeable batteries, and chemical hydrogenation catalysts."],
+[29,"Cu","Copper","63.546","transition",4,11,1084.62,2562,"Ancient","Known since antiquity","An exceptional conductor of electricity and heat, indispensable for electrical wiring, motors, plumbing, and bronze/brass alloys."],
+[30,"Zn","Zinc","65.38","transition",4,12,419.53,907,"1746","Andreas Sigismund Marggraf","Used to galvanize steel against rust, form brass with copper, and support immune function and enzyme activity in the body."],
+[31,"Ga","Gallium","69.723","post",4,13,29.76,2400,"1875","Lecoq de Boisbaudran","A soft metal that melts just above room temperature (in your hand), vital for LEDs, laser diodes, and high-speed semiconductors."],
+[32,"Ge","Germanium","72.630","metalloid",4,14,938.25,2833,"1886","Clemens Winkler","A lustrous metalloid used in fiber-optic communication systems, infrared night-vision optics, and specialized solar cells."],
+[33,"As","Arsenic","74.922","metalloid",4,15,817,614,"c. 1250","Albertus Magnus","A well-known toxic metalloid used in gallium arsenide high-frequency semiconductors, wood preservatives, and lead-acid battery alloys."],
+[34,"Se","Selenium","78.971","nonmetal",4,16,221,685,"1817","Jöns Jacob Berzelius","A photoconductive nonmetal used in glass decolorizing, solar cells, electronics, and as an essential trace micronutrient."],
+[35,"Br","Bromine","79.904","nonmetal",4,17,-7.2,58.8,"1826","Antoine Jérôme Balard & Carl Jacob Löwig","One of only two elements liquid at room temperature, used in flame retardants, water treatment, and drilling fluids."],
+[36,"Kr","Krypton","83.798","noble",4,18,-157.37,-153.41,"1898","William Ramsay & Morris Travers","A heavy noble gas used in high-efficiency flash photography, energy-saving window insulation, and excimer lasers."],
+[37,"Rb","Rubidium","85.468","alkali",5,1,39.3,688,"1861","Robert Bunsen & Gustav Kirchhoff","A highly reactive alkali metal used in precision atomic clocks, specialty optical glass, and quantum physics research."],
+[38,"Sr","Strontium","87.62","alkaline",5,2,777,1377,"1790","Adair Crawford & William Cruickshank","Produces brilliant crimson-red colors in fireworks and flares, and is used in ferrite magnets and specialized toothpaste."],
+[39,"Y","Yttrium","88.906","transition",5,3,1526,3336,"1794","Johan Gadolin","Used in phosphors for LED screens, high-temperature superconductors, and yttrium-aluminum-garnet (YAG) industrial lasers."],
+[40,"Zr","Zirconium","91.224","transition",5,4,1855,4409,"1789","Martin Heinrich Klaproth","Highly resistant to corrosion and neutron absorption, making it ideal for nuclear reactor fuel cladding and dental crowns."],
+[41,"Nb","Niobium","92.906","transition",5,5,2477,4744,"1801","Charles Hatchett","Used in superconducting magnets for MRI scanners and particle accelerators, as well as high-strength pipeline steel."],
+[42,"Mo","Molybdenum","95.95","transition",5,6,2623,4639,"1778","Carl Wilhelm Scheele","Has one of the highest melting points of all pure elements, strengthening high-temperature steel alloys and industrial catalysts."],
+[43,"Tc","Technetium","[98]","transition",5,7,2157,4265,"1937","Carlo Perrier & Emilio Segrè","The lightest element with no stable isotopes; its metastable isotope Tc-99m is the most widely used medical diagnostic radiotracer."],
+[44,"Ru","Ruthenium","101.07","transition",5,8,2334,4150,"1844","Karl Ernst Claus","A rare transition metal belonging to the platinum group, used to harden electrical contacts, thick-film chip resistors, and chemical catalysts."],
+[45,"Rh","Rhodium","102.91","transition",5,9,1964,3695,"1803","William Hyde Wollaston","An ultra-reflective, corrosion-proof noble metal essential for automotive catalytic converters and luxury jewelry plating."],
+[46,"Pd","Palladium","106.42","transition",5,10,1554.9,2963,"1803","William Hyde Wollaston","Absorbs up to 900 times its own volume in hydrogen and is heavily used in catalytic converters, electronics, and dentistry."],
+[47,"Ag","Silver","107.87","transition",5,11,961.78,2162,"Ancient","Known since antiquity","Possesses the highest electrical and thermal conductivity of any metal, used in solar panels, electronics, jewelry, and antimicrobials."],
+[48,"Cd","Cadmium","112.41","transition",5,12,321.07,767,"1817","Karl Samuel Leberecht Hermann & Friedrich Stromeyer","Used in cadmium telluride thin-film solar panels, specialized rechargeable batteries, and industrial corrosion coatings."],
+[49,"In","Indium","114.82","post",5,13,156.6,2072,"1863","Ferdinand Reich & Hieronymous Theodor Richter","Essential for indium tin oxide (ITO) transparent conductive coatings in smartphone touchscreens, flat-panel displays, and solar cells."],
+[50,"Sn","Tin","118.71","post",5,14,231.93,2602,"Ancient","Known since antiquity","A malleable post-transition metal used in lead-free electronic solder, tin-plated steel food cans, and bronze alloys."],
+[51,"Sb","Antimony","121.76","metalloid",5,15,630.63,1587,"Ancient","Known since antiquity","A brittle metalloid used in flame-retardant materials, lead-acid battery grids, and infrared semiconductor detectors."],
+[52,"Te","Tellurium","127.60","metalloid",5,16,449.51,988,"1782","Franz-Joseph Müller von Reichenstein","Used in cadmium telluride solar cells, thermoelectric cooling devices, and machinable steel and copper alloys."],
+[53,"I","Iodine","126.90","nonmetal",5,17,113.7,184.3,"1811","Bernard Courtois","Essential for human thyroid hormone production (added to iodized salt), medical antiseptics, and X-ray contrast media."],
+[54,"Xe","Xenon","131.29","noble",5,18,-111.75,-108.1,"1898","William Ramsay & Morris Travers","A dense noble gas used in spacecraft ion thrusters, high-intensity cinema projectors, and general anesthesia."],
+[55,"Cs","Caesium","132.91","alkali",6,1,28.5,671,"1860","Robert Bunsen & Gustav Kirchhoff","A soft gold-tinted alkali metal whose atomic vibrations define the international standard for the second in atomic clocks."],
+[56,"Ba","Barium","137.33","alkaline",6,2,727,1845,"1808","Humphry Davy","Used in medical barium sulfate X-ray imaging of the digestive tract, oil-well drilling fluids, and green fireworks."],
+[57,"La","Lanthanum","138.91","lanthanide",6,3,920,3464,"1839","Carl Gustaf Mosander","The first lanthanide element, used in hybrid vehicle NiMH batteries, high-refractive-index camera lenses, and studio lighting."],
+[58,"Ce","Cerium","140.12","lanthanide",9,3,795,3443,"1803","Jöns Jacob Berzelius & Wilhelm Hisinger","The most abundant rare-earth element, widely used in catalytic converters, precision glass polishing powders, and lighter flints."],
+[59,"Pr","Praseodymium","140.91","lanthanide",9,4,935,3520,"1885","Carl Auer von Welsbach","Used alongside neodymium to create high-strength permanent magnets, aircraft engine alloys, and protective welder's goggles."],
+[60,"Nd","Neodymium","144.24","lanthanide",9,5,1024,3074,"1885","Carl Auer von Welsbach","Key ingredient in neodymium-iron-boron magnets—the strongest permanent magnets used in EV motors, wind turbines, and headphones."],
+[61,"Pm","Promethium","[145]","lanthanide",9,6,1042,3000,"1945","Jacob A. Marinsky, Lawrence E. Glendenin & Charles D. Coryell","A radioactive rare-earth metal with no stable isotopes, used in specialized nuclear batteries and luminous paint."],
+[62,"Sm","Samarium","150.36","lanthanide",9,7,1072,1794,"1879","Lecoq de Boisbaudran","Used in samarium-cobalt magnets that retain magnetism at extreme temperatures, as well as targeted cancer radiation therapy."],
+[63,"Eu","Europium","151.96","lanthanide",9,8,826,1529,"1901","Eugène-Anatole Demarçay","Produces bright red and blue luminescence in LED displays, fluorescent lamps, and anti-counterfeiting Euro banknote security ink."],
+[64,"Gd","Gadolinium","157.25","lanthanide",9,9,1312,3273,"1880","Jean Charles Galissard de Marignac","Strongly paramagnetic, making it the primary intravenous contrast agent for medical MRI scans and nuclear reactor control rods."],
+[65,"Tb","Terbium","158.93","lanthanide",9,10,1356,3230,"1843","Carl Gustaf Mosander","Used in green phosphors for energy-efficient lighting, solid-state electronics, and Terfenol-D magnetostrictive actuators."],
+[66,"Dy","Dysprosium","162.50","lanthanide",9,11,1407,2567,"1886","Lecoq de Boisbaudran","Added to neodymium magnets to prevent demagnetization at high operating temperatures inside electric vehicle motors."],
+[67,"Ho","Holmium","164.93","lanthanide",9,12,1461,2720,"1878","Marc Delafontaine & Jacques-Louis Soret","Possesses the highest magnetic permeability of any element, used in medical surgical lasers and high-field magnetic pole pieces."],
+[68,"Er","Erbium","167.26","lanthanide",9,13,1529,2868,"1843","Carl Gustaf Mosander","Essential for erbium-doped fiber amplifiers that boost long-distance internet signals across transoceanic fiber-optic cables."],
+[69,"Tm","Thulium","168.93","lanthanide",9,14,1545,1950,"1879","Per Teodor Cleve","The least abundant naturally occurring lanthanide, used in portable X-ray devices and precision surgical lasers."],
+[70,"Yb","Ytterbium","173.05","lanthanide",9,15,824,1196,"1878","Jean Charles Galissard de Marignac","Used in high-power industrial fiber lasers, optical atomic clocks, and stainless steel grain refinement."],
+[71,"Lu","Lutetium","174.97","lanthanide",9,16,1652,3402,"1907","Georges Urbain & Carl Auer von Welsbach","The densest and hardest lanthanide, used in PET scan medical imaging detectors and targeted cancer radiotherapies."],
+[72,"Hf","Hafnium","178.49","transition",6,4,2233,4603,"1923","Dirk Coster & George de Hevesy","A strong neutron absorber used in nuclear submarine control rods and high-k dielectric insulators in modern computer processors."],
+[73,"Ta","Tantalum","180.95","transition",6,5,3017,5458,"1802","Anders Gustaf Ekeberg","Virtually immune to body fluids and acids, making it ideal for miniature smartphone capacitors and surgical bone implants."],
+[74,"W","Tungsten","183.84","transition",6,6,3422,5555,"1783","Juan José & Fausto Elhuyar","Has the highest melting point of all pure metals (3422 °C), used in incandescent filaments, TIG welding electrodes, and carbide drill bits."],
+[75,"Re","Rhenium","186.21","transition",6,7,3186,5596,"1925","Walter Noddack, Ida Tacke & Otto Berg","One of the rarest elements in Earth's crust, added to nickel superalloys for high-temperature jet engine turbine blades."],
+[76,"Os","Osmium","190.23","transition",6,8,3033,5012,"1803","Smithson Tennant","The densest naturally occurring element, used in ultra-hard fountain pen nibs, electrical contacts, and fingerprint detection."],
+[77,"Ir","Iridium","192.22","transition",6,9,2446,4428,"1803","Smithson Tennant","The most corrosion-resistant metal known; an iridium-rich clay layer worldwide marks the asteroid impact that ended the dinosaurs."],
+[78,"Pt","Platinum","195.08","transition",6,10,1768.3,3825,"1735","Antonio de Ulloa","A dense, unreactive precious metal vital for automotive catalytic converters, hydrogen fuel cells, chemotherapy drugs, and jewelry."],
+[79,"Au","Gold","196.97","transition",6,11,1064.18,2856,"Ancient","Known since antiquity","Highly malleable and tarnish-proof, prized throughout history for currency and jewelry, and essential for corrosion-free microchip connectors."],
+[80,"Hg","Mercury","200.59","transition",6,12,-38.83,356.73,"Ancient","Known since antiquity","The only metal that is liquid at standard room temperature, historically used in thermometers, barometers, and fluorescent lamps."],
+[81,"Tl","Thallium","204.38","post",6,13,304,1473,"1861","William Crookes","A soft, highly toxic heavy metal used in specialized infrared optical lenses, low-temperature thermometers, and cardiac stress tests."],
+[82,"Pb","Lead","207.2","post",6,14,327.46,1749,"Ancient","Known since antiquity","A dense, malleable metal widely used in automotive lead-acid batteries, radiation shielding for X-ray rooms, and weights."],
+[83,"Bi","Bismuth","208.98","post",6,15,271.5,1564,"1753","Claude François Geoffroy","Forms iridescent hopper crystals and is the active ingredient in bismuth subsalicylate stomach medicine and non-toxic shot."],
+[84,"Po","Polonium","[209]","post",6,16,254,962,"1898","Marie & Pierre Curie","A rare, intensely radioactive element discovered by Marie Curie, used in antistatic brushes and spacecraft thermoelectric heat sources."],
+[85,"At","Astatine","[210]","metalloid",6,17,302,337,"1940","Dale R. Corson, Kenneth Ross MacKenzie & Emilio Segrè","The rarest naturally occurring element in Earth's crust, researched for targeted alpha-particle cancer therapy."],
+[86,"Rn","Radon","[222]","noble",6,18,-71,-61.7,"1900","Friedrich Ernst Dorn","A radioactive, colorless noble gas formed from the natural decay of uranium and thorium in rocks and soil."],
+[87,"Fr","Francium","[223]","alkali",7,1,27,677,"1939","Marguerite Perey","An extremely radioactive and short-lived alkali metal; only tiny amounts exist naturally at any moment, studied in atomic physics."],
+[88,"Ra","Radium","[226]","alkaline",7,2,700,1737,"1898","Marie & Pierre Curie","An intensely radioactive alkaline earth metal isolated by Marie and Pierre Curie, historically used in luminous watch dials and cancer therapy."],
+[89,"Ac","Actinium","[227]","actinide",7,3,1050,3198,"1899","André-Louis Debierne","A silvery radioactive metal that glows faintly blue in the dark, used as a neutron source and in targeted cancer radiotherapy."],
+[90,"Th","Thorium","232.04","actinide",10,3,1750,4788,"1829","Jöns Jacob Berzelius","A weakly radioactive actinide used in high-temperature TIG welding electrodes, lantern mantles, and next-generation nuclear fuel research."],
+[91,"Pa","Protactinium","231.04","actinide",10,4,1568,4027,"1913","Kasimir Fajans & Oswald Helmuth Göhring","A rare, dense radioactive actinide found in trace amounts in uranium ores and used for scientific radiometric dating."],
+[92,"U","Uranium","238.03","actinide",10,5,1132.2,4131,"1789","Martin Heinrich Klaproth","A heavy radioactive metal whose fissile isotope U-235 serves as the primary fuel for commercial nuclear power plants worldwide."],
+[93,"Np","Neptunium","[237]","actinide",10,6,644,3902,"1940","Edwin McMillan & Philip H. Abelson","The first synthetic transuranium element discovered, produced in nuclear reactors and used in neutron detection instruments."],
+[94,"Pu","Plutonium","[244]","actinide",10,7,639.4,3228,"1940","Glenn T. Seaborg et al.","A dense actinide used in nuclear reactors and as the long-lived radioisotope heat source powering deep-space probes like Voyager and Curiosity."],
+[95,"Am","Americium","[243]","actinide",10,8,1176,2607,"1944","Glenn T. Seaborg et al.","A synthetic radioactive element used in minute quantities inside household ionization smoke detectors to sense smoke particles."],
+[96,"Cm","Curium","[247]","actinide",10,9,1340,3110,"1944","Glenn T. Seaborg et al.","Named after Marie and Pierre Curie, used in alpha-particle X-ray spectrometers on Mars rovers to analyze rock composition."],
+[97,"Bk","Berkelium","[247]","actinide",10,10,986,2627,"1949","Glenn T. Seaborg et al.","A synthetic transuranium element produced in particle accelerators primarily to synthesize heavier superheavy elements like Tennessine."],
+[98,"Cf","Californium","[251]","actinide",10,11,900,1470,"1950","Glenn T. Seaborg et al.","A strong neutron emitter used to start up nuclear reactors, detect gold and silver ores, and treat certain cervical and brain cancers."],
+[99,"Es","Einsteinium","[252]","actinide",10,12,860,996,"1952","Albert Ghiorso et al.","Named after Albert Einstein, discovered in the debris of the first hydrogen bomb test and studied strictly in nuclear research."],
+[100,"Fm","Fermium","[257]","actinide",10,13,1527,"Unknown","1952","Albert Ghiorso et al.","The heaviest element that can be formed by neutron bombardment of lighter elements, named in honor of physicist Enrico Fermi."],
+[101,"Md","Mendelevium","[258]","actinide",10,14,827,"Unknown","1955","Albert Ghiorso, Glenn T. Seaborg et al.","Named after Dmitri Mendeleev, creator of the periodic table; synthesized atom-by-atom in particle accelerators for research."],
+[102,"No","Nobelium","[259]","actinide",10,15,827,"Unknown","1958","Albert Ghiorso, Glenn T. Seaborg et al.","Named after Alfred Nobel, a short-lived synthetic actinide studied exclusively in nuclear chemistry laboratories."],
+[103,"Lr","Lawrencium","[266]","actinide",10,16,1627,"Unknown","1961","Albert Ghiorso et al.","The final member of the actinide series, named after cyclotron inventor Ernest Lawrence and produced in tiny quantities."],
+[104,"Rf","Rutherfordium","[267]","transition",7,4,2100,5500,"1969","Joint Institute for Nuclear Research & UC Berkeley","The first superheavy transactinide element, named after Ernest Rutherford and studied solely in nuclear physics research."],
+[105,"Db","Dubnium","[268]","transition",7,5,"Unknown","Unknown","1970","Joint Institute for Nuclear Research & UC Berkeley","A synthetic superheavy element named after the Russian research town of Dubna, with a most stable half-life of about 28 hours."],
+[106,"Sg","Seaborgium","[269]","transition",7,6,"Unknown","Unknown","1974","Albert Ghiorso et al.","Named after nuclear chemist Glenn T. Seaborg—the first element named after a living person at the time of its naming."],
+[107,"Bh","Bohrium","[270]","transition",7,7,"Unknown","Unknown","1981","Peter Armbruster & Gottfried Münzenberg","A synthetic superheavy element named after Danish physicist Niels Bohr, exhibiting chemical behavior similar to rhenium."],
+[108,"Hs","Hassium","[277]","transition",7,8,"Unknown","Unknown","1984","Peter Armbruster & Gottfried Münzenberg","Named after the German state of Hesse, a short-lived synthetic transition metal produced in heavy-ion particle accelerators."],
+[109,"Mt","Meitnerium","[278]","unknown",7,9,"Unknown","Unknown","1982","Peter Armbruster & Gottfried Münzenberg","Named in honor of physicist Lise Meitner, co-discoverer of nuclear fission; only a few atoms have ever been synthesized."],
+[110,"Ds","Darmstadtium","[281]","unknown",7,10,"Unknown","Unknown","1994","Sigurd Hofmann et al.","Synthesized in Darmstadt, Germany, this superheavy element decays within seconds and is studied purely for nuclear structure."],
+[111,"Rg","Roentgenium","[282]","unknown",7,11,"Unknown","Unknown","1994","Sigurd Hofmann et al.","Named after Wilhelm Röntgen, discoverer of X-rays; predicted to share chemical traits with gold and silver."],
+[112,"Cn","Copernicium","[285]","unknown",7,12,"Unknown",67,"1996","Sigurd Hofmann et al.","Named after astronomer Nicolaus Copernicus, an extremely volatile superheavy element studied in single-atom chemistry experiments."],
+[113,"Nh","Nihonium","[286]","unknown",7,13,"Unknown","Unknown","2004","Kosuke Morita et al. (RIKEN)","The first element discovered in Asia (Japan), named after Nihon, the Japanese name for Japan."],
+[114,"Fl","Flerovium","[289]","unknown",7,14,"Unknown","Unknown","1999","Yuri Oganessian et al. (JINR)","Named after the Flerov Laboratory of Nuclear Reactions, exhibiting unusually high volatility for a heavy group 14 element."],
+[115,"Mc","Moscovium","[290]","unknown",7,15,"Unknown","Unknown","2003","Yuri Oganessian et al. (JINR & LLNL)","Named after the Moscow Oblast region, a synthetic superheavy element that decays within fractions of a second into nihonium."],
+[116,"Lv","Livermorium","[293]","unknown",7,16,"Unknown","Unknown","2000","Yuri Oganessian et al. (JINR & LLNL)","Named in honor of Lawrence Livermore National Laboratory in California for its collaboration in discovering superheavy elements."],
+[117,"Ts","Tennessine","[294]","unknown",7,17,"Unknown","Unknown","2010","Yuri Oganessian et al. (JINR, ORNL & Vanderbilt)","The second-heaviest known element, named after the state of Tennessee for Oak Ridge National Laboratory's vital contributions."],
+[118,"Og","Oganesson","[294]","unknown",7,18,"Unknown","Unknown","2002","Yuri Oganessian et al. (JINR & LLNL)","The heaviest element on the Periodic Table, named after nuclear physicist Yuri Oganessian; only a handful of atoms have ever been made."]
+];
+// Exact electron shell configuration calculator (1 to 118)
+function getElectronShells(Z) {
+const subshells = [
+[1,0,2],[2,0,2],[2,1,6],[3,0,2],[3,1,6],[4,0,2],[3,2,10],[4,1,6],
+[5,0,2],[4,2,10],[5,1,6],[6,0,2],[4,3,14],[5,2,10],[6,1,6],[7,0,2],
+[5,3,14],[6,2,10],[7,1,6]
+];
+const occ = {};
+let rem = Z;
+for (const [n, l, cap] of subshells) {
+if (rem <= 0) break;
+const put = Math.min(rem, cap);
+occ[${n},${l}] = put;
+rem -= put;
+}
+// Standard Aufbau d/f exceptions
+const exceptions = {
+24: [[4,0,-1],[3,2,1]],  29: [[4,0,-1],[3,2,1]],
+41: [[5,0,-1],[4,2,1]],  42: [[5,0,-1],[4,2,1]],
+44: [[5,0,-1],[4,2,1]],  45: [[5,0,-1],[4,2,1]],
+46: [[5,0,-2],[4,2,2]],  47: [[5,0,-1],[4,2,1]],
+57: [[4,3,-1],[5,2,1]],  58: [[4,3,-1],[5,2,1]],
+64: [[4,3,-1],[5,2,1]],  78: [[6,0,-1],[5,2,1]],
+79: [[6,0,-1],[5,2,1]],  89: [[5,3,-1],[6,2,1]],
+90: [[5,3,-2],[6,2,2]],  91: [[5,3,-1],[6,2,1]],
+92: [[5,3,-1],[6,2,1]],  93: [[5,3,-1],[6,2,1]],
+96: [[5,3,-1],[6,2,1]],  103: [[6,2,-1],[7,1,1]]
+};
+if (exceptions[Z]) {
+for (const [n, l, delta] of exceptions[Z]) {
+occ[${n},${l}] = (occ[${n},${l}] || 0) + delta;
+}
+}
+const shells = [];
+for (const key in occ) {
+const n = parseInt(key.split(",")[0], 10);
+shells[n - 1] = (shells[n - 1] || 0) + occ[key];
+}
+return shells;
+}
+// Build Periodic Table Grid
+const gridEl = document.getElementById("ptableGrid");
+ELEMENTS.forEach(el => {
+const [z, sym, name, mass, cat, row, col] = el;
+const cell = document.createElement("div");
+cell.className = el-cell cat-${cat};
+cell.dataset.cat = cat;
+cell.style.gridRow = row;
+cell.style.gridColumn = col;
+cell.innerHTML = <div class="el-top"> <span>${z}</span> <span>${mass}</span> </div> <div class="el-sym">${sym}</div> <div class="el-name">${name}</div>;
+cell.addEventListener("click", () => openElementModal(el));
+gridEl.appendChild(cell);
+});
+// Build Interactive Category Filter Legend
+const legendEl = document.getElementById("ptableLegend");
+let activeFilter = null;
+Object.entries(CATEGORIES).forEach(([key, info]) => {
+const item = document.createElement("div");
+item.className = "legend-item";
+item.innerHTML = <span class="legend-dot" style="color:${info.color}"></span><span>${info.label}</span>;
+item.addEventListener("click", () => {
+activeFilter = activeFilter === key ? null : key;
+document.querySelectorAll(".legend-item").forEach(n => n.classList.remove("active"));
+if (activeFilter) item.classList.add("active");
+document.querySelectorAll(".el-cell").forEach(c => {
+c.classList.toggle("dimmed", activeFilter !== null && c.dataset.cat !== activeFilter);
+});
+});
+legendEl.appendChild(item);
+});
+// Animated 3D-Style Bohr Model Renderer
+let animFrameId = null;
+function startBohrAnimation(Z, shells) {
+if (animFrameId) cancelAnimationFrame(animFrameId);
+const canvas = document.getElementById("bohrCanvas");
+const ctx = canvas.getContext("2d");
+const cx = canvas.width / 2;
+const cy = canvas.height / 2;
+let angleOffset = 0;
+// Pre-generate deterministic proton/neutron cluster dots
+const nucleonCount = Math.min(38, Math.max(4, Math.round(Z * 0.6)));
+const nucleons = [];
+for (let i = 0; i < nucleonCount; i++) {
+const r = (i / nucleonCount) * 14;
+const theta = i * 2.39996;
+nucleons.push({
+dx: Math.cos(theta) * r,
+dy: Math.sin(theta) * r,
+isProton: i % 2 === 0
+});
+}
+function draw() {
+ctx.clearRect(0, 0, canvas.width, canvas.height);
+const numShells = shells.length;
+const maxRx = 165;
+const minRx = 34;
+const stepRx = numShells > 1 ? (maxRx - minRx) / (numShells - 1) : 0;
+// Draw tilted elliptical orbital rings (3D perspective)
+shells.forEach((count, sIdx) => {
+const rx = numShells === 1 ? 65 : minRx + sIdx * stepRx;
+const ry = rx * 0.36;
+ctx.beginPath();
+ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+ctx.strokeStyle = "rgba(180, 195, 210, 0.25)";
+ctx.lineWidth = 1.1;
+ctx.stroke();
+// Draw orbiting electrons along each shell
+const speed = (0.014 / (sIdx + 1)) * (sIdx % 2 === 0 ? 1 : -1);
+for (let e = 0; e < count; e++) {
+const theta = (e / count) * Math.PI * 2 + angleOffset * speed * 60;
+const ex = cx + Math.cos(theta) * rx;
+const ey = cy + Math.sin(theta) * ry;
+ctx.beginPath();
+ctx.arc(ex, ey, 3.1, 0, Math.PI * 2);
+ctx.fillStyle = "#4ade80";
+ctx.fill();
+ctx.strokeStyle = "#064e3b";
+ctx.lineWidth = 0.8;
+ctx.stroke();
+}
+});
+// Draw 3D Proton/Neutron Nucleus Cluster in Center
+nucleons.forEach(n => {
+ctx.beginPath();
+ctx.arc(cx + n.dx, cy + n.dy, 4.2, 0, Math.PI * 2);
+ctx.fillStyle = n.isProton ? "#ef4444" : "#3b82f6";
+ctx.fill();
+});
+angleOffset += 0.016;
+animFrameId = requestAnimationFrame(draw);
+}
+draw();
+}
+function formatTemp(val) {
+if (val === "Unknown" || val === null || val === undefined) return "Unknown";
+const k = (val + 273.15).toFixed(2);
+return ${val}°C (${k} K);
+}
+// Modal Open / Close Logic
+const modal = document.getElementById("elementModal");
+function openElementModal(el) {
+const [z, sym, name, mass, cat, , , melt, boil, year, discoverer, desc] = el;
+const shells = getElectronShells(z);
+const tile = document.getElementById("modalTile");
+tile.className = modal-tile cat-${cat};
+document.getElementById("mNum").textContent = z;
+document.getElementById("mMassShort").textContent = mass;
+document.getElementById("mSym").textContent = sym;
+document.getElementById("mNameSmall").textContent = name;
+document.getElementById("mName").textContent = name;
+document.getElementById("mCategory").textContent = CATEGORIES[cat].label;
+document.getElementById("mDesc").textContent = desc;
+document.getElementById("mMass").textContent = ${mass} u;
+document.getElementById("mShells").textContent = shells.join(", ");
+document.getElementById("mMelt").textContent = formatTemp(melt);
+document.getElementById("mBoil").textContent = formatTemp(boil);
+document.getElementById("mYear").textContent = year;
+document.getElementById("mDiscoverer").textContent = discoverer;
+document.getElementById("bohrCaption").textContent = Interactive Bohr Model — ${z} Protons, ${shells.length} Electron Shell${shells.length > 1 ? "s" : ""};
+modal.classList.add("open");
+startBohrAnimation(z, shells);
+}
+function closeElementModal() {
+modal.classList.remove("open");
+if (animFrameId) {
+cancelAnimationFrame(animFrameId);
+animFrameId = null;
+}
+}
+document.getElementById("modalClose").addEventListener("click", closeElementModal);
+modal.addEventListener("click", e => {
+if (e.target === modal) closeElementModal();
+});
+document.addEventListener("keydown", e => {
+if (e.key === "Escape" && modal.classList.contains("open")) closeElementModal();
+});
