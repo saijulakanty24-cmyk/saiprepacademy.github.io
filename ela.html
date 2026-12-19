@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ELA | Sai Prep Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    header {
+      background-color: #1c1c1c;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 18px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #d4d4d4;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 32px 80px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .page-header h1 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .page-header p {
+      color: #b5b5b5;
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Course Grid */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .course-card {
+      background-color: #1e1e1e;
+      border: 1px solid #2b2b2b;
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .course-card:hover {
+      background-color: #2c2c2c;
+      border-color: #555555;
+      transform: translateY(-6px);
+    }
+
+    .course-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .course-card p {
+      color: #b8b8b8;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .start-link {
+      color: #e0e0e0;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .course-card:hover .start-link {
+      color: #ffffff;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 16px 24px;
+      }
+
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Sai Prep Academy</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="course.html">Courses</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>English Language Arts</h1>
+      <p>Select a grade level or specialized ELA subject below to start practicing reading comprehension, grammar, and writing skills.</p>
+    </div>
+
+    <div class="course-grid">
+      <a href="#" class="course-card">
+        <div>
+          <h2>Kindergarten Prep</h2>
+          <p>Letter recognition, phonemic awareness, rhyming, consonant sounds, sight words, and basic story sequencing.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>1st Grade</h2>
+          <p>Short and long vowel sounds, blending phonemes, reading fluency, basic capitalization, punctuation, and simple sentences.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>2nd Grade</h2>
+          <p>Multi-syllable decoding, context clues, identifying main ideas and story morals, parts of speech, and paragraph writing.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>3rd Grade</h2>
+          <p>Reading comprehension, character traits, literal vs. nonliteral language, prefixes and suffixes, and opinion and narrative essays.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>4th Grade</h2>
+          <p>Making inferences, summarizing texts, point of view, figurative language, informational text structures, and multi-paragraph writing.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>5th Grade</h2>
+          <p>Comparing themes across genres, citing textual evidence, Greek and Latin roots, verb tenses, and persuasive writing.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>6th Grade</h2>
+          <p>Plot structure, objective summarizing, author's purpose, pronoun usage, argument construction, and research fundamentals.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>7th Grade</h2>
+          <p>Analyzing theme development, evaluating claims and evidence, sentence structure, modifiers, and informative and argumentative essays.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>8th Grade</h2>
+          <p>Analyzing dialogue and dramatic irony, comparing mediums, active and passive voice, verbals, and thesis-driven research papers.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>9th Grade</h2>
+          <p>Foundational literature genres, poetic devices, rhetorical appeals, parallel structure, and literary analysis essays.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>10th Grade</h2>
+          <p>World literature, cultural perspectives, complex characterization, evaluating rhetorical arguments, and synthesis writing.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>11th Grade</h2>
+          <p>American literature movements, foundational historical documents, rhetorical strategies, and advanced argumentative writing.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>12th Grade</h2>
+          <p>British and world classics, literary criticism, senior research papers, academic citations, and professional communication.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>Level 1 College</h2>
+          <p>First-year college composition, academic rhetoric, critical reading, scholarly source evaluation, and MLA/APA research writing.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>AP Literature</h2>
+          <p>Close reading of fiction, poetry, and drama, analyzing literary devices, narrative structure, and timed critical essays.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>English 1</h2>
+          <p>High school freshman literature, short stories, drama, grammar mechanics, vocabulary building, and structured essay composition.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>AP English Language</h2>
+          <p>Rhetorical analysis of nonfiction, argument construction, source synthesis, style and tone, and persuasive composition.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>Intro To Creative Writing</h2>
+          <p>Fiction, poetry, and creative nonfiction, focusing on character development, dialogue, imagery, pacing, and workshop revision.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+    </div>
+  </main>
+
+</body>
+</html>
