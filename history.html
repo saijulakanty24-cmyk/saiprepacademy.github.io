@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>History | Sai Prep Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* Navigation Bar */
+    header {
+      background-color: #1c1c1c;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 18px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: -0.3px;
+    }
+
+    nav {
+      display: flex;
+      gap: 28px;
+    }
+
+    nav a {
+      color: #d4d4d4;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    /* Main Content Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 64px 32px 80px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 56px;
+    }
+
+    .page-header h1 {
+      font-size: 2.75rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      letter-spacing: -0.5px;
+    }
+
+    .page-header p {
+      color: #b5b5b5;
+      font-size: 1.05rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Course Grid */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .course-card {
+      background-color: #1e1e1e;
+      border: 1px solid #2b2b2b;
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .course-card:hover {
+      background-color: #2c2c2c;
+      border-color: #555555;
+      transform: translateY(-6px);
+    }
+
+    .course-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .course-card p {
+      color: #b8b8b8;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      margin-bottom: 24px;
+    }
+
+    .start-link {
+      color: #e0e0e0;
+      font-size: 0.88rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .course-card:hover .start-link {
+      color: #ffffff;
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 1024px) {
+      .course-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      header {
+        padding: 16px 24px;
+      }
+
+      .course-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Sai Prep Academy</a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="course.html">Courses</a>
+    </nav>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>History</h1>
+      <p>Select a grade level or specialized history subject below to start practicing historical concepts, primary sources, and problem sets.</p>
+    </div>
+
+    <div class="course-grid">
+      <a href="#" class="course-card">
+        <div>
+          <h2>Kindergarten</h2>
+          <p>Classroom and community rules, good citizenship, maps and globes, needs vs. wants, and understanding how people and seasons change over time.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>1st Grade</h2>
+          <p>How communities change over time, authority figures and laws, basic landforms, map symbols, goods and services, and diverse cultural traditions.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>2nd Grade</h2>
+          <p>Historical timelines, notable American figures, local government services, natural resources, producers and consumers, and global cultural heritage.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>3rd Grade</h2>
+          <p>Local and regional history, Charlotte and Mecklenburg County heritage, branches of local government, entrepreneurship, and regional geography.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>4th Grade</h2>
+          <p>North Carolina history from Indigenous peoples and colonization through statehood, the Civil War, industrialization, and state government.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>5th Grade</h2>
+          <p>United States history from pre-colonial Indigenous societies and European exploration through the American Revolution, Constitution, and Reconstruction.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>6th Grade</h2>
+          <p>Early human societies, ancient river valley civilizations, classical Greece and Rome, world religions, and medieval societies through the Renaissance.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>7th Grade</h2>
+          <p>Modern world history from the Age of Exploration and Enlightenment through the Industrial Revolution, World Wars, Cold War, and globalization.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>8th Grade</h2>
+          <p>North Carolina and United States history in tandem, covering colonization, the Constitution, Civil War, Civil Rights Movement, and modern civic issues.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>9th Grade</h2>
+          <p>Global history and geography from 1200 CE to the present, examining empires, trade networks, political revolutions, and modern global interdependence.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>10th Grade</h2>
+          <p>Founding Principles of the United States and North Carolina: Civic Literacy, constitutional democracy, federalism, legal rights, and active citizenship.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>11th Grade</h2>
+          <p>Comprehensive U.S. history analyzing primary sources from the founding era, westward expansion, Gilded Age, World Wars, Civil Rights, and contemporary America.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>12th Grade</h2>
+          <p>Economics and Personal Finance alongside comparative government, covering micro and macroeconomic principles, fiscal policy, investing, and global markets.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>Level 1 College</h2>
+          <p>Introductory university historiography, primary source analysis, historical argumentation, and survey topics in Western, World, and U.S. civilizations.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>World History</h2>
+          <p>Major turning points in human history from early civilizations and global trade routes to revolutions, imperialism, world conflicts, and modern geopolitics.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+
+      <a href="#" class="course-card">
+        <div>
+          <h2>American History</h2>
+          <p>Foundational American documents, democratic institutions, social reform movements, economic transformations, and the nation's evolving role in global affairs.</p>
+        </div>
+        <span class="start-link">Start Course &rarr;</span>
+      </a>
+    </div>
+  </main>
+
+</body>
+</html>
