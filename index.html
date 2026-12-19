@@ -179,20 +179,27 @@
       padding-left: 1.5rem;
     }
 
-    .avatar {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background-color: #1e293b;
-      color: #60a5fa;
-      font-weight: 700;
-      font-size: 1.2rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border: 2px solid #3b82f6;
-      margin-bottom: 0.3rem;
-    }
+    .avatar-circle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1.05rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  user-select: none;
+  overflow: hidden;
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.avatar-circle:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.35);
+}
 
     .profile-name {
       font-size: 0.9rem;
@@ -370,7 +377,7 @@
           <span class="date-text" id="current-date">Loading date...</span>
           <span class="gems-badge" id="top-gems-display">💎 0 Gems</span>
         </div>
-        <div id="dashboard-avatar" class="avatar-circle"></div>
+        <div id="dashboard-avatar" class="avatar-circle" onclick="window.location.href='profile.html'" title="View Profile" style="cursor:pointer;"></div>
 <span class="profile-name" id="profile-name-label">Sai</span>
 <button type="button" onclick="logout()" class="logout-btn">Log Out</button>
         </div>
@@ -489,7 +496,14 @@ const profileNameEl = document.getElementById("profile-name-label");
 if (profileNameEl) profileNameEl.textContent = studentName;
 
 const avatarEl = document.getElementById("dashboard-avatar");
-if (avatarEl) avatarEl.textContent = studentName.charAt(0).toUpperCase();
+if (avatarEl) {
+  const savedProfile = JSON.parse(localStorage.getItem("saiPrepProfile")) || {};
+  if (savedProfile.avatarIcon) {
+    avatarEl.textContent = savedProfile.avatarIcon;
+  } else {
+    avatarEl.textContent = (studentName || "S").charAt(0).toUpperCase();
+  }
+}
 
 // Update Points Box
 const pointsEl = document.getElementById("points-display");
