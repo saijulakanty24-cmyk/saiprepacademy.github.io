@@ -1,0 +1,880 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kindergarten Prep Science | Sai Prep Academy</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #1c1c1c;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 18px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .logo {
+      color: #ffffff;
+      font-size: 1.35rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    nav {
+      display: flex;
+      gap: 24px;
+    }
+
+    nav a {
+      color: #d4d4d4;
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #ffffff;
+    }
+
+    .gem-counter {
+      background-color: #162638;
+      border: 1px solid #2563eb;
+      color: #60a5fa;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+     main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 48px 28px 80px;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 44px;
+    }
+
+    .page-header h1 {
+      font-size: 2.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .page-header p {
+      color: #b5b5b5;
+      font-size: 1.02rem;
+    }
+
+    .topic-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .topic-tab {
+      background-color: #1e1e1e;
+      border: 1px solid #2d2d2d;
+      border-radius: 12px;
+      padding: 16px;
+      color: #d4d4d4;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .topic-tab:hover,
+    .topic-tab.active {
+      background-color: #262626;
+      border-color: #3b82f6;
+      color: #ffffff;
+    }
+
+    .topic-tab span {
+      display: block;
+      font-size: 0.78rem;
+      color: #60a5fa;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .topic-tab strong {
+      font-size: 1rem;
+      display: block;
+    }
+
+    .workspace {
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .lesson-sidebar {
+      background-color: #1c1c1c;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .lesson-sidebar h3 {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+
+    .lesson-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #d4d4d4;
+      text-align: left;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: all 0.15s ease;
+    }
+
+    .lesson-btn:hover {
+      background-color: #262626;
+      color: #ffffff;
+    }
+
+    .lesson-btn.active {
+      background-color: #1e293b;
+      border-color: #3b82f6;
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .lesson-content {
+      background-color: #1c1c1c;
+      border: 1px solid #2a2a2a;
+      border-radius: 14px;
+      padding: 32px;
+    }
+
+    .lesson-badge {
+      display: inline-block;
+      background-color: #1e293b;
+      color: #60a5fa;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .lesson-content h2 {
+      font-size: 1.85rem;
+      margin-bottom: 20px;
+    }
+
+    .video-box {
+      background-color: #121212;
+      border: 2px dashed #333333;
+      border-radius: 12px;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .video-box iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .video-placeholder-icon {
+      font-size: 2.5rem;
+      margin-bottom: 8px;
+    }
+
+    .overview-section h3,
+    .quiz-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      color: #f3f4f6;
+      border-bottom: 1px solid #2c2c2c;
+      padding-bottom: 8px;
+    }
+
+    .overview-section p {
+      color: #d1d5db;
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .quiz-section {
+      margin-top: 36px;
+    }
+
+    .quiz-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .gem-reward-tag {
+      background-color: #172554;
+      color: #93c5fd;
+      border: 1px solid #2563eb;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .question-card {
+      background-color: #141414;
+      border: 1px solid #2a2a2a;
+      border-radius: 10px;
+      padding: 18px;
+      margin-bottom: 16px;
+    }
+
+    .question-card p {
+      font-weight: 600;
+      margin-bottom: 12px;
+      color: #ffffff;
+    }
+
+    .options-list {
+      display: grid;
+      gap: 8px;
+    }
+
+    .option-btn {
+      background-color: #1f1f1f;
+      border: 1px solid #333333;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #e5e7eb;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: #2a2a2a;
+      border-color: #555555;
+    }
+
+    .option-btn.correct {
+      background-color: #064e3b;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background-color: #7f1d1d;
+      border-color: #ef4444;
+      color: #ffffff;
+    }
+
+    .q-feedback {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    @media (max-width: 900px) {
+      .topic-tabs { grid-template-columns: repeat(2, 1fr); }
+      .workspace { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <a href="index.html" class="logo">Sai Prep Academy</a>
+    <div class="nav-right">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="course.html">Courses</a>
+        <a href="science.html">Science</a>
+      </nav>
+      <div class="gem-counter">&#128142; <span id="gemTotal">0</span> Gems</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>Kindergarten Prep Science</h1>
+      <p>Choose a unit below, watch the video lesson, read the detailed study guide, and earn 7 gems for every quiz question you answer right.</p>
+    </div>
+
+    <div class="topic-tabs" id="topicTabs"></div>
+
+    <div class="workspace">
+      <aside class="lesson-sidebar">
+        <h3 id="sidebarTopicTitle">Lessons</h3>
+        <div id="lessonList"></div>
+      </aside>
+
+      <section class="lesson-content" id="lessonViewer"></section>
+    </div>
+  </main>
+
+  <script>
+    let totalGems = parseInt(localStorage.getItem("saiPrepGems") || "0", 10);
+    document.getElementById("gemTotal").textContent = totalGems;
+    const answeredQuestions = {};
+
+    const CURRICULUM = [
+     {
+        topic: "Basic Living Things",
+        lessons: [
+          {
+            title: "Lesson 1: Living vs. Nonliving Things",
+            videoUrl: "",
+            guide: [
+              "Every single thing in our world can be sorted into one of two big groups: living things or nonliving things. Living things are alive—they grow bigger over time, need food and water for energy, take in air to breathe, and can make baby living things like themselves. People, puppies, butterflies, oak trees, and tiny ladybugs are all living things because they change, grow, and react to the world around them.",
+              "Nonliving things are not alive. They do not eat food, drink water, breathe air, or grow on their own. A teddy bear, a wooden chair, a shiny rock, a bicycle, and a puddle of water are all nonliving things. Even if a toy robot walks or makes noise with batteries, it is still nonliving because it cannot grow bigger or have baby robots.",
+              "Scientists ask four special questions to test if something is living: Does it need food and water? Does it breathe air? Does it grow and change? Can it reproduce (make more of its own kind)? If the answer to all four questions is yes, you have found a living organism!"
+            ],
+            quiz: [
+              { q: "Which of these is a living thing?", opts: ["A growing puppy", "A plastic toy car", "A smooth river rock", "A wooden spoon"], a: 0 },
+              { q: "Which of these is a nonliving thing?", opts: ["A glass of water", "A sunflower", "A honeybee", "A kitten"], a: 0 },
+              { q: "What do all living things need to stay alive?", opts: ["Food, water, and air", "Batteries and wires", "Wheels and paint", "Shoes and hats"], a: 0 },
+              { q: "Why is a toy robot considered nonliving even when it moves?", opts: ["It does not grow, eat, or breathe", "It is made of fur", "It sleeps at night", "It drinks milk"], a: 0 },
+              { q: "Which living thing grows from a tiny seed into a tall plant?", opts: ["An oak tree", "A bicycle", "A brick wall", "A coffee mug"], a: 0 },
+              { q: "What happens to a living thing as it gets older?", opts: ["It grows and changes", "It turns into plastic", "It never changes at all", "It needs batteries"], a: 0 },
+              { q: "Which group contains ONLY living things?", opts: ["Frog, grass, and goldfish", "Rock, cloud, and frog", "Spoon, apple tree, and book", "Cat, shoe, and pencil"], a: 0 },
+              { q: "Is a wildflower growing in a meadow living or nonliving?", opts: ["Living, because it grows and needs water and sunlight", "Nonliving, because it cannot walk", "Nonliving, because it has no eyes", "Living, because it is made of metal"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: What Plants Need to Grow",
+            videoUrl: "",
+            guide: [
+              "Plants are living things, which means they need specific resources every day to stay healthy and grow strong. Unlike animals, plants cannot walk to a kitchen or a river when they are hungry or thirsty. Instead, plants stay rooted in one spot and gather everything they need right from their surroundings.",
+              "First, plants need sunlight. Green leaves act like tiny solar panels that catch warm light from the sun and use that energy to make their own food inside the leaf. Second, plants need water, which soaks into the soil and travels up through the plant's roots like drinking through a straw. Third, plants need air (specifically a gas called carbon dioxide) and healthy soil packed with tiny minerals and nutrients.",
+              "Plants also need enough space to spread their roots underground and stretch their leaves toward the sky. If a plant is kept in a dark closet without sunlight or goes too long without water, its leaves will droop, turn yellow, and stop growing."
+            ],
+            quiz: [
+              { q: "Where do green leaves get energy to make food for the plant?", opts: ["From sunlight", "From moonlight", "From plastic pots", "From rocks"], a: 0 },
+              { q: "Which part of a plant drinks up water from the soil?", opts: ["The roots", "The petals", "The seeds", "The thorns"], a: 0 },
+              { q: "What happens if a plant gets no water for a long time?", opts: ["It wilts and dries out", "It grows twice as fast", "It turns into a rock", "It learns to walk"], a: 0 },
+              { q: "Besides sunlight and water, what else does a plant need from around it?", opts: ["Air and nutrients from soil", "Juice and cookies", "Blankets and pillows", "Toys and blocks"], a: 0 },
+              { q: "Why do plants need space to grow?", opts: ["So their roots and leaves have room to spread out", "So they can run races", "So they can hide from the sun", "So they stay cold"], a: 0 },
+              { q: "What would happen to a healthy green plant placed inside a completely dark box for two weeks?", opts: ["Its leaves would turn pale or yellow and droop", "It would bloom bright flowers", "It would grow into a giant tree", "Nothing would change"], a: 0 },
+              { q: "How do plants get their food compared to animals?", opts: ["Plants make their own food using sunlight, water, and air", "Plants walk to find berries", "Plants hunt insects with teeth", "Plants do not need any energy"], a: 0 },
+              { q: "Which list shows the four main things a plant needs?", opts: ["Sunlight, water, air, and soil nutrients", "Milk, bread, shade, and sand", "Ice, darkness, wind, and metal", "Paint, glue, paper, and water"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Parts of a Plant",
+            videoUrl: "",
+            guide: [
+              "Every part of a plant has a very special job that helps the whole plant survive. Down underground, hidden in the dirt, are the roots. Roots work like anchors to hold the plant firmly in the ground so wind cannot blow it away, and they also soak up water and nutrients from the soil.",
+              "Growing up from the roots is the stem. The stem acts like a strong elevator and highway—it holds the plant upright toward the sun and carries water from the roots up to the leaves. Attached to the stem are the leaves, which catch sunlight and air to make food for the plant.",
+              "At the top of many plants, we find bright, colorful flowers. Flowers attract helpful insects like bees and butterflies, and flowers eventually make seeds. Inside every seed is a tiny baby plant waiting for warm soil and water so it can sprout and begin a brand-new life cycle!"
+            ],
+            quiz: [
+              { q: "Which plant part grows underground and holds the plant in the soil?", opts: ["The roots", "The flower", "The leaf", "The fruit"], a: 0 },
+              { q: "Which plant part carries water from the roots up to the leaves?", opts: ["The stem", "The petal", "The seed coat", "The pollen"], a: 0 },
+              { q: "Which part of a plant makes food using sunlight?", opts: ["The leaves", "The roots", "The dirt", "The bark"], a: 0 },
+              { q: "What is the main job of a flower on a plant?", opts: ["To make seeds for new plants", "To dig deeper into the dirt", "To block out all sunlight", "To keep the roots cold"], a: 0 },
+              { q: "What is hiding inside a seed?", opts: ["A tiny baby plant", "A drop of metal", "A grain of sand", "A small rock"], a: 0 },
+              { q: "Why do many flowers have bright colors and sweet smells?", opts: ["To attract bees and butterflies", "To scare away the sun", "To hide underground", "To turn into stones"], a: 0 },
+              { q: "Which part holds a tall sunflower upright so it does not fall over?", opts: ["The strong stem", "The petals", "The seeds", "The raindrops"], a: 0 },
+              { q: "If you look at a carrot, which part of the plant are you eating?", opts: ["The root", "The flower", "The leaf", "The seed"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 4: What Animals Need to Survive",
+            videoUrl: "",
+            guide: [
+              "Animals are living things that come in all shapes and sizes, from tiny ants to giant blue whales. Just like us, every animal needs four basic things every single day to survive: food, water, air, and shelter. Because animals cannot make their own food from sunlight like plants do, they must move around to find and eat food.",
+              "Different animals eat different kinds of food. Some animals, like rabbits, cows, and giraffes, eat only plants and leaves. Other animals, like lions, sharks, and owls, eat other animals. Bears, raccoons, and humans eat both plants and animals! All animals also need clean water to drink so their bodies can stay hydrated and healthy.",
+              "Animals also breathe oxygen from the air—land animals like dogs and birds breathe air using lungs, while fish breathe oxygen mixed into water using special feathery gills. Finally, animals need shelter, which is a safe home like a bird's nest, a bear's cave, or a rabbit's burrow that protects them from bad weather and predators."
+            ],
+            quiz: [
+              { q: "What are the four basic things every animal needs to survive?", opts: ["Food, water, air, and shelter", "Toys, clothes, beds, and books", "Cars, roads, lights, and music", "Rocks, sand, snow, and ice"], a: 0 },
+              { q: "Why do animals have to find and eat food?", opts: ["Because they cannot make food from sunlight like plants", "Because they do not need water", "Because they are nonliving", "Because they never sleep"], a: 0 },
+              { q: "What is a shelter for an animal?", opts: ["A safe home that protects it from weather and danger", "A type of crunchy food", "A bowl of drinking water", "A fast pair of wings"], a: 0 },
+              { q: "How do fish breathe oxygen underwater?", opts: ["Using their gills", "Using feathers", "Using roots", "Using their tails"], a: 0 },
+              { q: "Which of these is an example of an animal shelter?", opts: ["A bird's nest in a tree", "A puddle on a sidewalk", "A shiny pebble", "A falling leaf"], a: 0 },
+              { q: "What does a rabbit eat to get energy?", opts: ["Plants like grass, clover, and leaves", "Rocks and pebbles", "Metal and plastic", "Only rainwater"], a: 0 },
+              { q: "How do land animals like puppies and horses breathe air?", opts: ["With their lungs", "With gills", "With tree bark", "With scales"], a: 0 },
+              { q: "What happens if an animal cannot find water to drink?", opts: ["It cannot survive and stay healthy", "It turns into a plant", "It grows extra legs", "It no longer needs food"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Animal Body Coverings & How They Move",
+            videoUrl: "",
+            guide: [
+              "If you look closely at different animals, you will notice their bodies are covered in different ways to help them survive where they live. Mammals like bears, dogs, and squirrels have fur or hair that keeps them warm in cold weather. Birds are the only animals with feathers, which keep them warm and help their wings lift into the sky.",
+              "Fish and reptiles like snakes, lizards, and turtles are covered in hard, overlapping scales that protect their bodies like armor. Amphibians like frogs and salamanders have smooth, wet skin that helps them live both in water and on damp land.",
+              "Animals also move in special ways matched to their bodies. Birds and bats use wings to fly through the air; fish use fins and tails to swim smoothly underwater; cheetahs and deer use strong legs to run and leap; and snakes slither along the ground using muscles along their bellies."
+            ],
+            quiz: [
+              { q: "Which animals are the ONLY ones in the world that have feathers?", opts: ["Birds", "Fish", "Frogs", "Bears"], a: 0 },
+              { q: "How does thick fur help a polar bear or squirrel?", opts: ["It keeps their bodies warm", "It helps them breathe underwater", "It helps them fly in the clouds", "It turns them into plants"], a: 0 },
+              { q: "What covers the bodies of snakes, lizards, and most fish?", opts: ["Scales", "Feathers", "Wool sweaters", "Tree bark"], a: 0 },
+              { q: "What kind of skin does a frog have?", opts: ["Smooth, wet skin", "Thick wool fur", "Hard wooden bark", "Long colorful feathers"], a: 0 },
+              { q: "Which body parts help a fish steer and swim through water?", opts: ["Fins and a tail", "Wings and a beak", "Four hooves", "Antlers"], a: 0 },
+              { q: "How does a snake move from place to place without legs?", opts: ["It slithers using its muscles", "It flies with wings", "It hops on two feet", "It swims with fins in the sky"], a: 0 },
+              { q: "Which animal uses wings to fly?", opts: ["An eagle", "A goldfish", "A turtle", "A worm"], a: 0 },
+              { q: "Why do different animals have different body coverings?", opts: ["To protect them and help them survive in their homes", "So they can win fashion shows", "Because they are nonliving toys", "So they never need to eat"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Animal Habitats (Where Animals Live)",
+            videoUrl: "",
+            guide: [
+              "A habitat is the natural home or neighborhood where a plant or animal lives and finds everything it needs to survive. Just like you find food, water, and shelter in your home, animals are specially built for their own habitats.",
+              "In a forest habitat, tall trees provide nuts, berries, leaves, and cozy branches for squirrels, owls, deer, and black bears. In an ocean habitat, salty water covers most of Earth and is home to whales, dolphins, sea turtles, sharks, and colorful coral reefs.",
+              "A desert habitat is very hot and dry with very little rain, so camels, rattlesnakes, and prickly cacti have special ways to save water. Meanwhile, an Arctic polar habitat is freezing cold and covered in ice and snow, where polar bears, penguins, and Arctic foxes have thick blubber and warm fur to stay cozy."
+            ],
+            quiz: [
+              { q: "What is a habitat?", opts: ["The natural home where a plant or animal lives", "A type of thunderstorm", "A planet made of gas", "A toy box"], a: 0 },
+              { q: "Which animal lives in a salty ocean habitat?", opts: ["A dolphin", "A squirrel", "A camel", "A deer"], a: 0 },
+              { q: "What is the weather like in a desert habitat?", opts: ["Very hot and dry with little rain", "Freezing cold with deep snow", "Underwater all year", "Covered in icebergs"], a: 0 },
+              { q: "Which animal is built to survive in a freezing Arctic polar habitat?", opts: ["A polar bear", "A desert rattlesnake", "A tropical parrot", "A sea horse"], a: 0 },
+              { q: "Where would you most likely find a squirrel, a woodpecker, and a black bear?", opts: ["In a forest habitat", "At the bottom of the ocean", "On the surface of the sun", "In an icy desert"], a: 0 },
+              { q: "Why can a cactus survive easily in a dry desert?", opts: ["It stores water inside its thick stem", "It swims in deep rivers", "It eats fish", "It lives in snow"], a: 0 },
+              { q: "Could a goldfish survive if you placed it in a dry desert?", opts: ["No, because a goldfish needs a water habitat to breathe and swim", "Yes, because fish love sand", "Yes, because fish have fur", "Yes, because fish eat cacti"], a: 0 },
+              { q: "What does a good habitat give to the animals living there?", opts: ["Food, water, and shelter", "Video games and televisions", "Snowstorms every day", "Only rocks"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Parents and Their Offspring (Baby Animals)",
+            videoUrl: "",
+            guide: [
+              "Living things can have babies, and scientists call animal babies offspring. When you look at most baby animals, they look a lot like smaller versions of their parents! A kitten grows up to look like its mother cat, a puppy grows up to look like an adult dog, and a fawn (baby deer) has the same four legs, ears, and tail as its parents.",
+              "Even though offspring look similar to their parents, they can still have small differences. For example, one mother cat might have three kittens—one orange, one black, and one spotted! Baby animals also depend on their parents to feed them, keep them warm, and teach them how to stay safe while they are small.",
+              "Some baby animals go through big changes as they grow up. A tiny tadpole hatches from an egg in water with a tail and gills, and as it grows, it sprouts legs and becomes an adult frog! A fuzzy caterpillar hatches from an egg and later transforms inside a chrysalis into a beautiful butterfly."
+            ],
+            quiz: [
+              { q: "What do scientists call baby animals?", opts: ["Offspring", "Nonliving", "Planets", "Minerals"], a: 0 },
+              { q: "What is a baby cat called?", opts: ["A kitten", "A calf", "A tadpole", "A chick"], a: 0 },
+              { q: "What does a tadpole grow up to become?", opts: ["A frog", "A puppy", "A butterfly", "A horse"], a: 0 },
+              { q: "What does a caterpillar transform into?", opts: ["A butterfly", "A goldfish", "A turtle", "A duckling"], a: 0 },
+              { q: "How does a puppy compare to its adult dog parents?", opts: ["It looks like a smaller version of its parents", "It looks like a bird with wings", "It has fins instead of legs", "It is made of stone"], a: 0 },
+              { q: "What is a baby duck called?", opts: ["A duckling", "A fawn", "A cub", "A joey"], a: 0 },
+              { q: "Why do many baby animals stay close to their parents?", opts: ["For food, warmth, and protection", "To teach their parents how to fly", "Because baby animals are nonliving", "To build cars"], a: 0 },
+              { q: "Can kittens from the same mother cat have different fur colors?", opts: ["Yes, offspring can have small differences like fur color", "No, every kitten must be bright green", "No, kittens have feathers", "No, kittens never grow"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 8: Plant and Animal Life Cycles",
+            videoUrl: "",
+            guide: [
+              "Every living thing goes through a pattern of growing, changing, and making new life called a life cycle. A circle is a great way to picture a life cycle because it goes round and round from one generation to the next without stopping.",
+              "Let's follow the life cycle of a sunflower: First, a tiny seed is planted in warm, damp soil. Second, the seed sprouts a root down and a green shoot up—this baby plant is called a seedling. Third, the seedling grows tall into an adult plant with leaves and a big yellow flower. Fourth, the flower makes brand-new seeds that drop to the ground and start the cycle all over again!",
+              "Animals have life cycles too! A chicken begins inside an egg, hatches as a fluffy chick, and grows into an adult hen or rooster that can lay new eggs. A butterfly goes through four stages: egg, caterpillar (larva), chrysalis (pupa), and adult butterfly."
+            ],
+            quiz: [
+              { q: "What is a life cycle?", opts: ["The stages a living thing goes through as it grows and changes", "A bicycle with two wheels", "A type of rain cloud", "A rock rolling down a hill"], a: 0 },
+              { q: "What is the very first stage in a sunflower's life cycle?", opts: ["A seed", "A giant oak tree", "An egg", "A chrysalis"], a: 0 },
+              { q: "What do we call a tiny young plant that has just sprouted from a seed?", opts: ["A seedling", "A tadpole", "A cub", "A boulder"], a: 0 },
+              { q: "What are the four stages of a butterfly's life cycle in order?", opts: ["Egg, caterpillar, chrysalis, adult butterfly", "Seed, root, stem, flower", "Puppy, kitten, frog, bird", "Cloud, rain, puddle, snow"], a: 0 },
+              { q: "How does a chicken's life cycle begin?", opts: ["Inside an egg", "Inside an acorn", "Inside a chrysalis", "Underground like a root"], a: 0 },
+              { q: "Why is a life cycle shaped like a circle?", opts: ["Because adult plants and animals make new seeds or babies that start the cycle again", "Because all animals are round", "Because Earth is flat", "Because plants roll around"], a: 0 },
+              { q: "Which stage comes right after a caterpillar in a butterfly's life cycle?", opts: ["Chrysalis (pupa)", "Seedling", "Tadpole", "Egg"], a: 0 },
+              { q: "What does an adult apple tree make that starts new apple trees?", opts: ["Seeds inside its apples", "Eggs in a nest", "Caterpillars on leaves", "Pebbles in the dirt"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 9: Our Five Senses (How Humans Explore)",
+            videoUrl: "",
+            guide: [
+              "Humans are living things too, and we use five amazing senses every single second to learn about the world around us! Your five senses are sight, hearing, smell, taste, and touch, and each sense uses a special part of your body.",
+              "You use your eyes for sight to see colors, shapes, light, and movement. You use your ears for hearing to listen to music, voices, birds chirping, and loud thunder. You use your nose for smell to sniff sweet flowers, fresh cookies baking, or smoke.",
+              "You use your tongue for taste to enjoy sweet, salty, sour, and bitter flavors when you eat. Finally, you use your skin and hands for touch to feel whether something is soft like a kitten, hard like a rock, hot like warm soup, or cold like an ice cube!"
+            ],
+            quiz: [
+              { q: "Which body part do you use for your sense of sight?", opts: ["Your eyes", "Your ears", "Your nose", "Your toes"], a: 0 },
+              { q: "Which sense helps you hear a fire truck siren or your favorite song?", opts: ["Hearing", "Taste", "Smell", "Touch"], a: 0 },
+              { q: "Which body part do you use to smell a flower?", opts: ["Your nose", "Your elbows", "Your knees", "Your ears"], a: 0 },
+              { q: "Which sense tells you that an ice cube is cold and a kitten's fur is soft?", opts: ["Touch", "Hearing", "Sight", "Smell"], a: 0 },
+              { q: "Which body part has taste buds to tell if a lemon is sour or an apple is sweet?", opts: ["Your tongue", "Your eyes", "Your fingernails", "Your hair"], a: 0 },
+              { q: "How many senses do humans have?", opts: ["Five", "Two", "Ten", "One"], a: 0 },
+              { q: "If you close your eyes and listen to a bell ring, which sense are you using?", opts: ["Hearing", "Sight", "Taste", "Smell"], a: 0 },
+              { q: "Why are our five senses so important?", opts: ["They help us explore the world and stay safe from danger", "They help us turn into plants", "They help us breathe underwater", "They make us nonliving"], a: 0 },
+              { q: "Which two senses do you use most when eating a warm chocolate chip cookie?", opts: ["Taste and smell", "Hearing and sight only", "Touch and hearing only", "None of your senses"], a: 0 }
+            ]
+          }
+        ]
+      },
+       {
+            title: "Lesson 5: Wind and Moving Air",
+            videoUrl: "",
+            guide: [
+              "You cannot see air with your eyes, because air is invisible—but you can feel it and see what it moves! Whenever air moves across Earth's surface, we call it wind. A gentle wind is called a breeze, while a very strong wind is called a gale or gust.",
+              "Even though wind is invisible, you can spot clues of wind everywhere: flags flapping on flagpoles, pinwheels spinning, clouds drifting across the sky, sailboats gliding across a lake, and dandelions blowing seeds through the air.",
+              "Weather scientists use two special tools to study wind: a wind vane (or windsock) shows which direction the wind is blowing, and an anemometer has spinning cups that measure how fast the wind is blowing!"
+            ],
+            quiz: [
+              { q: "Can we see wind directly with our eyes?", opts: ["No, wind is invisible moving air, so we see what it moves", "Yes, wind is bright purple", "Yes, wind looks like bricks", "No, wind does not exist"], a: 0 },
+              { q: "What is a gentle, soft wind called?", opts: ["A breeze", "A blizzard", "A puddle", "A shadow"], a: 0 },
+              { q: "Which of these is a clue that it is windy outside?", opts: ["A flag flapping straight out on a flagpole", "A rock sitting still on the grass", "A book lying on a desk", "A sleeping cat indoors"], a: 0 },
+              { q: "Which weather tool spins in the wind to measure wind speed?", opts: ["An anemometer", "A thermometer", "A rain gauge", "A magnifying glass"], a: 0 },
+              { q: "Which tool points to show the direction the wind is coming from?", opts: ["A wind vane or windsock", "A ruler", "A scale", "A flashlight"], a: 0 },
+              { q: "How does wind help plants like dandelions?", opts: ["It carries their fluffy seeds to new places to grow", "It waters their roots", "It turns them into rocks", "It gives them sunlight"], a: 0 },
+              { q: "What powers a sailboat across the water?", opts: ["Wind pushing against its sails", "Gravity pulling it down", "Magnets underwater", "Ice cubes"], a: 0 },
+              { q: "What happens to tree branches during a very strong wind gust?", opts: ["They bend and sway back and forth", "They turn into metal", "They sink underground", "They stop needing sunlight"], a: 0 }
+            ]
+          },
+      {
+            title: "Lesson 6: Sun and Shadows (How Sunlight Warms Earth)",
+            videoUrl: "",
+            guide: [
+              "The sun is a giant, glowing star that gives Earth both light and heat every single day. When sunlight shines on rocks, soil, water, and sidewalks, it warms them up. That is why pavement feels warm on a sunny afternoon and cooler in the shade under a big tree!",
+              "Because light travels in straight lines, whenever your body, a tree, or a building blocks sunlight, a dark area forms on the ground behind it—that dark shape is called a shadow!",
+              "Your shadow changes size and direction throughout the day as the sun appears to move across the sky. In the early morning and late afternoon when the sun is low, your shadow is long and stretched out. At noon when the sun is high overhead, your shadow becomes very short!"
+            ],
+            quiz: [
+              { q: "What two important things does the sun give to Earth?", opts: ["Light and heat", "Snow and ice", "Rain and mud", "Rocks and sand"], a: 0 },
+              { q: "How is a shadow made?", opts: ["When an object blocks sunlight", "When moonlight freezes water", "When wind blows leaves", "When clouds rain"], a: 0 },
+              { q: "Where does the ground feel cooler on a hot sunny day?", opts: ["In the shade under a tree", "On dark black pavement in full sun", "On a metal slide in full sun", "On hot beach sand"], a: 0 },
+              { q: "When is your shadow the shortest during the day?", opts: ["Around noon when the sun is high overhead", "Early in the morning at sunrise", "Late in the afternoon at sunset", "At midnight"], a: 0 },
+              { q: "When is your shadow long and stretched out?", opts: ["In the morning and late afternoon when the sun is low", "At noon", "Inside a dark closet", "Never"], a: 0 },
+              { q: "Can you make a shadow in a completely dark room with no light at all?", opts: ["No, you need a light source to create a shadow", "Yes, shadows glow in the dark", "Yes, shadows are made of paint", "Only on Tuesdays"], a: 0 },
+              { q: "Why does a black asphalt driveway get warmer in the sun than white concrete?", opts: ["Dark colors absorb more heat from sunlight", "Dark colors are alive", "White concrete has ice inside it", "The sun never shines on white objects"], a: 0 },
+              { q: "Does your shadow move when you walk and wave your arms in the sun?", opts: ["Yes, your shadow copies your shape and movement", "No, shadows stay glued to one spot", "No, shadows run away from you", "Only if you wear red shoes"], a: 0 }
+            ]
+          },
+       {
+            title: "Lesson 7: Severe Weather & Staying Safe",
+            videoUrl: "",
+            guide: [
+              "Most days bring gentle weather like sunshine, breezes, or light rain. Sometimes, however, Earth has strong, powerful weather called severe weather—such as thunderstorms, blizzards, hurricanes, and tornadoes. Learning about severe weather helps us know exactly how to stay safe!",
+              "During a thunderstorm, dark clouds bring heavy rain, bright flashes of lightning, and loud booms of thunder. Because lightning is electricity, the safest place during a thunderstorm is indoors inside a sturdy building—away from tall trees, metal poles, and swimming pools.",
+              "During a winter blizzard, heavy snow and freezing winds make it hard to see, so families stay warm inside with flashlights and blankets. During a tornado—a fast-spinning funnel of wind—people move to a basement or an interior room with no windows until the storm passes."
+            ],
+            quiz: [
+              { q: "What is the safest place to go when you hear thunder or see lightning?", opts: ["Indoors inside a sturdy building", "Under a tall lonely tree", "Inside a swimming pool", "At the top of a metal slide"], a: 0 },
+              { q: "What is a blizzard?", opts: ["A severe winter storm with heavy snow and strong cold winds", "A hot sunny afternoon at the beach", "A gentle spring breeze", "A rainbow after light rain"], a: 0 },
+              { q: "What does a tornado look like?", opts: ["A fast-spinning funnel cloud of strong wind", "A calm lake", "A sunny blue sky", "A gentle snowfall"], a: 0 },
+              { q: "Where should you go to stay safe during a tornado warning?", opts: ["To a basement or an inside room away from windows", "Outside to watch the clouds", "Next to a large glass window", "Into a treehouse"], a: 0 },
+              { q: "What two things happen together during a thunderstorm?", opts: ["Bright flashes of lightning and loud booms of thunder", "Snowflakes and icebergs", "Dry heatwaves and sandstorms", "Clear skies and rainbows only"], a: 0 },
+              { q: "Why is it helpful for families to have a flashlight and extra water ready for big storms?", opts: ["In case the storm knocks out the electricity", "To make the storm louder", "To melt the rain", "To fly kites"], a: 0 },
+              { q: "What is a hurricane?", opts: ["A giant swirling ocean storm with very strong winds and heavy rain", "A small puddle", "A sunny spring day", "A cold glass of water"], a: 0 },
+              { q: "Who helps warn families when severe weather is on the way?", opts: ["Meteorologists (weather scientists) on TV, radio, and phones", "Astronauts on Mars", "Deep-sea divers", "Bakers"], a: 0 }
+            ]
+          }
+        ]
+      },
+    {
+        topic: "Earth and The Premise Of The Solar System",
+        lessons: [
+          {
+            title: "Lesson 1: What Earth Is Made Of (Land, Water & Air)",
+            videoUrl: "",
+            guide: [
+              "Planet Earth is our giant, round home floating in space, and it is made of three major parts: solid land, liquid water, and invisible air! When astronauts look at Earth from space, it looks like a glowing blue and green marble wrapped in white swirling clouds.",
+              "About three-quarters of Earth's surface is covered by water—mostly salty oceans, along with freshwater lakes, rivers, ponds, and frozen ice caps. The rest of Earth's surface is solid land made of rocks, soil, sand, towering mountains, flat plains, and deep valleys.",
+              "Surrounding the entire planet like a cozy invisible blanket is a layer of air called the atmosphere. The atmosphere holds the oxygen we breathe and keeps Earth warm enough for plants, animals, and people to live."
+            ],
+            quiz: [
+              { q: "What are the three main parts that make up Earth?", opts: ["Land, water, and air", "Metal, plastic, and glass", "Fire, smoke, and ash", "Cotton, paper, and wood"], a: 0 },
+              { q: "What covers the largest part of Earth's surface?", opts: ["Water (mostly oceans)", "Cities and roads", "Desert sand", "Snowy mountains"], a: 0 },
+              { q: "What is the invisible blanket of air wrapped around Earth called?", opts: ["The atmosphere", "The ocean", "A glacier", "A crater"], a: 0 },
+              { q: "What shape is planet Earth?", opts: ["A giant round sphere (ball)", "A flat square table", "A sharp triangle", "A long cylinder"], a: 0 },
+              { q: "Which of these is a freshwater body of water on land?", opts: ["A river or lake", "An ocean", "A mountain peak", "A sand dune"], a: 0 },
+              { q: "Why does Earth look mostly blue from outer space?", opts: ["Because oceans cover most of Earth's surface", "Because Earth is painted blue", "Because trees have blue leaves", "Because rocks are blue"], a: 0 },
+              { q: "What is solid land on Earth made of?", opts: ["Rocks, soil, and sand", "Only clouds", "Only saltwater", "Only ice"], a: 0 },
+              { q: "How does Earth's atmosphere help living things?", opts: ["It holds air to breathe and keeps the planet warm", "It turns rocks into candy", "It blocks all light forever", "It makes the oceans salty"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Rocks, Soil, and Natural Resources",
+            videoUrl: "",
+            guide: [
+              "If you dig a hole in your backyard, you will find soil and rocks! Rocks are hard, nonliving pieces of Earth that come in many colors, sizes, and textures—from giant mountains and heavy boulders down to tiny smooth pebbles and grains of sand.",
+              "Soil is the loose top layer of ground where plants grow. Soil is a rich mixture of tiny broken-down bits of rock, dead leaves, air, and water. Earthworms and insects tunnel through soil, helping keep it healthy for plant roots.",
+              "Water, air, rocks, soil, and trees are called natural resources because they come from nature and people use them every day to build homes, grow food, and stay alive. Taking care of Earth by recycling and keeping water clean protects our natural resources!"
+            ],
+            quiz: [
+              { q: "What is soil made of?", opts: ["Tiny pieces of rock, dead leaves, water, and air", "Melted plastic and metal", "Only blue water", "Fluffy clouds"], a: 0 },
+              { q: "What is a natural resource?", opts: ["Something useful that comes from nature, like water, soil, and trees", "A toy made in a factory", "A video game", "A plastic bottle"], a: 0 },
+              { q: "How do sand and tiny pebbles form over a very long time?", opts: ["Big rocks slowly break down into smaller pieces", "Clouds drop pebbles", "Plants grow rocks on branches", "Fish lay pebbles"], a: 0 },
+              { q: "Why is healthy soil important for plants?", opts: ["It holds water and nutrients for roots to grow", "It keeps plants in the dark", "It freezes plant leaves", "It turns plants into rocks"], a: 0 },
+              { q: "Which animal helps keep garden soil healthy by digging tunnels?", opts: ["An earthworm", "A shark", "An eagle", "A whale"], a: 0 },
+              { q: "Which of these is a natural resource?", opts: ["Clean water", "A plastic toy", "A television", "A rubber tire"], a: 0 },
+              { q: "How can kids help protect Earth's natural resources?", opts: ["By recycling, saving water, and not littering", "By throwing trash in rivers", "By wasting clean water", "By cutting down every tree"], a: 0 },
+              { q: "Are rocks living or nonliving things?", opts: ["Nonliving things", "Living animals", "Living plants", "Insects"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 3: Day and Night (How Earth Spins)",
+            videoUrl: "",
+            guide: [
+              "Every single day follows a regular pattern: bright daytime when the sun shines in the sky, followed by dark nighttime when we see the moon and stars. Why does day turn into night? It happens because Earth is slowly spinning like a giant top!",
+              "Scientists call Earth's spinning motion rotation. Earth takes 24 hours—one full day and night—to spin around once. Because Earth is a round ball, the sun can only shine on one half of Earth at a time.",
+              "The side of Earth facing toward the sun has bright daytime, while the side facing away from the sun is in shadow and has nighttime. As Earth keeps spinning smoothly, your town turns into the sunlight each morning (sunrise) and turns away into the shadow each evening (sunset)!"
+            ],
+            quiz: [
+              { q: "Why do we have day and night on Earth?", opts: ["Because Earth spins around while the sun shines on one side", "Because the sun turns off like a lightbulb at night", "Because clouds cover the whole world", "Because the moon pushes the sun away"], a: 0 },
+              { q: "How long does it take Earth to spin around one full time?", opts: ["24 hours (one full day and night)", "10 minutes", "100 years", "1 hour"], a: 0 },
+              { q: "When your part of Earth faces TOWARD the sun, what time of day is it?", opts: ["Daytime", "Midnight", "Nighttime", "Winter"], a: 0 },
+              { q: "When your part of Earth faces AWAY from the sun, what time of day is it?", opts: ["Nighttime", "Noon", "Morning", "Afternoon"], a: 0 },
+              { q: "What do we call Earth's spinning motion like a top?", opts: ["Rotation", "Evaporation", "Hibernation", "Precipitation"], a: 0 },
+              { q: "What happens in the morning when your town spins back into the sun's light?", opts: ["Sunrise", "Sunset", "A blizzard", "A lunar eclipse"], a: 0 },
+              { q: "Can the sun shine on both sides of Earth at the exact same moment?", opts: ["No, because Earth is a solid round ball", "Yes, Earth is clear like glass", "Yes, there are two suns", "Only on Sundays"], a: 0 },
+              { q: "Do we feel Earth spinning fast beneath our feet?", opts: ["No, Earth spins smoothly and steadily with everything on it", "Yes, we bounce up and down", "Yes, trees fall over every hour", "No, Earth never moves"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 4: The Sun (Our Neighborhood Star)",
+            videoUrl: "",
+            guide: [
+              "When you look up at the daytime sky, the brightest object you see is the Sun. Even though the sun looks like a medium-sized yellow circle from Earth, it is actually a gigantic star—a huge, blazing ball of hot glowing gases!",
+              "Why does the sun look so much bigger and brighter than the tiny twinkling stars we see at night? Because the sun is much, much closer to Earth than any other star in the universe! Over one million Earths could fit inside the sun.",
+              "The sun sits right at the center of our solar system, and its powerful gravity holds Earth and all the other planets in steady paths around it. Without the sun's light and warmth, Earth would be dark and frozen."
+            ],
+            quiz: [
+              { q: "What is the Sun?", opts: ["A giant star made of hot glowing gases", "A cold rocky planet", "A giant cloud of rain", "A glowing moon"], a: 0 },
+              { q: "Why does the sun look so much bigger than the stars we see at night?", opts: ["Because the sun is much closer to Earth than other stars", "Because the sun is smaller than a house", "Because night stars are made of ice", "Because the sun sits on top of clouds"], a: 0 },
+              { q: "Where is the sun located in our solar system?", opts: ["Right at the center", "At the very outside edge", "Underneath Earth's oceans", "Inside the moon"], a: 0 },
+              { q: "How many Earths could fit inside the gigantic sun?", opts: ["Over one million Earths", "Only two Earths", "Ten Earths", "Half an Earth"], a: 0 },
+              { q: "What keeps Earth and the other planets traveling around the sun?", opts: ["The sun's strong gravity", "Giant invisible ropes", "Wind blowing from clouds", "Magnets on the moon"], a: 0 },
+              { q: "What would Earth be like without the sun?", opts: ["Dark and freezing cold", "Hot and bright", "Filled with tropical beaches", "The exact same as today"], a: 0 },
+              { q: "Should you ever look directly at the bright sun with your eyes?", opts: ["No, sunlight is so bright it can hurt your eyes", "Yes, for ten minutes", "Only through binoculars", "Yes, at noon"], a: 0 },
+              { q: "What two forms of energy does the sun send to Earth every day?", opts: ["Light and heat", "Sound and rain", "Snow and wind", "Rocks and soil"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 5: The Moon and Its Changing Shapes (Phases)",
+            videoUrl: "",
+            guide: [
+              "Look up into the night sky and you will often see Earth's closest neighbor in space: the Moon! The moon is a giant round ball of gray rock covered in dust and bowl-shaped holes called craters. Unlike the sun, the moon does not make its own light—it shines like a giant mirror because sunlight bounces off its rocky surface!",
+              "As the moon travels in a circle around Earth once every month (about 29 days), we see different amounts of its sunlit side. Sometimes the moon looks like a big, bright round circle called a Full Moon. Other times it looks like a half circle (Quarter Moon) or a thin banana slice called a Crescent Moon.",
+              "Scientists call these changing shapes the phases of the moon. Even though the moon looks like it changes shape, the moon itself is always a round rock—only the sunlit part we can see from Earth changes!"
+            ],
+            quiz: [
+              { q: "What is the Moon made of?", opts: ["Solid rock and gray dust", "Hot glowing fire", "Fluffy white clouds", "Liquid water"], a: 0 },
+              { q: "How does the moon shine brightly in the night sky?", opts: ["Sunlight bounces off the moon's surface like a mirror", "The moon has giant lightbulbs inside it", "The moon is made of burning gas", "Lightning hits the moon"], a: 0 },
+              { q: "What do we call the bowl-shaped holes on the moon's surface?", opts: ["Craters", "Puddles", "Volcanoes of water", "Nests"], a: 0 },
+              { q: "What is the moon called when it looks like a complete bright round circle?", opts: ["A Full Moon", "A New Moon", "A Crescent Moon", "A Half Moon"], a: 0 },
+              { q: "What is the moon called when it looks like a thin curved banana slice?", opts: ["A Crescent Moon", "A Full Moon", "A Square Moon", "A Sun"], a: 0 },
+              { q: "Does the moon actually change its real physical shape each week?", opts: ["No, it is always a round ball; we just see different sunlit parts", "Yes, it melts and grows back", "Yes, clouds eat half of it", "Yes, it turns into a triangle"], a: 0 },
+              { q: "About how long does it take the moon to travel around Earth once?", opts: ["About one month (29 days)", "One hour", "Ten years", "One minute"], a: 0 },
+              { q: "What do we call the repeating pattern of the moon's changing shapes?", opts: ["Phases of the moon", "Seasons of the year", "Life cycles", "Weather forecasts"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 6: Stars and Constellations in the Night Sky",
+            videoUrl: "",
+            guide: [
+              "When the sun goes down and the sky turns dark, thousands of tiny twinkling lights appear—those are stars! Just like our sun, every star in the night sky is a gigantic ball of hot, glowing gas. They look like tiny pinpoints of light only because they are trillions of miles away in deep space.",
+              "Long ago, people looked up at the night sky and played 'connect-the-dots' with bright stars to imagine pictures of animals, heroes, and objects. A group of stars that forms an imaginary picture in the sky is called a constellation!",
+              "One famous star pattern is the Big Dipper, which looks like a giant soup ladle with a handle and a cup. Stars are actually in the sky during the daytime too, but the bright glare of our nearby sun hides them until night falls."
+            ],
+            quiz: [
+              { q: "What are the tiny twinkling lights we see in the night sky?", opts: ["Distant stars made of hot glowing gas", "Fireflies flying to the moon", "Holes poked in a black blanket", "Airplanes"], a: 0 },
+              { q: "Why do night stars look so much smaller than our sun?", opts: ["Because they are much farther away from Earth", "Because they are smaller than marbles", "Because they are cold ice balls", "Because clouds shrink them"], a: 0 },
+              { q: "What is a constellation?", opts: ["A group of stars that forms an imaginary picture in the sky", "A type of thunderstorm", "A rocky planet", "A space rocket"], a: 0 },
+              { q: "Which famous star pattern looks like a giant soup spoon or ladle?", opts: ["The Big Dipper", "The Full Moon", "Saturn's Rings", "A Rainbow"], a: 0 },
+              { q: "Where do stars go during the daytime?", opts: ["They stay in space, hidden by the bright light of the sun", "They fall into the ocean", "They turn off like lamps", "They hide behind trees"], a: 0 },
+              { q: "Which tool helps astronomers see distant stars and planets up close?", opts: ["A telescope", "A thermometer", "A stethoscope", "A shovel"], a: 0 },
+              { q: "Are stars living things or nonliving objects in space?", opts: ["Nonliving balls of hot glowing gas", "Living animals", "Living plants", "Insects"], a: 0 },
+              { q: "Is our Sun also a star?", opts: ["Yes, the Sun is the closest star to Earth", "No, the Sun is a planet", "No, the Sun is a moon", "No, the Sun is a cloud"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Meet the Eight Planets of Our Solar System",
+            videoUrl: "",
+            guide: [
+              "Our solar system is a big family of space objects that travel around the Sun! At the center sits the Sun, and orbiting around it in giant oval paths are eight planets. In order from closest to the Sun to farthest away, the eight planets are: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, and Neptune.",
+              "The four inner planets closest to the Sun—Mercury, Venus, Earth, and Mars—are small and made of solid rock. Mercury is the closest and fastest planet, Venus is the hottest planet wrapped in thick clouds, Earth is our water-covered home with life, and Mars is the rusty 'Red Planet.'",
+              "The four outer planets—Jupiter, Saturn, Uranus, and Neptune—are gigantic planets made mostly of gas and ice! Jupiter is the biggest planet of all, Saturn is famous for its wide, icy rings, Uranus spins tilted on its side, and Neptune is a deep blue windy world."
+            ],
+            quiz: [
+              { q: "How many planets orbit around the Sun in our solar system?", opts: ["Eight", "Two", "Twenty", "One"], a: 0 },
+              { q: "Which planet is the third planet from the Sun and home to all known life?", opts: ["Earth", "Mars", "Saturn", "Mercury"], a: 0 },
+              { q: "Which planet is the largest in our solar system?", opts: ["Jupiter", "Mercury", "Mars", "Earth"], a: 0 },
+              { q: "Which planet is famous for its bright, wide rings made of ice and rock?", opts: ["Saturn", "Venus", "Mars", "Mercury"], a: 0 },
+              { q: "Which planet is known as the dusty 'Red Planet'?", opts: ["Mars", "Neptune", "Uranus", "Saturn"], a: 0 },
+              { q: "Which planet is closest to the Sun?", opts: ["Mercury", "Neptune", "Jupiter", "Earth"], a: 0 },
+              { q: "What are the four inner planets (Mercury, Venus, Earth, Mars) made of?", opts: ["Solid rock", "Cotton candy", "Liquid juice", "Wood"], a: 0 },
+              { q: "What do all eight planets travel around?", opts: ["The Sun", "The Moon", "Mars", "A cloud"], a: 0 }
+            ]
+          },
+            {
+            title: "Lesson 8: Space Exploration & Astronauts",
+            videoUrl: "",
+            guide: [
+              "People have always looked up at the stars and dreamed of exploring space! Today, brave scientists and explorers called astronauts ride powerful rockets past Earth's atmosphere into outer space to learn about our solar system.",
+              "Because there is no air to breathe and extreme hot and cold temperatures in space, astronauts wear special white spacesuits that carry oxygen, keep them warm or cool, and protect them like a personal spaceship. In 1969, astronauts landed on the Moon for the very first time and brought back moon rocks to study!",
+              "Scientists also send robotic spacecraft and rovers—like the Curiosity and Perseverance rovers driving across Mars—to take photos, test rocks, and send discoveries back to Earth."
+            ],
+            quiz: [
+              { q: "What do we call a person trained to travel and work in outer space?", opts: ["An astronaut", "A firefighter", "A marine biologist", "A chef"], a: 0 },
+              { q: "Why must astronauts wear special spacesuits outside their spacecraft?", opts: ["To give them air to breathe and protect them from extreme temperatures", "To help them swim in oceans", "Because spacesuits are fashionable", "To make them heavier"], a: 0 },
+              { q: "What vehicle blasts off with powerful engines to carry astronauts into space?", opts: ["A rocket", "A submarine", "A bicycle", "A school bus"], a: 0 },
+              { q: "Which place in space did human astronauts walk on in 1969?", opts: ["The Moon", "The Sun", "Jupiter", "Neptune"], a: 0 },
+              { q: "What is a space rover?", opts: ["A robotic vehicle that drives on planets like Mars to take pictures and study rocks", "A type of star", "A rain cloud", "A submarine"], a: 0 },
+              { q: "Why do astronauts float inside a space station orbiting Earth?", opts: ["Because they are in free-fall microgravity around Earth", "Because they have wings", "Because the station is underwater", "Because they wear magnetic shoes"], a: 0 },
+              { q: "Can a rocket fly to the Sun and land on it?", opts: ["No, the Sun is made of super-hot gas and would melt any spacecraft", "Yes, at night when it is cold", "Yes, because the Sun is made of grass", "Yes, with a parachute"], a: 0 },
+              { q: "How do Mars rovers share what they find with scientists on Earth?", opts: ["They send radio signals and photos back to Earth", "They mail paper letters", "Astronauts walk to Mars every week", "They shout across space"], a: 0 }
+            ]
+          }
+        ]
+      }
+    ];
+    let currentTopicIdx = 0;
+    let currentLessonIdx = 0;
+
+    function renderTopicTabs() {
+      const container = document.getElementById("topicTabs");
+      container.innerHTML = "";
+      CURRICULUM.forEach((unit, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "topic-tab" + (idx === currentTopicIdx ? " active" : "");
+        btn.innerHTML =
+          "<span>Unit " + (idx + 1) + " &bull; " + unit.lessons.length + " Lessons</span>" +
+          "<strong>" + unit.topic + "</strong>";
+        btn.addEventListener("click", () => {
+          currentTopicIdx = idx;
+          currentLessonIdx = 0;
+          renderTopicTabs();
+          renderLessonList();
+          renderLessonContent();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderLessonList() {
+      const unit = CURRICULUM[currentTopicIdx];
+      document.getElementById("sidebarTopicTitle").textContent = unit.topic;
+      const list = document.getElementById("lessonList");
+      list.innerHTML = "";
+      unit.lessons.forEach((lesson, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "lesson-btn" + (idx === currentLessonIdx ? " active" : "");
+        btn.textContent = lesson.title;
+        btn.addEventListener("click", () => {
+          currentLessonIdx = idx;
+          renderLessonList();
+          renderLessonContent();
+        });
+        list.appendChild(btn);
+      });
+    }
+
+    function renderLessonContent() {
+      const unit = CURRICULUM[currentTopicIdx];
+      const lesson = unit.lessons[currentLessonIdx];
+      const viewer = document.getElementById("lessonViewer");
+
+      const videoHTML = lesson.videoUrl
+        ? '<iframe src="' + lesson.videoUrl + '" allowfullscreen></iframe>'
+        : '<div class="video-placeholder-icon">&#127909;</div>' +
+          '<strong>Video Lesson Spot</strong>' +
+          '<span style="color:#9ca3af;font-size:0.88rem;margin-top:4px;">Paste your YouTube embed link into <code>videoUrl</code> for ' + lesson.title + '</span>';
+
+      const guideHTML = lesson.guide.map(p => "<p>" + p + "</p>").join("");
+
+      const quizHTML = lesson.quiz.map((item, qIdx) => {
+        const qKey = currentTopicIdx + "-" + currentLessonIdx + "-" + qIdx;
+        const savedChoice = answeredQuestions[qKey];
+        const optsHTML = item.opts.map((optText, oIdx) => {
+          let cls = "option-btn";
+          let disabled = "";
+          if (savedChoice !== undefined) {
+            disabled = "disabled";
+            if (oIdx === item.a) cls += " correct";
+            else if (oIdx === savedChoice) cls += " wrong";
+          }
+          return '<button class="' + cls + '" ' + disabled + ' onclick="handleAnswer(' + qIdx + ', ' + oIdx + ')">' + optText + '</button>';
+        }).join("");
+
+        let feedbackHTML = "";
+        if (savedChoice !== undefined) {
+          feedbackHTML = savedChoice === item.a
+            ? '<div class="q-feedback" style="color:#34d399;">&#9989; Correct! +7 Gems earned!</div>'
+            : '<div class="q-feedback" style="color:#f87171;">&#10060; Not quite — the correct answer is highlighted in green.</div>';
+        }
+
+        return '<div class="question-card">' +
+          '<p>' + (qIdx + 1) + '. ' + item.q + '</p>' +
+          '<div class="options-list">' + optsHTML + '</div>' +
+          feedbackHTML +
+          '</div>';
+      }).join("");
+
+      viewer.innerHTML =
+        '<span class="lesson-badge">' + unit.topic + '</span>' +
+        '<h2>' + lesson.title + '</h2>' +
+        '<div class="video-box">' + videoHTML + '</div>' +
+        '<div class="overview-section"><h3>Detailed Lesson Overview</h3>' + guideHTML + '</div>' +
+        '<div class="quiz-section">' +
+          '<div class="quiz-header-row">' +
+            '<h3>Practice Quiz (' + lesson.quiz.length + ' Questions)</h3>' +
+            '<span class="gem-reward-tag">&#128142; +7 Gems per correct answer</span>' +
+          '</div>' +
+          quizHTML +
+        '</div>';
+    }
+
+    function handleAnswer(qIdx, chosenIdx) {
+      const qKey = currentTopicIdx + "-" + currentLessonIdx + "-" + qIdx;
+      if (answeredQuestions[qKey] !== undefined) return;
+      answeredQuestions[qKey] = chosenIdx;
+      const correctIdx = CURRICULUM[currentTopicIdx].lessons[currentLessonIdx].quiz[qIdx].a;
+      if (chosenIdx === correctIdx) {
+        totalGems += 7;
+        localStorage.setItem("saiPrepGems", totalGems);
+        document.getElementById("gemTotal").textContent = totalGems;
+      }
+      renderLessonContent();
+    }
+
+    renderTopicTabs();
+    renderLessonList();
+    renderLessonContent();
+  </script>
+
+</body>
+</html>
