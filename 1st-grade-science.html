@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1st Grade Science | Sai Prep Academy</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: #141414;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    header {
+      background-color: #1c1c1c;
+      border-bottom: 1px solid #2a2a2a;
+      padding: 18px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .logo { color: #ffffff; font-size: 1.35rem; font-weight: 700; text-decoration: none; }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    nav { display: flex; gap: 24px; }
+    nav a { color: #d4d4d4; text-decoration: none; font-size: 0.95rem; transition: color 0.2s ease; }
+    nav a:hover { color: #ffffff; }
+    .gem-counter {
+      background-color: #162638;
+      border: 1px solid #2563eb;
+      color: #60a5fa;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    main { max-width: 1200px; margin: 0 auto; padding: 48px 28px 80px; }
+    .page-header { text-align: center; margin-bottom: 44px; }
+    .page-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; }
+    .page-header p { color: #b5b5b5; font-size: 1.02rem; }
+    .topic-tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 32px; }
+    .topic-tab {
+      background-color: #1e1e1e;
+      border: 1px solid #2d2d2d;
+      border-radius: 12px;
+      padding: 14px;
+      color: #d4d4d4;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .topic-tab:hover, .topic-tab.active { background-color: #262626; border-color: #3b82f6; color: #ffffff; }
+    .topic-tab span { display: block; font-size: 0.76rem; color: #60a5fa; font-weight: 600; margin-bottom: 4px; }
+    .topic-tab strong { font-size: 0.95rem; display: block; }
+    .workspace { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; }
+    .lesson-sidebar { background-color: #1c1c1c; border: 1px solid #2a2a2a; border-radius: 14px; padding: 18px; }
+    .lesson-sidebar h3 {
+      font-size: 0.95rem;
+      color: #9ca3af;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #2a2a2a;
+    }
+    .lesson-btn {
+      width: 100%;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #d4d4d4;
+      text-align: left;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 6px;
+      transition: all 0.15s ease;
+    }
+    .lesson-btn:hover { background-color: #262626; color: #ffffff; }
+    .lesson-btn.active { background-color: #1e293b; border-color: #3b82f6; color: #ffffff; font-weight: 600; }
+    .lesson-content { background-color: #1c1c1c; border: 1px solid #2a2a2a; border-radius: 14px; padding: 32px; }
+    .lesson-badge {
+      display: inline-block;
+      background-color: #1e293b;
+      color: #60a5fa;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+    .lesson-content h2 { font-size: 1.85rem; margin-bottom: 20px; }
+    .video-box {
+      background-color: #121212;
+      border: 2px dashed #333333;
+      border-radius: 12px;
+      aspect-ratio: 16 / 9;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 28px;
+      overflow: hidden;
+      text-align: center;
+      padding: 20px;
+    }
+    .video-box iframe { width: 100%; height: 100%; border: none; }
+    .video-placeholder-icon { font-size: 2.5rem; margin-bottom: 8px; }
+    .overview-section h3, .quiz-section h3 {
+      font-size: 1.3rem;
+      margin-bottom: 14px;
+      color: #f3f4f6;
+      border-bottom: 1px solid #2c2c2c;
+      padding-bottom: 8px;
+    }
+    .overview-section p { color: #d1d5db; margin-bottom: 14px; font-size: 0.98rem; }
+    .quiz-section { margin-top: 36px; }
+    .quiz-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .gem-reward-tag {
+      background-color: #172554;
+      color: #93c5fd;
+      border: 1px solid #2563eb;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+    .question-card { background-color: #141414; border: 1px solid #2a2a2a; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+    .question-card p { font-weight: 600; margin-bottom: 12px; color: #ffffff; }
+    .options-list { display: grid; gap: 8px; }
+    .option-btn {
+      background-color: #1f1f1f;
+      border: 1px solid #333333;
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: #e5e7eb;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+    }
+    .option-btn:hover:not(:disabled) { background-color: #2a2a2a; border-color: #555555; }
+    .option-btn.correct { background-color: #064e3b; border-color: #10b981; color: #ffffff; }
+    .option-btn.wrong { background-color: #7f1d1d; border-color: #ef4444; color: #ffffff; }
+    .q-feedback { margin-top: 10px; font-size: 0.86rem; font-weight: 600; }
+    @media (max-width: 960px) {
+      .topic-tabs { grid-template-columns: repeat(2, 1fr); }
+      .workspace { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="index.html" class="logo">Sai Prep Academy</a>
+    <div class="nav-right">
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="course.html">Courses</a>
+        <a href="science.html">Science</a>
+      </nav>
+      <div class="gem-counter">&#128142; <span id="gemTotal">0</span> Gems</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>1st Grade Science</h1>
+      <p>Choose a unit below, watch the video lesson, read the detailed study guide, and earn 7 gems for every quiz question you answer right.</p>
+    </div>
+    <div class="topic-tabs" id="topicTabs"></div>
+    <div class="workspace">
+      <aside class="lesson-sidebar">
+        <h3 id="sidebarTopicTitle">Lessons</h3>
+        <div id="lessonList"></div>
+      </aside>
+      <section class="lesson-content" id="lessonViewer"></section>
+    </div>
+  </main>
+
+  <script>
+    let totalGems = parseInt(localStorage.getItem("saiPrepGems") || "0", 10);
+    document.getElementById("gemTotal").textContent = totalGems;
+
+    const CURRICULUM = [
+        {
+        topic: "Light and Sound",
+        lessons: [
+          {
+            title: "Lesson 1: What Is Light? (Natural & Artificial Sources)",
+            videoUrl: "",
+            guide: [
+              "Light is a form of energy that travels in straight lines and allows our eyes to see the world around us! Without light, everything in a room or outside at night would look completely pitch black. Anything that makes its own light is called a light source.",
+              "Light sources fall into two groups: natural light sources and artificial (human-made) light sources. The Sun is Earth's biggest and most important natural light source, along with distant stars, lightning bolts, and glowing fireflies. Artificial light sources are made by people, such as lightbulbs, flashlights, lamps, and phone screens.",
+              "Some shiny objects like mirrors, bicycle reflectors, and the Moon look bright, but they are NOT true light sources—they simply bounce light coming from another source!"
+            ],
+            quiz: [
+              { q: "What is light?", opts: ["A form of energy that lets us see things", "A solid rock underground", "A type of cold wind", "A liquid in rivers"], a: 0 },
+              { q: "Which of these is Earth's most important natural light source?", opts: ["The Sun", "A flashlight", "A bedroom lamp", "A mirror"], a: 0 },
+              { q: "Which of these is an artificial (human-made) light source?", opts: ["A lightbulb", "A star", "Lightning", "A firefly"], a: 0 },
+              { q: "Why can you NOT see colors or toys inside a completely dark closet with no light?", opts: ["Because eyes need light bouncing off objects to see them", "Because toys disappear in the dark", "Because air turns black", "Because eyes close automatically"], a: 0 },
+              { q: "Is the Moon a true light source like the Sun?", opts: ["No, the Moon only reflects sunlight like a giant mirror", "Yes, the Moon is made of fire", "Yes, the Moon has batteries", "Yes, the Moon is a burning star"], a: 0 },
+              { q: "Which living insect is a natural light source at night?", opts: ["A firefly", "An ant", "A ladybird", "A caterpillar"], a: 0 },
+              { q: "How does light travel from a flashlight?", opts: ["In straight lines", "In slow zigzags", "Only in circles", "Underground"], a: 0 },
+              { q: "Which object only reflects light instead of making its own?", opts: ["A bathroom mirror", "A lit candle", "A glowing campfire", "A turned-on TV screen"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: How Light Travels Through Materials (Transparent, Translucent & Opaque)",
+            videoUrl: "",
+            guide: [
+              "When a beam of light hits different objects, different things happen depending on what the object is made of! Scientists sort materials into three groups based on how much light passes through them: transparent, translucent, and opaque.",
+              "Transparent materials let almost all light pass right through so you can see clearly through them—like a clean glass window, clear water, or eyeglasses. Translucent materials let only SOME light pass through, scattering it so things behind look blurry—like frosted bathroom glass, wax paper, or thin tissue paper.",
+              "Opaque materials block ALL light from passing through—like a wooden door, a brick wall, metal, or your own body! Because opaque objects stop light completely, they create dark shadows behind them."
+            ],
+            quiz: [
+              { q: "What happens when light shines on a transparent glass window?", opts: ["Almost all light passes straight through clearly", "All light is blocked completely", "The glass turns into ice", "Light bounces backward only"], a: 0 },
+              { q: "Which word describes a material like wax paper that lets SOME light through but looks blurry?", opts: ["Translucent", "Transparent", "Opaque", "Magnetic"], a: 0 },
+              { q: "Which word describes a wooden door that blocks ALL light?", opts: ["Opaque", "Transparent", "Translucent", "Invisible"], a: 0 },
+              { q: "Which object is transparent?", opts: ["Clear eyeglasses", "A thick cardboard box", "A metal frying pan", "A brick wall"], a: 0 },
+              { q: "Which type of material creates the darkest shadow when light shines on it?", opts: ["An opaque object", "A clear glass cup", "Clean air", "Pure water"], a: 0 },
+              { q: "Why are windshields on cars made of transparent glass?", opts: ["So the driver can see clearly through them", "So light is completely blocked", "So wind cannot blow", "So the car is heavier"], a: 0 },
+              { q: "What happens if you shine a flashlight at a solid metal spoon?", opts: ["The opaque spoon blocks the light and casts a shadow", "The light shines right through the metal", "The spoon becomes invisible", "The light turns into sound"], a: 0 },
+              { q: "Which item is translucent?", opts: ["A sheet of frosted plastic or wax paper", "A solid wooden block", "Clear air", "A rock"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Mirrors and Reflection (Bouncing Light)",
+            videoUrl: "",
+            guide: [
+              "Have you ever seen your face smiling back at you in a bathroom mirror or a calm pond? That happens because of reflection! Reflection is when light hits a smooth, shiny surface and bounces back instead of passing through.",
+              "Smooth, flat, shiny surfaces like mirrors, polished metal spoons, and still water reflect light evenly so you see a clear picture (an image) of yourself. Rough or bumpy surfaces like brick walls, tree bark, and carpet scatter light in many directions so you cannot see a reflection.",
+              "People use reflection every day to stay safe and explore—cars use rearview mirrors so drivers can see behind them, dentists use tiny mirrors to check back teeth, and bicycles have shiny reflectors so car headlights bounce off them at night!"
+            ],
+            quiz: [
+              { q: "What is reflection?", opts: ["When light bounces off a smooth, shiny surface", "When sound travels through a string", "When water freezes into snow", "When a plant grows roots"], a: 0 },
+              { q: "Which surface gives the clearest reflection of your face?", opts: ["A smooth glass mirror", "A rough brick wall", "Fuzzy carpet", "Tree bark"], a: 0 },
+              { q: "Why do bicycles have shiny reflectors on the back and wheels?", opts: ["To bounce car headlights back so drivers can see the bike at night", "To make the bike pedal faster", "To block the wind", "To make music"], a: 0 },
+              { q: "What happens when a flashlight beam hits a mirror at an angle?", opts: ["The light beam bounces off in a new straight direction", "The mirror absorbs all the light", "The flashlight turns off", "The light stops moving"], a: 0 },
+              { q: "Can still, calm water in a puddle or lake reflect trees and clouds?", opts: ["Yes, smooth water acts like a mirror", "No, water never reflects light", "Only when it is boiling", "Only in the dark"], a: 0 },
+              { q: "Why can you NOT see your face clearly in a piece of crumpled aluminum foil?", opts: ["The bumps scatter the reflected light in different directions", "Foil is transparent", "Foil is a light source", "Foil has no metal"], a: 0 },
+              { q: "How do rearview mirrors help car drivers?", opts: ["They reflect light from cars behind so the driver can see safely", "They cool down the engine", "They steer the tires", "They block all sunlight"], a: 0 },
+              { q: "What is needed in a room for a mirror to show a reflection?", opts: ["A source of light", "Loud music", "Cold ice", "A magnet"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Shadows and Light Beams",
+            videoUrl: "",
+            guide: [
+              "When an opaque object blocks a beam of light, a dark shape called a shadow appears on the surface behind it! Because light travels only in straight lines and cannot bend around solid objects, the area behind the object stays dark while light shines all around it.",
+              "You can change the size and shape of a shadow just by moving the light source or the object! When you hold your hand close to a flashlight, it blocks a lot of the spreading light beam and makes a giant shadow on the wall. When you move your hand farther away from the flashlight, the shadow shrinks smaller.",
+              "The position of the light source also changes where the shadow falls: a shadow always forms on the exact opposite side of the object from the light!"
+            ],
+            quiz: [
+              { q: "What creates a shadow?", opts: ["An opaque object blocking a beam of light", "A mirror bouncing light", "Clear glass letting light through", "Cold air freezing water"], a: 0 },
+              { q: "Where does a shadow always appear compared to the light source?", opts: ["On the opposite side of the object from the light", "Right on top of the lightbulb", "Underneath clear glass only", "Inside the flashlight"], a: 0 },
+              { q: "How can you make a hand shadow look BIGGER on a wall?", opts: ["Move your hand closer to the flashlight", "Turn off the flashlight", "Move your hand into a dark room", "Use clear plastic wrap"], a: 0 },
+              { q: "What happens to a shadow when you move an object farther away from a lamp?", opts: ["The shadow gets smaller", "The shadow grows huge", "The shadow turns bright yellow", "The shadow floats away"], a: 0 },
+              { q: "Why can light NOT curve behind a solid wooden block?", opts: ["Because light travels in straight lines", "Because light is too heavy", "Because wood is transparent", "Because shadows push light away"], a: 0 },
+              { q: "If the Sun is behind you while you walk, where will your shadow be?", opts: ["In front of you on the ground", "Behind your back", "High up in the clouds", "Nowhere"], a: 0 },
+              { q: "Which object will make the clearest, darkest shadow?", opts: ["A solid rubber ball", "A clear glass cup", "A clean windowpane", "A bubble"], a: 0 },
+              { q: "What happens to all shadows in a room when you switch off the only light?", opts: ["The shadows disappear because there is no light to block", "The shadows glow green", "The shadows double in size", "Nothing changes"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: What Is Sound? (Vibrations Make Sound)",
+            videoUrl: "",
+            guide: [
+              "Close your eyes for a moment and listen—you might hear a clock ticking, birds singing, or footsteps in the hall. Sound is a type of energy you can hear, and every single sound in the universe is made by vibrations!",
+              "A vibration is a very fast back-and-forth movement. When you pluck a rubber band or a guitar string, you can actually see it blurring back and forth as it vibrates and makes a hum. When you hit a drum, the drumhead vibrates; when you speak or sing, tiny vocal cords inside your throat vibrate!",
+              "If you gently touch your fingers to the front of your throat while humming a song, you can feel those tiny vibrations with your own hands. When an object stops vibrating, the sound stops right away!"
+            ],
+            quiz: [
+              { q: "What causes every sound we hear?", opts: ["Vibrations (fast back-and-forth movements)", "Sunlight shining on glass", "Magnets pulling paperclips", "Water freezing into ice"], a: 0 },
+              { q: "What happens when you pluck a stretched rubber band?", opts: ["It vibrates back and forth and makes a sound", "It melts into liquid", "It shines like a flashlight", "It stays completely still"], a: 0 },
+              { q: "How can you feel vibrations made by your own body?", opts: ["Touch your throat gently while humming or talking", "Stare at a mirror", "Hold an ice cube", "Close your eyes"], a: 0 },
+              { q: "What happens to the sound of a ringing bell if you grab it tightly with your hand?", opts: ["Your hand stops the vibrations, so the sound stops", "The bell rings twice as loud", "The bell floats upward", "The bell turns transparent"], a: 0 },
+              { q: "Which part of a drum vibrates when you strike it with a drumstick?", opts: ["The tight top drumhead", "Only the shadow under it", "The air outside the building only", "Nothing vibrates"], a: 0 },
+              { q: "What does the word 'vibrate' mean?", opts: ["To move back and forth very quickly", "To sit completely still", "To glow in the dark", "To sink underwater"], a: 0 },
+              { q: "When a bee buzzes as it flies, what is vibrating very fast?", opts: ["The bee's tiny wings", "The bee's eyes", "The flowers below", "The clouds"], a: 0 },
+              { q: "Can something make a sound without vibrating?", opts: ["No, every sound comes from something vibrating", "Yes, rocks make music while sitting still", "Yes, shadows make loud booms", "Only in winter"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Volume (Loud and Soft Sounds)",
+            videoUrl: "",
+            guide: [
+              "Sounds are not all the same strength—some sounds are booming and loud, while others are gentle and soft! Scientists call how loud or soft a sound is its volume.",
+              "Volume depends on how big and strong the vibrations are. When you bang a drum hard, you create big, strong vibrations that make a loud sound—like a roaring lion, a fire truck siren, or thunder. When you tap a drum lightly, you make tiny, gentle vibrations that produce a soft sound—like a whisper, tiptoeing feet, or rustling leaves.",
+              "Distance also changes how loud a sound seems to your ears: sounds seem louder when you stand close to the source and softer as you walk farther away!"
+            ],
+            quiz: [
+              { q: "What does 'volume' mean when talking about sound?", opts: ["How loud or soft a sound is", "How hot or cold water is", "How fast a car rolls", "What color a drum is"], a: 0 },
+              { q: "How can you make a louder sound on a xylophone or drum?", opts: ["Strike it harder to make bigger vibrations", "Tap it as softly as a feather", "Put it inside a pillow", "Walk ten miles away"], a: 0 },
+              { q: "Which of these makes a very SOFT sound?", opts: ["A quiet whisper in a library", "A jet airplane taking off", "A fire engine siren", "A booming fireworks show"], a: 0 },
+              { q: "Which of these makes a very LOUD sound?", opts: ["A thunderclap during a storm", "Snow falling on grass", "A butterfly landing on a leaf", "Turning a paper page"], a: 0 },
+              { q: "What happens to the sound of an ice cream truck as it drives farther away from your house?", opts: ["The sound gets softer and quieter", "The sound gets louder and louder", "The sound turns into light", "Nothing changes"], a: 0 },
+              { q: "What kind of vibrations make a loud sound?", opts: ["Big, strong vibrations", "Tiny, weak vibrations", "Zero vibrations", "Frozen vibrations"], a: 0 },
+              { q: "Why should we protect our ears from extremely loud sounds?", opts: ["Very loud vibrations can hurt our delicate eardrums", "Loud sounds turn ears blue", "Loud sounds make us float", "Loud sounds block sunlight"], a: 0 },
+              { q: "If you whisper to a friend sitting right next to you, what is the volume of your voice?", opts: ["Soft", "Booming loud", "Silent", "Invisible light"], a: 0 }
+            ]
+          },
+             {
+            title: "Lesson 7: Pitch (High and Low Sounds)",
+            videoUrl: "",
+            guide: [
+              "Besides being loud or soft, sounds can also be high or low! Scientists call how high or low a sound is its pitch. A tiny bird chirping, a whistle, and a squeaking mouse make high-pitched sounds. A big tuba, a growling bear, and rumbling thunder make low-pitched sounds.",
+              "Pitch is controlled by how FAST or SLOW something vibrates! Objects that vibrate very quickly make a high pitch, while objects that vibrate slowly make a low pitch.",
+              "Size and tightness also change pitch: short, thin, or tightly stretched strings (like on a violin) vibrate fast and make high sounds, while long, thick, or loose strings (like on a stand-up bass) vibrate slowly and make deep, low sounds!"
+            ],
+            quiz: [
+              { q: "What does 'pitch' tell us about a sound?", opts: ["How high or low the sound is", "How loud or soft the sound is", "How heavy a guitar is", "How bright a lamp is"], a: 0 },
+              { q: "Which animal makes a high-pitched sound?", opts: ["A tiny chirping bird", "A roaring lion", "A mooing bull", "A croaking bullfrog"], a: 0 },
+              { q: "Which musical instrument makes a deep, low-pitched sound?", opts: ["A giant tuba", "A tiny piccolo flute", "A referee's whistle", "A jingle bell"], a: 0 },
+              { q: "What kind of vibrations make a HIGH pitch?", opts: ["Very fast vibrations", "Very slow vibrations", "No vibrations", "Underwater shadows"], a: 0 },
+              { q: "What kind of vibrations make a LOW pitch?", opts: ["Slow vibrations", "Super-fast vibrations", "Silent vibrations", "Bright light beams"], a: 0 },
+              { q: "On a guitar, which string makes a higher pitch?", opts: ["A thinner, tighter, or shorter string", "A thicker, looser, longer string", "A broken string", "A wooden sticker"], a: 0 },
+              { q: "If you tap a short metal bar and a long metal bar, which one makes the higher-pitched ring?", opts: ["The short metal bar", "The long metal bar", "Neither makes a sound", "Both sound identical"], a: 0 },
+              { q: "What is the difference between volume and pitch?", opts: ["Volume is loud/soft; pitch is high/low", "Volume is high/low; pitch is loud/soft", "They mean the exact same thing", "Pitch is only for colors"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 8: How Sound Travels (Through Air, Water & Solids)",
+            videoUrl: "",
+            guide: [
+              "When a bell rings across the playground, how does that sound reach your ears? Sound travels outward from vibrating objects in invisible waves called sound waves! Sound waves bump tiny particles of matter together like falling dominoes until they reach your ears.",
+              "Because sound needs matter to bump together, sound can travel through gases (like air), liquids (like water), and solids (like wood, metal, and string)! In fact, sound travels even faster through solid wood and metal than through air because the particles in solids are packed close together.",
+              "You can test this by pressing your ear gently against a wooden table while a friend taps lightly on the other end—you will hear the tap clearly right through the wood! Out in deep space where there is no air, sound cannot travel at all."
+            ],
+            quiz: [
+              { q: "How does sound move from a ringing bell to your ears?", opts: ["In invisible sound waves through the air", "By riding on shadows", "By melting through the floor", "Through invisible magnets"], a: 0 },
+              { q: "Which states of matter can sound travel through?", opts: ["Solids, liquids, and gases", "Only gases like air", "Only outer space", "Only clear glass"], a: 0 },
+              { q: "Through which material does sound travel the FASTEST?", opts: ["Solids like wood and metal", "Air", "Empty outer space", "Shadows"], a: 0 },
+              { q: "Can whales and dolphins hear sounds underwater?", opts: ["Yes, sound waves travel easily through liquid water", "No, water blocks all sound", "Only when it snows", "Only at night"], a: 0 },
+              { q: "What happens if you put your ear on a wooden desk while someone taps the other end?", opts: ["You hear the tap clearly traveling through the solid wood", "You hear nothing at all", "The desk turns to liquid", "The sound turns into light"], a: 0 },
+              { q: "Can sound travel in empty outer space where there is no air or matter?", opts: ["No, sound needs matter (solid, liquid, or gas) to travel", "Yes, space is super noisy", "Yes, stars make loud music we hear on Earth", "Only on Saturdays"], a: 0 },
+              { q: "Which part of your body catches sound waves so your brain can understand them?", opts: ["Your ears", "Your eyes", "Your nose", "Your knees"], a: 0 },
+              { q: "In a paper-cup and string telephone, how does your voice reach your friend's cup?", opts: ["Vibrations travel along the tight string", "Light shines through the string", "Water flows inside the string", "Wind blows the cups"], a: 0 }
+            ]
+          },
+            {
+            title: "Lesson 9: Communicating with Light and Sound",
+            videoUrl: "",
+            guide: [
+              "People and animals use light and sound every single day to send messages and communicate across distances! Think about how a red traffic light tells cars to stop and a green light tells cars to go—without saying a single word.",
+              "Emergency vehicles like ambulances, police cars, and fire trucks use BOTH flashing bright lights and loud wailing sirens so drivers can see and hear them coming from far away. Lighthouses flash tall beams of light across dark ocean waves to warn ships away from rocky shores.",
+              "In our daily lives, alarm clocks beep to wake us up, school bells ring to tell us class is starting, crosswalk signals flash a walking person icon, and phones chime when a message arrives!"
+            ],
+            quiz: [
+              { q: "How does a traffic light communicate with drivers?", opts: ["Using red, yellow, and green light signals", "By shouting words", "By blowing cold wind", "By dropping rocks"], a: 0 },
+              { q: "Why do fire trucks use BOTH flashing lights and loud sirens?", opts: ["So people can both see and hear them coming from far away", "To make rain fall", "To melt snow on the road", "To turn off streetlights"], a: 0 },
+              { q: "How does a tall lighthouse help ships at sea at night?", opts: ["It shines a bright beam of light to warn ships of rocks", "It throws ropes to ships", "It freezes the ocean waves", "It blows wind into sails"], a: 0 },
+              { q: "Which sound device wakes people up in the morning?", opts: ["A ringing or beeping alarm clock", "A pillow", "A toothbrush", "A mirror"], a: 0 },
+              { q: "What does a green traffic light mean?", opts: ["Go safely", "Stop immediately", "Turn off your headlights", "Park on the sidewalk"], a: 0 },
+              { q: "How does a school bell communicate with students and teachers?", opts: ["Its ringing sound signals when class starts or ends", "It shines purple light", "It writes on the chalkboard", "It opens doors"], a: 0 },
+              { q: "Which of these uses LIGHT to send a message?", opts: ["A blinking turn signal on a car", "A ringing doorbell", "A whistle", "A drumbeat"], a: 0 },
+              { q: "Which of these uses SOUND to warn people of danger?", opts: ["A beeping smoke detector", "A stop sign", "A flashlight beam", "Sunglasses"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 10: Designing a Light or Sound Device (STEM Project)",
+            videoUrl: "",
+            guide: [
+              "Engineers use what they know about light and sound to invent helpful tools that solve real-world problems! If you wanted to send a secret message to a friend across a dark yard, you could design a flashlight code—like blinking once for 'yes' and twice for 'no.'",
+              "If you wanted to build a musical instrument out of everyday items, you could stretch rubber bands of different thicknesses over an empty tissue box to create high and low pitches, or fill glass jars with different levels of water and tap them gently with a spoon!",
+              "Testing a design, seeing how well it works, and making improvements—like using a brighter flashlight or a tighter string—is how real scientists and engineers build amazing inventions."
+            ],
+            quiz: [
+              { q: "How could you send a signal to a friend across a dark room without talking?", opts: ["Blink a flashlight on and off in a pattern", "Hold up a black piece of paper", "Whisper quietly", "Sit completely still"], a: 0 },
+              { q: "If you stretch rubber bands over a box to make a guitar, how do you get different pitches?", opts: ["Use rubber bands of different thicknesses and tightness", "Paint the box blue", "Put the box in the dark", "Use identical bands only"], a: 0 },
+              { q: "How can you make a cup-and-string telephone work best?", opts: ["Pull the string tight so vibrations travel smoothly", "Let the string hang loose on the floor", "Cut the string in half", "Fill the cups with rocks"], a: 0 },
+              { q: "What should an engineer do if their homemade drum sounds too quiet?", opts: ["Stretch the drum cover tighter and tap with a firmer stick", "Take the cover off completely", "Put the drum under a blanket", "Turn off the lights"], a: 0 },
+              { q: "Why do megaphones make a person's voice sound louder in one direction?", opts: ["The cone shape directs sound waves forward instead of spreading out", "Megaphones have mirrors inside", "Megaphones freeze the air", "Megaphones block all vibrations"], a: 0 },
+              { q: "What materials could you use to build a simple rainstick shaker?", opts: ["A cardboard tube filled with dry rice or beans and sealed ends", "A solid brick", "A glass of water", "A rubber eraser"], a: 0 },
+              { q: "If you want to block bright morning sunlight from waking you up, which curtain material should you pick?", opts: ["Thick opaque fabric", "Clear transparent plastic", "Thin tissue paper", "Window glass"], a: 0 },
+              { q: "What is the first step when designing a light or sound tool?", opts: ["Decide what problem you want to solve and choose the right materials", "Throw away all your tools", "Never test your idea", "Keep the lights off forever"], a: 0 }
+            ]
+          }
+        ]
+      },
+ {
+        topic: "Plants and Animals",
+        lessons: [
+          {
+            title: "Lesson 1: External Parts of Plants (Roots, Stems, Leaves & Flowers)",
+            videoUrl: "",
+            guide: [
+              "Every plant has different outside body parts—called external structures—that work together as a team to keep the plant alive! Even though a tiny daisy and a giant oak tree look very different, both have roots, stems, and leaves doing the exact same jobs.",
+              "Underground, roots spread out like a net to anchor the plant in soil so wind and rain cannot wash it away, while drinking up water and dissolved minerals. Above ground, the stem (or woody tree trunk) supports the plant and carries water upward through tiny tubes to the leaves.",
+              "Leaves spread wide to catch sunlight and air to make food, while flowers attract pollinators like bees and butterflies so the plant can produce seeds inside protective fruits!"
+            ],
+            quiz: [
+              { q: "Which plant part holds the plant firmly in the soil and absorbs water?", opts: ["The roots", "The petals", "The seeds", "The pollen"], a: 0 },
+              { q: "What is the woody stem of a large tree called?", opts: ["A trunk", "A root hair", "A petal", "A leaf vein"], a: 0 },
+              { q: "Which plant part acts like a straw to carry water from the roots to the leaves?", opts: ["The stem", "The flower", "The seed coat", "The thorn"], a: 0 },
+              { q: "Why are leaves usually flat and wide?", opts: ["To catch as much sunlight as possible to make food", "To dig holes in the dirt", "To hide from rain", "To scare away birds"], a: 0 },
+              { q: "Where are a plant's seeds often protected as they grow?", opts: ["Inside a fruit or seed pod", "Underneath the roots", "Inside the soil only", "On the tree bark"], a: 0 },
+              { q: "What does the word 'external' mean when studying plant parts?", opts: ["On the outside of the plant", "Deep inside the ground only", "Invisible", "Made of metal"], a: 0 },
+              { q: "What would happen to a plant if all its roots were cut off?", opts: ["It could not drink water or stay anchored in the soil", "It would grow twice as tall", "It would turn into an animal", "Nothing would change"], a: 0 },
+              { q: "Which part of a plant makes pollen and attracts bees?", opts: ["The flower", "The roots", "The trunk", "The soil"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: How Plants Protect Themselves (Thorns, Bark & Spines)",
+            videoUrl: "",
+            guide: [
+              "Because plants are rooted in one spot and cannot run away from hungry animals or harsh weather, plants have built-in defenses to protect themselves! Look closely at a rosebush or a blackberry vine and you will spot sharp thorns along the stem.",
+              "Thorns and prickly spines—like the sharp needles covering a desert cactus—poke hungry animals that try to take a bite, keeping the plant's juicy stems and leaves safe! Cacti also have a thick, waxy skin that seals water inside so the hot desert sun cannot dry them out.",
+              "Tall trees wear thick, rough bark like a suit of armor around their trunks to protect the soft living tubes inside from insects, cold winter winds, and nibbling deer."
+            ],
+            quiz: [
+              { q: "How do sharp thorns help a rosebush survive?", opts: ["They keep hungry animals from eating the plant", "They help the rosebush walk away", "They soak up rainwater", "They attract bees to eat the stem"], a: 0 },
+              { q: "What covers a desert cactus to protect it from animals and save water?", opts: ["Sharp spines and thick waxy skin", "Soft fluffy fur", "Wet frog skin", "Bird feathers"], a: 0 },
+              { q: "How does thick bark protect a tree?", opts: ["It shields the inside of the trunk from insects, animals, and cold weather", "It helps the tree swim", "It makes the tree glow in the dark", "It blocks all sunlight from leaves"], a: 0 },
+              { q: "Why do plants need special defenses to protect themselves?", opts: ["Because plants cannot run or hide from hungry animals", "Because plants like fighting", "Because plants are nonliving rocks", "Because plants live underwater only"], a: 0 },
+              { q: "How does a hard nutshell protect a walnut or acorn?", opts: ["It keeps the seed inside safe until it is ready to sprout", "It makes the nut fly like a bird", "It turns the nut into water", "It melts in sunlight"], a: 0 },
+              { q: "Some plants like poison ivy have irritating oils on their leaves. How does this help them?", opts: ["Animals learn not to eat or touch them", "It helps them catch fish", "It turns them into trees", "It makes them cold"], a: 0 },
+              { q: "Why do desert plants have a waxy coating on their leaves or stems?", opts: ["To trap precious water inside so it does not evaporate", "To make them slippery for skiers", "To attract snowstorms", "To block air"], a: 0 },
+              { q: "Which plant structure acts like armor around a tree trunk?", opts: ["Bark", "Petals", "Pollen", "Root hairs"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 3: How Animals Use Body Parts to Get Food",
+            videoUrl: "",
+            guide: [
+              "Animals do not have hands with forks and spoons—instead, every animal has special body parts shaped like tools to help it catch, grasp, and eat its food! Look at a bird's beak: a hummingbird has a long, thin straw-like beak to sip sweet nectar from deep inside flowers, while a hawk has a sharp, hooked beak to tear meat.",
+              "A woodpecker uses its strong, chisel-shaped beak to tap holes in tree bark and pull out insects with its long sticky tongue. Pelicans have giant scoop-shaped beaks with pouches for scooping fish out of the ocean!",
+              "Other animals use special teeth, claws, and tongues: lions have sharp pointed teeth for eating meat, cows and horses have flat teeth for grinding tough grass, and frogs flick out long sticky tongues to catch flying bugs in midair!"
+            ],
+            quiz: [
+              { q: "Why does a hummingbird have a long, thin beak?", opts: ["To reach deep inside flowers and sip sweet nectar", "To crack open giant coconuts", "To dig tunnels underground", "To chop down trees"], a: 0 },
+              { q: "What kind of teeth do plant-eating animals like cows and horses have?", opts: ["Flat teeth for grinding grass and leaves", "Sharp fangs for tearing meat", "No teeth at all", "Metal teeth"], a: 0 },
+              { q: "How does a frog catch a flying insect?", opts: ["It flicks out its long, sticky tongue", "It uses sharp claws", "It spins a spiderweb", "It builds a trap"], a: 0 },
+              { q: "How does a woodpecker get insects hiding inside tree bark?", opts: ["It pecks holes with its strong beak and grabs bugs with its tongue", "It asks the tree to open", "It swims up the trunk", "It uses wings to dig"], a: 0 },
+              { q: "Why does a pelican have a large pouch under its beak?", opts: ["To scoop up water and catch fish", "To store acorns for winter", "To carry baby birds", "To make loud music"], a: 0 },
+              { q: "What kind of teeth do meat-eating animals like lions and sharks have?", opts: ["Sharp, pointed teeth for biting and tearing food", "Flat teeth for chewing hay", "Wooden teeth", "Rounded spoon teeth"], a: 0 },
+              { q: "How does a giraffe reach leaves high up at the top of acacia trees?", opts: ["With its long neck and long prehensile tongue", "By flying up to the branches", "By digging under the roots", "By jumping over the tree"], a: 0 },
+              { q: "Why do different birds have differently shaped beaks?", opts: ["Each beak shape is matched to the type of food that bird eats", "So birds look colorful", "Because birds trade beaks every summer", "Because beaks are nonliving"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Animal Defenses (Shells, Quills, Camouflage & Mimicry)",
+            videoUrl: "",
+            guide: [
+              "Out in the wild, animals must stay safe from predators (animals that hunt other animals for food). Animals use amazing body parts and tricks to protect themselves! A turtle pulls its head and legs inside its hard, bony shell like a mobile fortress, while a porcupine raises thousands of sharp quills.",
+              "Many animals use camouflage—colors and patterns on their fur, scales, or feathers that blend right into their surroundings! A green tree frog hides on a green leaf, a spotted fawn blends into dappled forest shadows, and a snowshoe hare turns white in winter to match the snow.",
+              "Other animals use mimicry, which means looking or sounding like a dangerous animal so predators stay away—like a harmless king snake having red, yellow, and black stripes that look just like a venomous coral snake!"
+            ],
+            quiz: [
+              { q: "How does a turtle protect its soft body from danger?", opts: ["It pulls its head and legs inside its hard shell", "It shoots sharp quills", "It flies into tall trees", "It turns invisible"], a: 0 },
+              { q: "What is camouflage?", opts: ["Colors or patterns that help an animal blend into its surroundings", "A loud roar that scares birds", "A nest built high in a tree", "A type of winter sleep"], a: 0 },
+              { q: "Why does an Arctic fox's fur turn white in the winter?", opts: ["To blend in with the white snow and hide from predators and prey", "Because snow paints its fur", "To stay cold", "Because it gets scared"], a: 0 },
+              { q: "How does a porcupine defend itself when a predator gets too close?", opts: ["With thousands of sharp, prickly quills", "With a hard turtle shell", "With giant wings", "With a trunk"], a: 0 },
+              { q: "What is mimicry?", opts: ["When a harmless animal looks or sounds like a dangerous animal for protection", "When an animal sleeps all winter", "When a plant grows roots", "When fish swim in schools"], a: 0 },
+              { q: "Where would a bright green tree frog be best camouflaged?", opts: ["On a green leaf in a forest", "On white snow", "On black pavement", "On red desert sand"], a: 0 },
+              { q: "How does a skunk warn predators to stay away?", opts: ["It raises its tail and sprays a terrible-smelling liquid", "It hides inside a shell", "It climbs to the top of clouds", "It turns into a rock"], a: 0 },
+              { q: "What is a predator?", opts: ["An animal that hunts and eats other animals", "A plant that makes seeds", "A nonliving rock", "A rain cloud"], a: 0 }
+            ]
+          },
+            {
+            title: "Lesson 5: How Animals Sense & Respond to Their Environment",
+            videoUrl: "",
+            guide: [
+              "Just like humans use their five senses, animals use special sense organs—eyes, ears, noses, whiskers, and skin—to detect what is happening around them and respond quickly to stay safe!",
+              "Owls have giant eyes that gather faint moonlight so they can hunt at night, while bats and dolphins use echolocation—sending out high-pitched sounds and listening to the echoes bounce back—to 'see' in the dark or murky water! Rabbits and deer have large, cup-shaped ears that swivel around to hear the quietest footsteps of a sneaking fox.",
+              "Cats and mice use sensitive whiskers on their faces to feel tight spaces in the dark, and bloodhounds use super-powered noses millions of times stronger than ours to follow scents across miles."
+            ],
+            quiz: [
+              { q: "Why do owls have huge eyes?", opts: ["To gather lots of light so they can see well in the dark at night", "To swim underwater", "To dig holes in dirt", "To make loud noises"], a: 0 },
+              { q: "How do bats find insects in complete darkness?", opts: ["By using echolocation (listening to bouncing sound echoes)", "By carrying flashlights", "By smelling flowers only", "By watching shadows"], a: 0 },
+              { q: "How do long, cup-shaped ears help a rabbit survive?", opts: ["They catch faint sounds so the rabbit hears predators early and hops away", "They help the rabbit fly", "They keep water out of its nose", "They help it chew grass"], a: 0 },
+              { q: "What do a cat's whiskers help it sense?", opts: ["Whether a space is wide enough to fit through in the dark", "What color a toy is", "How loud thunder is", "What time it is"], a: 0 },
+              { q: "What happens when a deer hears a twig snap in the woods?", opts: ["It freezes, listens carefully, and runs to safety", "It falls asleep immediately", "It walks toward the danger", "Nothing at all"], a: 0 },
+              { q: "Which sense is super strong in a dog or bear?", opts: ["Sense of smell", "Ability to see through walls", "Ability to breathe water", "Sense of magnets"], a: 0 },
+              { q: "How do snakes 'smell' the air around them?", opts: ["By flicking their forked tongues to gather scent particles", "With feathers on their tails", "With gills", "With large ears"], a: 0 },
+              { q: "Why is responding quickly to senses so important for wild animals?", opts: ["It helps them find food and escape danger", "It turns them into plants", "It makes them grow fur", "It changes the weather"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: How Plants Respond to Light and Water",
+            videoUrl: "",
+            guide: [
+              "Even though plants do not have brains, eyes, or muscles, plants are alive and can sense and slowly respond to their environment! Have you ever seen a houseplant sitting near a sunny window? Over a few days, its stem and leaves actually bend and lean toward the bright glass!",
+              "Scientists call a plant's growth toward light phototropism. Bending toward sunlight helps the leaves capture as much light energy as possible to make food. If you turn the flower pot around, within a few days the plant will slowly curve back toward the window again!",
+              "Plant roots also respond to gravity and water—no matter which way a seed is planted in the dirt, its roots always grow downward into the soil toward water, while its green stem always grows upward toward the light!"
+            ],
+            quiz: [
+              { q: "What happens when a houseplant is placed next to a sunny window?", opts: ["Its stem and leaves slowly bend toward the sunlight", "It walks across the table", "It bends away into the dark corner", "It turns into a rock"], a: 0 },
+              { q: "Why do plants bend toward sunlight?", opts: ["So their leaves can catch more light to make food", "Because they are afraid of shadows", "Because wind pushes them inside", "So their roots dry out"], a: 0 },
+              { q: "Which direction do a plant's roots always grow underground?", opts: ["Downward toward gravity and water", "Straight up into the sky", "Out of the flower pot into the air", "In circles above ground"], a: 0 },
+              { q: "Which direction does a young plant's stem grow?", opts: ["Upward toward the light", "Deep downward into dark rock", "Sideways underground", "Nowhere"], a: 0 },
+              { q: "Do plants have eyes or brains to find the sun?", opts: ["No, plants sense light and water naturally and grow toward them", "Yes, tiny eyes under each leaf", "Yes, brains inside the roots", "No, plants do not need light"], a: 0 },
+              { q: "What happens if you rotate a leaning windowsill plant so it faces away from the window?", opts: ["Over a few days, it will slowly bend back toward the window", "It will stop growing forever", "It will lose all its roots", "It will jump off the sill"], a: 0 },
+              { q: "How do sunflowers get their name?", opts: ["Young sunflowers turn their heads to follow the sun across the sky", "They grow on the sun", "They glow at midnight", "They eat sunshine instead of water"], a: 0 },
+              { q: "If water is on one side of a tree's roots in the soil, what will the roots do?", opts: ["Grow toward the moist, watered soil", "Grow away from the water", "Turn into leaves", "Stop drinking"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Animal Groups (Mammals, Birds, Reptiles, Amphibians, Fish & Insects)",
+            videoUrl: "",
+            guide: [
+              "Scientists sort the millions of animals on Earth into major groups based on shared body features! Mammals—like dogs, whales, bats, and humans—have fur or hair, breathe air with lungs, and feed milk to their babies. Birds have feathers, wings, and beaks, and lay hard-shelled eggs.",
+              "Fish live in water their entire lives, breathe through gills, have scales, and swim with fins. Reptiles—like snakes, turtles, alligators, and lizards—have dry, scaly skin and usually lay eggs on land. Amphibians—like frogs, toads, and salamanders—have smooth, moist skin and live part of their lives in water and part on land!",
+              "Finally, insects—like ants, butterflies, bees, and beetles—have six legs, three body parts (head, thorax, abdomen), and a hard outer shell called an exoskeleton."
+            ],
+            quiz: [
+              { q: "Which animal group has fur or hair and feeds milk to its babies?", opts: ["Mammals", "Reptiles", "Fish", "Insects"], a: 0 },
+              { q: "How many legs does every insect have?", opts: ["Six legs", "Eight legs", "Four legs", "Ten legs"], a: 0 },
+              { q: "Which animal group has feathers and lays eggs with hard shells?", opts: ["Birds", "Mammals", "Amphibians", "Fish"], a: 0 },
+              { q: "Which animal group has dry, scaly skin and includes turtles, snakes, and lizards?", opts: ["Reptiles", "Amphibians", "Birds", "Mammals"], a: 0 },
+              { q: "Which animal group starts life in water with gills and grows up to live on damp land with smooth, wet skin?", opts: ["Amphibians (like frogs)", "Reptiles (like snakes)", "Birds (like eagles)", "Insects (like bees)"], a: 0 },
+              { q: "Is a whale a fish or a mammal?", opts: ["A mammal, because it breathes air with lungs and feeds milk to its baby", "A fish, because it has gills", "A reptile, because it has dry scales", "An amphibian"], a: 0 },
+              { q: "Which group includes sharks, salmon, and goldfish?", opts: ["Fish", "Mammals", "Insects", "Birds"], a: 0 },
+              { q: "What is the hard outer covering on an insect's body called?", opts: ["An exoskeleton", "Feathers", "Fur", "Bark"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 8: Seed Dispersal (How Seeds Travel to New Places)",
+            videoUrl: "",
+            guide: [
+              "If all the seeds from a tall tree dropped straight down into the exact same spot, the baby seedlings would be too crowded and fight for sunlight and water! That is why plants have clever ways to travel—called seed dispersal—to spread their seeds far and wide.",
+              "Some seeds ride the wind! Dandelion seeds have fluffy white parachutes that float on breezes, and maple seeds have papery helicopter wings that spin through the air. Other seeds float on water—like a hollow coconut floating across ocean waves to a new island!",
+              "Animals help move seeds too! Tasty berries and apples are eaten by birds and bears, which drop the seeds far away. Meanwhile, prickly burrs have tiny hooks that stick to a dog's fur or your socks until they fall off in a brand-new spot!"
+            ],
+            quiz: [
+              { q: "Why do plants need their seeds to travel away from the parent plant?", opts: ["So new seedlings have enough space, sunlight, and water to grow", "Because seeds are afraid of trees", "So seeds can turn into rocks", "Because parent plants eat seeds"], a: 0 },
+              { q: "How do dandelion seeds travel to new places?", opts: ["Their fluffy parachutes float on the wind", "They swim with fins", "They walk on six legs", "They bounce like rubber balls"], a: 0 },
+              { q: "How does a coconut spread to distant beaches?", opts: ["It floats on ocean water to new shores", "It flies with wings", "It sticks to bee legs", "It tunnels underground"], a: 0 },
+              { q: "How do prickly burrs travel using animals?", opts: ["Tiny hooks catch onto animal fur or people's clothes", "Animals eat them like candy", "They float in clouds", "They explode like fireworks"], a: 0 },
+              { q: "How do birds help spread berry seeds?", opts: ["Birds eat the sweet fruit and drop the seeds in new places", "Birds plant seeds with shovels", "Birds carry flower pots", "Birds freeze the seeds"], a: 0 },
+              { q: "What do maple tree seeds look like as they fall through the air?", opts: ["Spinning helicopter wings", "Heavy bowling balls", "Sticky burrs", "Coconuts"], a: 0 },
+              { q: "What does 'seed dispersal' mean?", opts: ["Spreading or scattering seeds away from the parent plant", "Watering a houseplant", "Cutting down a forest", "Freezing soil"], a: 0 },
+              { q: "Which force carries light, fluffy seeds across a meadow?", opts: ["Wind", "Magnets", "Thunder", "Shadows"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 9: Pollination (How Bees & Butterflies Help Plants)",
+            videoUrl: "",
+            guide: [
+              "Have you ever watched a fuzzy bumblebee or a colorful butterfly land on a flower? That insect is doing one of the most important jobs in nature: pollination! Inside flowers is a fine yellow dust called pollen.",
+              "When a bee lands on a flower to drink sweet nectar, fuzzy hairs on its legs and body pick up yellow pollen grains. When the bee flies to the next flower, some of that pollen rubs off onto the new flower!",
+              "Pollination is the magic step that allows a flower to grow seeds and fruit—like apples, strawberries, pumpkins, and watermelon! Without pollinators like bees, butterflies, hummingbirds, and wind, most flowering plants could never make new seeds."
+            ],
+            quiz: [
+              { q: "What is the fine yellow powder inside flowers that bees carry from flower to flower?", opts: ["Pollen", "Sand", "Snow", "Sawdust"], a: 0 },
+              { q: "Why do bees and butterflies visit bright, sweet-smelling flowers?", opts: ["To drink sweet nectar and gather pollen", "To hide from rainstorms", "To sleep for winter", "To eat rocks"], a: 0 },
+              { q: "What happens after a flower is pollinated?", opts: ["It can grow seeds and fruit", "It turns into a mushroom", "Its roots disappear", "It freezes solid"], a: 0 },
+              { q: "Which of these animals is a helpful pollinator?", opts: ["A honeybee", "A shark", "An earthworm", "A polar bear"], a: 0 },
+              { q: "How does pollen stick to a bumblebee's body?", opts: ["It clings to the fuzzy hairs on the bee's legs and body", "The bee uses glue", "The bee carries a bucket", "The bee ties it with string"], a: 0 },
+              { q: "Which foods depend on pollinators like bees to grow?", opts: ["Apples, strawberries, and pumpkins", "Rocks and water", "Salt and ice", "Plastic toys"], a: 0 },
+              { q: "Besides insects and hummingbirds, what else can blow pollen from plant to plant?", opts: ["The wind", "Magnets", "Shadows", "Moonlight"], a: 0 },
+              { q: "What do we call an animal that moves pollen from one flower to another?", opts: ["A pollinator", "A predator", "A decomposer", "An astronaut"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 10: How Parent Animals Care for Their Young",
+            videoUrl: "",
+            guide: [
+              "When baby animals are born or hatch from eggs, many cannot survive on their own right away—they need their parents to feed, warm, clean, and protect them! Look at mother and father songbirds: they build a cozy nest high in a tree, sit on their eggs to keep them warm, and fly back and forth all day bringing worms to their hungry chicks.",
+              "Mammal mothers—like bears, lions, dolphins, and kangaroos—feed their babies warm milk and guard them fiercely from danger. Mother kangaroos even carry their tiny joeys inside a safe belly pouch until they grow big enough to hop on their own!",
+              "Baby animals also send signals to their parents when they need help—baby birds chirp loudly with open beaks when hungry, puppies whimper when cold, and kittens mew for their mother."
+            ],
+            quiz: [
+              { q: "How do baby birds let their parents know they are hungry?", opts: ["They chirp loudly and open their beaks wide", "They write a note", "They fly to the store", "They swim away"], a: 0 },
+              { q: "Where does a mother kangaroo carry and protect her baby joey?", opts: ["Inside a warm pouch on her belly", "On top of her head", "Inside a bird's nest", "Under a rock"], a: 0 },
+              { q: "Why do parent birds sit on their eggs in a nest?", opts: ["To keep the eggs warm until the chicks hatch", "To flatten the eggs", "To hide the nest from trees", "To make the eggs bounce"], a: 0 },
+              { q: "How do mammal mothers feed their newborn babies?", opts: ["With milk from their bodies", "With crunchy acorns", "With leaves and twigs", "With fish bones"], a: 0 },
+              { q: "How do adult elephants protect their baby calves when walking together?", opts: ["The adults walk in a circle around the babies to keep predators away", "They leave the babies behind", "They hide babies in trees", "They bury babies in sand"], a: 0 },
+              { q: "What do we call a baby kangaroo?", opts: ["A joey", "A tadpole", "A calf", "A chick"], a: 0 },
+              { q: "Why do baby animals need care from their parents?", opts: ["Because newborn animals are small and still learning how to find food and stay safe", "Because baby animals are nonliving", "Because baby animals never grow", "Because parents have nothing else to do"], a: 0 },
+              { q: "How does a mother duck keep her ducklings safe on a pond?", opts: ["She leads them in a line close behind her and watches for danger", "She sends them into the desert", "She leaves them underwater", "She ties them to a rock"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 11: Biomimicry (Inventions Inspired by Nature)",
+            videoUrl: "",
+            guide: [
+              "Humans have learned that plants and animals are some of the smartest designers on Earth! When scientists and engineers copy shapes or ideas from nature to solve human problems, it is called biomimicry ('bio' means life, and 'mimic' means to copy).",
+              "Have you ever used Velcro straps on your sneakers? Velcro was invented after an engineer looked at prickly plant burrs stuck to his dog's fur under a microscope and copied their tiny hooks! Swimming flippers were inspired by the webbed feet of ducks and frogs, and airplanes were inspired by the curved wings of soaring birds.",
+              "Even bicycle helmets were inspired by hard turtle shells, and suction cups were inspired by the sticky suction pads on an octopus's arms!"
+            ],
+            quiz: [
+              { q: "What is biomimicry?", opts: ["Inventing tools by copying designs and ideas from plants and animals", "Sleeping all winter in a cave", "Planting seeds in a garden", "Predicting the weather"], a: 0 },
+              { q: "Which plant structure inspired the invention of Velcro fasteners?", opts: ["Prickly burrs with tiny hooks", "Flat lily pads", "Tree roots", "Flower petals"], a: 0 },
+              { q: "Which animal body part inspired swimming flippers for divers?", opts: ["The webbed feet of ducks and frogs", "A lion's sharp teeth", "A porcupine's quills", "A giraffe's long neck"], a: 0 },
+              { q: "Which animal covering inspired hard protective bike helmets?", opts: ["A turtle's hard shell", "A bird's soft feathers", "A frog's wet skin", "A rabbit's fur"], a: 0 },
+              { q: "What inspired the shape of airplane wings?", opts: ["The wings of soaring birds", "Fish gills", "Tree trunks", "Cactus spines"], a: 0 },
+              { q: "Which ocean animal inspired rubber suction cups that stick to smooth glass?", opts: ["An octopus with suction pads on its arms", "A shark", "A whale", "A sea turtle"], a: 0 },
+              { q: "If an engineer wanted to design a super-quiet night glider, which bird would be best to study?", opts: ["An owl, whose feathers let it fly silently", "A noisy rooster", "A heavy ostrich that cannot fly", "A penguin"], a: 0 },
+              { q: "Why do engineers study plants and animals for new inventions?", opts: ["Nature has spent millions of years perfecting smart ways to survive and solve problems", "Animals tell engineers secrets", "Plants build machines", "Because nonliving rocks are alive"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "Basic Heredity",
+        lessons: [
+          {
+            title: "Lesson 1: What Are Traits? (Features of Living Things)",
+            videoUrl: "",
+            guide: [
+              "Look around at your classmates, your family, or pets at home—every living thing has special features that describe what it looks like and how it acts! Scientists call these features traits.",
+              "Physical traits are body features you can see with your eyes, such as brown eyes, curly hair, freckles, a dog's floppy ears, a giraffe's spotted coat, or a rose's red petals. Behavioral traits are ways an animal naturally acts, like a spider knowing how to spin a web or a bird building a nest.",
+              "Traits help scientists identify different species of plants and animals and tell individuals apart—even two puppies from the same litter have their own special mix of traits!"
+            ],
+            quiz: [
+              { q: "What is a 'trait' in science?", opts: ["A feature or characteristic of a living thing", "A type of rain cloud", "A nonliving rock", "A planet in space"], a: 0 },
+              { q: "Which of these is a physical trait of a person?", opts: ["Curly brown hair", "A favorite video game", "A red bicycle", "A warm winter coat"], a: 0 },
+              { q: "Which of these is a trait of a tiger?", opts: ["Orange fur with dark stripes", "Living inside a glass bowl", "Riding a skateboard", "Having bird feathers"], a: 0 },
+              { q: "Which of these is a trait of a sunflower?", opts: ["Tall green stem and bright yellow petals", "Four furry legs", "Sharp shark teeth", "Loud barking"], a: 0 },
+              { q: "Are traits found in plants as well as animals?", opts: ["Yes, all living things—including plants, animals, and humans—have traits", "No, only dogs have traits", "No, only rocks have traits", "Only in winter"], a: 0 },
+              { q: "Which of these is a behavioral trait?", opts: ["A spider spinning a web without being taught", "Having green eyes", "Having spots on fur", "Being 4 feet tall"], a: 0 },
+              { q: "If a puppy has floppy ears and a wagging tail, what are those features called?", opts: ["Traits", "Planets", "Shadows", "Thermometers"], a: 0 },
+              { q: "Why do scientists study traits?", opts: ["To describe, compare, and group living things", "To measure wind speed", "To melt ice", "To build rockets"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Inherited Traits (Passed from Parents to Offspring)",
+            videoUrl: "",
+            guide: [
+              "Why do you might have your mother's smile or your father's eye color? Because many traits are inherited—meaning they are passed down from parents to their offspring (babies) before they are even born!",
+              "In animals, a mother and father Dalmatian dog pass down inherited traits for white fur with black spots, four legs, and a tail to their puppies. A mother duck passes down webbed feet, waterproof feathers, and a flat bill to her ducklings.",
+              "Plants pass down inherited traits too! An acorn from a mighty oak tree carries instructions to grow into another oak tree with lobed leaves—never a pine tree or a strawberry bush!"
+            ],
+            quiz: [
+              { q: "What does 'inherited' mean?", opts: ["Passed down from parents to their offspring", "Bought at a toy store", "Learned from reading a book", "Changed by the weather"], a: 0 },
+              { q: "Which human feature is an inherited trait?", opts: ["Natural eye color", "Knowing how to ride a bike", "Speaking Spanish", "Wearing blue sneakers"], a: 0 },
+              { q: "If two brown-eyed parent dogs have puppies, what eye color will the puppies most likely inherit?", opts: ["Brown eyes", "Bright purple eyes", "No eyes at all", "Square eyes"], a: 0 },
+              { q: "What kind of plant will grow from a seed taken from a red tomato?", opts: ["Another tomato plant", "A giant oak tree", "A yellow banana tree", "A cactus"], a: 0 },
+              { q: "Which trait does a baby zebra inherit from its zebra parents?", opts: ["Black-and-white striped fur", "Bird wings", "Fish scales", "Turtle shells"], a: 0 },
+              { q: "Where do baby animals get their inherited traits?", opts: ["From their biological parents", "From the clouds", "From eating grass", "From rocks in their habitat"], a: 0 },
+              { q: "Which of these is an inherited trait in birds?", opts: ["Having feathers and a beak", "Knowing how to open a birdcage latch", "Living in a red birdhouse", "Eating birdseed from a plastic feeder"], a: 0 },
+              { q: "If a parent rosebush has thorny stems, what will its young rose seedlings likely have?", opts: ["Thorny stems", "Furry paws", "Gills", "Pine needles"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 3: Parents and Offspring Look Similar, Not Identical",
+            videoUrl: "",
+            guide: [
+              "When you look at a family of animals or plants, baby offspring look very similar to their parents, but they are almost never 100% identical! Think about a mother cat and her four kittens: all four kittens share the same cat traits—whiskers, paws, pointy ears, and a tail—yet one kitten might have orange stripes, another might be black and white, and one might be slightly smaller.",
+              "Human brothers and sisters also share many inherited family traits, like hair texture or nose shape, while still looking unique and having their own fingerprints!",
+              "Even young plants grown from the same parent sunflower can grow to slightly different heights or have a few more or fewer petals depending on their exact mix of traits and sunlight."
+            ],
+            quiz: [
+              { q: "How do baby animals compare to their parents?", opts: ["They look similar to their parents, but not completely identical", "They look like a completely different kind of animal", "Every baby is an exact copy with zero differences", "Babies have no traits from their parents"], a: 0 },
+              { q: "If a mother cat has four kittens, can the kittens have different fur patterns?", opts: ["Yes, brothers and sisters can have different fur colors and patterns", "No, all four must look identical", "Yes, one kitten will hatch into a duck", "No, kittens have no fur"], a: 0 },
+              { q: "Which trait stays the SAME between a parent horse and its baby foal?", opts: ["Having four legs, hooves, a mane, and a tail", "Being the exact same height and weight", "Having the exact same white spot shape", "Knowing the same tricks"], a: 0 },
+              { q: "Why do human brothers and sisters often look somewhat alike?", opts: ["Because they inherit traits from the same parents", "Because they eat the same breakfast", "Because they wear matching shirts", "Because they live on Earth"], a: 0 },
+              { q: "Can two oak seedlings from the same parent tree grow to slightly different heights?", opts: ["Yes, offspring of the same species vary slightly in size and shape", "No, every oak tree is the exact same millimeter tall", "No, one will become a daisy", "Only if it snows"], a: 0 },
+              { q: "What makes a puppy recognizable as a dog right away?", opts: ["It shares basic dog traits like ears, snout, paws, and fur with adult dogs", "It has feathers and lays eggs", "It swims with fins", "It has tree bark"], a: 0 },
+              { q: "Do any two people (except identical twins) have the exact same mix of traits?", opts: ["No, every person has their own unique combination of traits", "Yes, everyone looks identical", "Only in the summer", "Yes, all kids have the exact same height"], a: 0 },
+              { q: "If a tall pea plant and a short pea plant make seeds, what might the offspring look like?", opts: ["They will be pea plants, though some may be taller or shorter than others", "They will grow into apple trees", "They will turn into butterflies", "They will be nonliving"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Inherited vs. Learned Traits (Nature vs. Practice)",
+            videoUrl: "",
+            guide: [
+              "Not every single thing you can do was inherited from your parents! Scientists divide traits into two important kinds: inherited traits (which you are born with) and learned traits (skills you gain by practicing, watching others, or being taught).",
+              "Your eye color, natural hair color, dimples, and having ten fingers are inherited traits—you were born with them! However, riding a bicycle, reading a book, tying your shoes, and playing soccer are learned traits—nobody is born knowing how to ride a bike without practicing!",
+              "Animals have learned traits too! A dog inherits its sense of smell and barking voice, but sitting on command, fetching a ball, or shaking paws are learned behaviors taught by its owner."
+            ],
+            quiz: [
+              { q: "Which of these is a LEARNED trait?", opts: ["Knowing how to read a book", "Having brown eyes", "Having curly hair", "Having dimples on your cheeks"], a: 0 },
+              { q: "Which of these is an INHERITED trait?", opts: ["Natural skin and eye color", "Knowing how to swim freestyle", "Playing the piano", "Speaking English"], a: 0 },
+              { q: "How do you get a learned trait like riding a bicycle?", opts: ["By practicing and being taught", "By inheriting it before you are born", "By sleeping under a full moon", "By eating carrots"], a: 0 },
+              { q: "A dog knows how to sit and roll over when told. What kind of trait is that?", opts: ["A learned behavior", "An inherited body part", "A plant trait", "A weather pattern"], a: 0 },
+              { q: "A baby sea turtle hatches on the beach and immediately crawls toward the ocean without any lessons. What is that?", opts: ["An inherited instinct (behavior)", "A learned trick taught by humans", "A nonliving movement", "A mistake"], a: 0 },
+              { q: "Which of these is learned rather than inherited in humans?", opts: ["Tying your shoelaces", "The shape of your ears", "Your blood type", "Having two eyes"], a: 0 },
+              { q: "Can a chimpanzee learn to use a stick to fish for termites by watching its mother?", opts: ["Yes, watching parents is an important way animals gain learned behaviors", "No, animals can never learn anything", "Yes, the stick grows out of its hand", "Only in outer space"], a: 0 },
+              { q: "If a person dyes their hair bright blue, is blue hair an inherited trait?", opts: ["No, hair dye is a temporary change, not inherited from parents", "Yes, their babies will be born with blue hair", "Yes, hair dye is natural", "Only in spring"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 5: How the Environment Can Affect Traits",
+            videoUrl: "",
+            guide: [
+              "While living things inherit their basic instructions from their parents, the environment (surroundings like food, water, sunlight, and temperature) can also change how traits turn out! Imagine planting two identical seeds from the same sunflower: if you give Plant A plenty of sunshine and water, it will grow tall with big leaves.",
+              "If you put Plant B in a shady corner with very little water, Plant B will stay short and pale—even though both seeds came from the exact same parent plant!",
+              "The same happens with animals: a flamingo hatches with gray feathers, and its feathers turn bright pink only because of the shrimp and algae it eats in its wetland habitat! Getting plenty of healthy food and exercise helps animals and people grow strong."
+            ],
+            quiz: [
+              { q: "What happens if two identical seeds are planted, one in bright sun and one in dark shade?", opts: ["The sunny plant grows tall and green, while the shaded plant stays small and pale", "Both grow the exact same size", "The shaded plant grows twice as big", "Neither needs water"], a: 0 },
+              { q: "Why do flamingos have bright pink feathers?", opts: ["From the shrimp and algae they eat in their environment", "Because they paint their feathers", "Because the sun burns them pink", "Because they swim in pink water"], a: 0 },
+              { q: "How does healthy food and clean water affect a growing puppy?", opts: ["It helps the puppy grow strong and reach its healthy adult size", "It changes the puppy into a cat", "It gives the puppy wings", "It has no effect at all"], a: 0 },
+              { q: "If a tree grows on a windy ocean cliff where strong wind blows one way every day, what might happen to its trunk?", opts: ["The trunk may grow leaning in the direction the wind blows", "The tree will walk away", "The tree will turn into rock", "Nothing will ever bend"], a: 0 },
+              { q: "Can the environment change a dog's species into a bird?", opts: ["No, living things always stay the same species they inherited from parents", "Yes, if it eats birdseed", "Yes, in warm weather", "Yes, if it jumps high"], a: 0 },
+              { q: "What are examples of 'environment' factors that affect plants?", opts: ["Sunlight, water, soil nutrients, and temperature", "Video games and books", "Shoes and hats", "Magnets and batteries"], a: 0 },
+              { q: "Why do indoor plants near a window often have leaves leaning to one side?", opts: ["The direction of sunlight in their environment shapes how they grow", "Someone glued them sideways", "They are nonliving", "They hate water"], a: 0 },
+              { q: "Which statement is true about traits?", opts: ["Traits come from parents, and the environment can also shape how they grow", "Only the weather decides if you are a human or a fish", "Parents pass down zero traits", "Food never affects growth"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Variations Within the Same Species",
+            videoUrl: "",
+            guide: [
+              "All animals or plants of the exact same kind belong to a species—for example, all domestic dogs belong to one species, and all ladybugs belong to one species. Even within the same species, individuals have natural differences called variations!",
+              "Think about ladybugs: some ladybugs have two black spots, some have seven spots, and some are bright red while others are orange-yellow. Think about humans: we all belong to the human species, yet we vary in height, hair texture, skin tone, and eye color!",
+              "Variations are super helpful in nature because if the weather or habitat changes, having different traits helps some members of the species survive."
+            ],
+            quiz: [
+              { q: "What do scientists call the natural differences among living things of the same kind?", opts: ["Variations", "Constellations", "Thermometers", "Vibrations"], a: 0 },
+              { q: "Which is an example of variation among ladybugs?", opts: ["Some ladybugs have 2 spots while others have 7 spots", "One ladybug is a whale", "One ladybug is a rock", "All ladybugs are identical clones"], a: 0 },
+              { q: "Are a Great Dane and a tiny Chihuahua part of the same animal species?", opts: ["Yes, both are dogs with wide variations in size and coat", "No, one is a bird", "No, one is a reptile", "No, one is nonliving"], a: 0 },
+              { q: "Which is an example of variation among people?", opts: ["Different heights, hair colors, and eye colors", "People having wings", "People breathing underwater with gills", "People having tree bark"], a: 0 },
+              { q: "How can variations help a group of rabbits survive if their forest turns snowy?", opts: ["Rabbits with thicker, lighter fur stay warmer and blend into the snow better", "Rabbits turn into trees", "Variations hurt all rabbits", "Snow melts when rabbits look at it"], a: 0 },
+              { q: "If you look at a basket of apples from the same orchard, what variations might you see?", opts: ["Slightly different sizes, shades of red or green, and shapes", "Some apples are puppies", "Some apples are made of glass", "All apples weigh the exact same gram"], a: 0 },
+              { q: "What is a 'species'?", opts: ["A specific kind of living thing, like lions, oak trees, or honeybees", "A type of cloud", "A magnet pole", "A phase of the moon"], a: 0 },
+              { q: "Why is variation important for living things in nature?", opts: ["It helps some individuals survive when habitats or weather change", "It turns plants into animals", "It stops rain from falling", "It makes all animals identical"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Matching Young Plants and Animals to Their Parents",
+            videoUrl: "",
+            guide: [
+              "Because offspring inherit key traits from their parents, scientists and kids can play detective to match baby plants and animals to their adult parents! Even when a baby animal has different colors or lacks adult horns or feathers, shared body clues give it away.",
+              "For example, a fluffy gray cygnet does not have the bright white feathers of an adult swan yet, but its long curved neck, webbed feet, and flat bill match its swan parents! A young oak seedling has only two tiny leaves, yet the scalloped edges of its leaves match a towering oak tree.",
+              "By comparing body shapes, leaf patterns, beaks, paws, and tails, you can always connect young living things to their parents!"
+            ],
+            quiz: [
+              { q: "Which adult animal is the parent of a fuzzy yellow chick with a short beak and two wings?", opts: ["An adult chicken (hen and rooster)", "An adult goldfish", "An adult horse", "An adult frog"], a: 0 },
+              { q: "How can you match a young maple seedling to an adult maple tree?", opts: ["By comparing the unique pointed shape of their leaves", "By listening to them bark", "By watching them swim", "By checking their fur color"], a: 0 },
+              { q: "A baby animal has four hooves, a long face, and a swishing tail, just smaller. Who are its parents?", opts: ["Adult horses", "Adult eagles", "Adult turtles", "Adult sharks"], a: 0 },
+              { q: "What is a baby bear called?", opts: ["A cub", "A tadpole", "A seedling", "A caterpillar"], a: 0 },
+              { q: "Which baby grows up to have antlers like its father and spotted fur that fades as it gets older?", opts: ["A fawn (baby deer)", "A kitten", "A duckling", "A goldfish"], a: 0 },
+              { q: "How do you know a baby sea turtle belongs to adult sea turtles?", opts: ["It has the same hard shell and flipper-shaped legs", "It has fluffy fur and floppy ears", "It has feathers and a beak", "It has six insect legs"], a: 0 },
+              { q: "What is a baby cow called?", opts: ["A calf", "A joey", "A chick", "A cub"], a: 0 },
+              { q: "Why can we match young plants and animals to their parents?", opts: ["Because offspring inherit recognizable body and leaf traits from their parents", "Because babies wear name tags", "Because all animals look identical", "Because plants talk"], a: 0 }
+            ]
+          }
+        ]
+      },
+       {
+        topic: "Problem Solving and Solution Basis",
+        lessons: [
+          {
+            title: "Lesson 1: Asking Questions & Defining a Problem (Engineering Step 1)",
+            videoUrl: "",
+            guide: [
+              "Every great invention in history—from eyeglasses to bridges to umbrellas—started with someone noticing a problem and asking, 'How can we fix this?' Engineers are problem-solvers who use science and math to design helpful tools and solutions.",
+              "The very first step of solving any problem is to ask clear questions and carefully observe what is wrong. For example, if your lunchbox keeps tipping over on the bus, or if water keeps spilling from a pet bowl, you must first understand why it is happening and what your new design needs to do to succeed.",
+              "Scientists call the rules a solution must meet criteria—like 'the bridge must hold three toy cars without bending' or 'the umbrella must keep a teddy bear dry when water is poured on it.'"
+            ],
+            quiz: [
+              { q: "What is the very first step in solving an engineering problem?", opts: ["Observing the problem and asking clear questions about what needs to be fixed", "Throwing away all your materials", "Painting a finished machine", "Guessing without looking"], a: 0 },
+              { q: "Who is an engineer?", opts: ["Someone who uses science and creativity to design solutions to problems", "A type of storm cloud", "An animal that lives in deserts", "A phase of the moon"], a: 0 },
+              { q: "Suppose your crayons keep rolling off a slanted desk. What is the problem to solve?", opts: ["Keeping crayons from rolling off the desk", "Making the desk steeper", "Breaking the crayons in half", "Turning off the classroom lights"], a: 0 },
+              { q: "What do engineers call the goals or rules a solution must meet to work well?", opts: ["Criteria", "Constellations", "Vibrations", "Pollen"], a: 0 },
+              { q: "Why is it important to understand a problem before building anything?", opts: ["So your design actually fixes the real issue", "So you never have to test it", "Because building is not allowed", "So it looks pretty only"], a: 0 },
+              { q: "Which question helps define a problem when designing a sunshade for a puppy?", opts: ["How big does the shade need to be to block the sun and keep the puppy cool?", "What is the puppy's favorite song?", "How many stars are in space?", "What color is the moon?"], a: 0 },
+              { q: "Which of these is an everyday tool designed to solve the problem of getting wet in the rain?", opts: ["An umbrella", "A paper towel", "A sponge", "A jump rope"], a: 0 },
+              { q: "Can there be more than one good way to solve the same problem?", opts: ["Yes, many different designs can solve the exact same problem", "No, there is only one possible answer in the world", "No, problems can never be solved", "Only if you use metal"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Brainstorming & Sketching a Model (Engineering Step 2)",
+            videoUrl: "",
+            guide: [
+              "Once you understand the problem, it is time to brainstorm! Brainstorming means thinking up lots of creative ideas without worrying if they are perfect yet. Drawing a quick sketch or diagram on paper helps you picture how the parts will fit together before you start building.",
+              "Next, engineers build a model—a smaller or simpler practice version of their idea made from everyday materials like cardboard, tape, straws, paper clips, or clay.",
+              "Choosing the right material is super important: if you are building a model boat that needs to float on water, lightweight plastic or foil works much better than a heavy rock!"
+            ],
+            quiz: [
+              { q: "What does 'brainstorming' mean?", opts: ["Thinking of many creative ideas to solve a problem", "Having a thunderstorm inside your head", "Copying someone else's test", "Giving up right away"], a: 0 },
+              { q: "Why do engineers draw a sketch before building a project?", opts: ["To plan how the parts fit together and spot mistakes early", "To waste paper", "Because pencils are magnets", "To avoid building anything"], a: 0 },
+              { q: "What is a model in science and engineering?", opts: ["A smaller or practice version built to test how an idea works", "A real full-size skyscraper", "A type of rain gauge", "A wild animal"], a: 0 },
+              { q: "If you are designing a model boat to float in a tub of water, which material should you choose?", opts: ["Lightweight plastic, cork, or folded aluminum foil", "A heavy brick", "Dry tissue paper", "A handful of sand"], a: 0 },
+              { q: "Which material would work best to build a strong roof that keeps water out?", opts: ["Waterproof plastic or waxed cardboard", "A cotton ball", "A sponge", "A paper napkin"], a: 0 },
+              { q: "Why is it helpful to think of two or three different ideas instead of just one?", opts: ["You can compare them and pick the strongest, safest design", "So you never finish", "Because one idea is illegal", "To confuse your teammates"], a: 0 },
+              { q: "What can you use to make a simple prototype (first model) in class?", opts: ["Recycled cardboard, tape, craft sticks, and paper cups", "Only solid gold", "Nothing at all", "Real rocket fuel"], a: 0 },
+              { q: "How does a sketch help you communicate your idea to a partner?", opts: ["Your partner can see exactly what you are imagining", "It makes loud noises", "It tests itself automatically", "It measures temperature"], a: 0 }
+            ]
+          },
+            {
+            title: "Lesson 3: Building, Testing & Improving Designs (Engineering Step 3)",
+            videoUrl: "",
+            guide: [
+              "After building a model, engineers test it to see how well it works! Testing means trying out your invention under real conditions—like pouring water over a model roof or rolling toy cars across a paper bridge.",
+              "What if your first model bends, leaks, or falls over during the test? That is totally normal! In engineering, a failed test is not bad—it gives you valuable clues about how to make your design stronger.",
+              "Engineers improve their designs by changing one thing at a time (like adding extra tape, folding paper into triangles for strength, or widening the base) and testing again until it succeeds!"
+            ],
+            quiz: [
+              { q: "What should you do after building your first model?", opts: ["Test it to see how well it solves the problem", "Throw it in the trash without trying it", "Hide it in a closet", "Paint it and stop"], a: 0 },
+              { q: "What should an engineer do if their paper bridge collapses when a toy car drives on it?", opts: ["Find the weak spot, make the bridge stronger, and test it again", "Quit and never try again", "Blame the toy car", "Say the bridge worked great"], a: 0 },
+              { q: "Why is it smart to change only ONE part at a time when improving a design?", opts: ["So you know for sure whether that exact change helped", "Because changing two things breaks the rules", "So it takes ten years", "Because tape only works once"], a: 0 },
+              { q: "How can you make a flat sheet of paper hold up a heavy book?", opts: ["Fold it into tubes, columns, or accordion pleats for extra strength", "Lay it completely flat on the table", "Wet it with water", "Tear it into tiny confetti"], a: 0 },
+              { q: "What does 'improve' mean in the engineering design process?", opts: ["Making changes to help a design work even better", "Breaking something on purpose", "Forgetting your plan", "Starting over with no materials"], a: 0 },
+              { q: "If a tall tower keeps tipping over easily, how can you improve its balance?", opts: ["Make the bottom base wider and heavier", "Make the top heavier than the bottom", "Put it on a slanted ramp", "Blow wind at it"], a: 0 },
+              { q: "Why do real car makers test crash-test models before selling cars to families?", opts: ["To find weak spots and make cars much safer", "For fun only", "To waste metal", "To make cars slower"], a: 0 },
+              { q: "What happens during the 'Test' step of problem solving?", opts: ["You try out your design and observe what works and what needs fixing", "You draw your very first picture", "You go to sleep", "You read a storybook"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Comparing Solutions & Sharing Results (Engineering Step 4)",
+            videoUrl: "",
+            guide: [
+              "Suppose two teams in class both built bird feeders to keep squirrels from stealing birdseed—Team A used a slick plastic bottle hung from a thin wire, while Team B built a heavy wooden box on a short post. Comparing both solutions helps us see the strengths and weaknesses of each design!",
+              "When comparing two designs, scientists look at facts from their tests: Which design worked more reliably? Which one used fewer or sturdier materials? Which one was easier to use?",
+              "Finally, engineers share their results with others by explaining how they built their solution, what happened during their tests, and what they learned—so everyone can build on those ideas!"
+            ],
+            quiz: [
+              { q: "Why do engineers compare two different solutions to the same problem?", opts: ["To see which design works better, stronger, or more safely", "To argue with each other", "To throw both away", "Because only one team is allowed to build"], a: 0 },
+              { q: "Team A's bridge held 5 blocks before bending, and Team B's bridge held 12 blocks. Which bridge was stronger?", opts: ["Team B's bridge", "Team A's bridge", "Both held the exact same weight", "Neither bridge worked"], a: 0 },
+              { q: "What is the final step after testing and improving your solution?", opts: ["Sharing what you built and learned with others", "Keeping your discovery a secret forever", "Destroying all notes", "Forgetting how it works"], a: 0 },
+              { q: "What makes a comparison between two designs fair?", opts: ["Testing both designs the exact same way", "Giving one team extra glue during the test", "Testing one in wind and one indoors", "Guessing without testing"], a: 0 },
+              { q: "Suppose Solution 1 keeps an ice cube frozen for 20 minutes and Solution 2 keeps it frozen for 45 minutes. Which insulated box worked better?", opts: ["Solution 2", "Solution 1", "Neither worked at all", "Both melted at the same speed"], a: 0 },
+              { q: "Can you combine the best parts of two different designs to make an even better third design?", opts: ["Yes, combining strong features is a great engineering strategy", "No, designs can never be combined", "Only if they are the same color", "Never"], a: 0 },
+              { q: "What should you share when presenting your solution to your class?", opts: ["The problem you solved, how you built your model, and your test results", "Only your favorite lunch food", "Nothing at all", "A list of random numbers"], a: 0 },
+              { q: "What are the main steps of the engineering design process in order?", opts: ["Ask, Imagine (Plan), Create, Test, and Improve", "Sleep, Eat, Play, Run, Stop", "Test, Break, Quit, Hide, Forget", "Paint, Dry, Sell, Buy, Wrap"], a: 0 }
+            ]
+          }
+        ]
+      },
+       {
+        topic: "Water Cycle Preview",
+        lessons: [
+          {
+            title: "Lesson 1: Where Water Is Found on Earth (Solid Ice, Liquid Water & Invisible Vapor)",
+            videoUrl: "",
+            guide: [
+              "Water is one of the most special substances on Earth because it is the only thing we see naturally in all three states of matter: solid, liquid, and gas! Most of Earth's water is liquid water filling our giant salty oceans, freshwater lakes, winding rivers, streams, and underground springs.",
+              "In freezing cold places like the North and South Poles and high mountain peaks, water freezes into solid ice—forming massive glaciers, icebergs, and winter snow! Even though solid ice looks very different from liquid water, it is still made of the exact same water.",
+              "Finally, warm sunshine turns liquid water into an invisible gas called water vapor that floats right up into the air around us. Every living plant, animal, and person needs water every day to survive!"
+            ],
+            quiz: [
+              { q: "What are the three forms (states) water can take on Earth?", opts: ["Solid ice, liquid water, and invisible gas (water vapor)", "Rock, wood, and metal", "Sand, dirt, and clay", "Fire, smoke, and ash"], a: 0 },
+              { q: "Where is most of Earth's liquid water found?", opts: ["In the giant oceans", "Inside flower pots", "In swimming pools", "In kitchen sinks"], a: 0 },
+              { q: "What happens to liquid water when it gets freezing cold?", opts: ["It freezes into solid ice or snow", "It turns into invisible gas", "It turns into sand", "It catches fire"], a: 0 },
+              { q: "What is water called when it becomes an invisible gas floating in the air?", opts: ["Water vapor", "A glacier", "A pebble", "Soil"], a: 0 },
+              { q: "Where on Earth can you find giant sheets of solid ice all year long?", opts: ["At the freezing North and South Poles and high mountain tops", "At the bottom of hot deserts", "Inside active volcanoes", "On tropical beaches"], a: 0 },
+              { q: "Which of these holds freshwater on land?", opts: ["A river or lake", "The salty ocean", "A sand dune", "A cloud of dust"], a: 0 },
+              { q: "What happens to a solid ice cube if you leave it in a warm sunny spot?", opts: ["It melts back into liquid water", "It freezes harder", "It turns into a rock", "It turns green"], a: 0 },
+              { q: "Why is water so important on planet Earth?", opts: ["Every plant, animal, and human needs water to stay alive", "Water is only used for washing cars", "Only fish need water", "Water is nonliving so nobody uses it"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: The Water Cycle Journey (Evaporation, Condensation & Precipitation)",
+            videoUrl: "",
+            guide: [
+              "Earth has been using the exact same water for billions of years—it just travels round and round in a giant circle called the water cycle! Powered by heat from the Sun, water moves from Earth's surface up into the sky and back down again over and over.",
+              "Step 1 is Evaporation: the warm Sun heats up water in oceans, lakes, and puddles, turning it into invisible water vapor that rises into the sky. Step 2 is Condensation: high up where the air is cool, that water vapor cools down and gathers into millions of tiny liquid droplets to form clouds!",
+              "Step 3 is Precipitation: when cloud droplets grow too heavy to float, gravity pulls them back down to Earth as rain, snow, sleet, or hail. Step 4 is Collection: the water collects back into rivers, lakes, soil, and oceans—ready to start the water cycle all over again!"
+            ],
+            quiz: [
+              { q: "What powers the entire water cycle by warming Earth's oceans and lakes?", opts: ["The Sun", "The Moon", "Windmills", "Flashlights"], a: 0 },
+              { q: "What is it called when the Sun warms liquid water and turns it into rising water vapor?", opts: ["Evaporation", "Precipitation", "Hibernation", "Reflection"], a: 0 },
+              { q: "What happens during condensation high up in the cool sky?", opts: ["Water vapor cools down and forms clouds", "Rain falls into oceans", "Ice melts on sidewalks", "Wind stops blowing"], a: 0 },
+              { q: "What is precipitation?", opts: ["Water falling from clouds as rain, snow, sleet, or hail", "Water rising into the air", "Water freezing inside an ice tray", "Sunlight bouncing off a mirror"], a: 0 },
+              { q: "Why is it called the water 'cycle'?", opts: ["Because water moves in a continuous circle from Earth to the sky and back again", "Because water rides a bicycle", "Because it only happens once a year", "Because clouds are square"], a: 0 },
+              { q: "Where does rainwater go during the 'Collection' stage?", opts: ["It flows into rivers, lakes, oceans, and soaks into underground soil", "It disappears out into space forever", "It turns into rocks", "It stays inside clouds forever"], a: 0 },
+              { q: "What are the main steps of the water cycle in order?", opts: ["Evaporation, condensation, precipitation, and collection", "Solid, liquid, metal, and wood", "Spring, summer, fall, and winter", "Seed, root, stem, and flower"], a: 0 },
+              { q: "Is the water you drink today part of the same water cycle dinosaurs drank millions of years ago?", opts: ["Yes, Earth recycles the same water endlessly through the water cycle", "No, brand-new water arrives from Mars every week", "No, water disappears after one rainstorm", "Only in the winter"], a: 0 }
+            ]
+          }
+        ]
+      }
+    ];
+     let currentTopicIdx = 0;
+    let currentLessonIdx = 0;
+    const shuffledOptionsMap = {};
+    const selectedChoices = {};
+    const submittedLessons = {};
+
+    function getShuffledQuizItem(qKey, item) {
+      if (!shuffledOptionsMap[qKey]) {
+        const paired = item.opts.map((text, idx) => ({
+          text: text,
+          isCorrect: idx === item.a
+        }));
+        for (let i = paired.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = paired[i];
+          paired[i] = paired[j];
+          paired[j] = temp;
+        }
+        shuffledOptionsMap[qKey] = {
+          opts: paired.map(p => p.text),
+          a: paired.findIndex(p => p.isCorrect)
+        };
+      }
+      return shuffledOptionsMap[qKey];
+    }
+
+    function renderTopicTabs() {
+      const container = document.getElementById("topicTabs");
+      container.innerHTML = "";
+      CURRICULUM.forEach((unit, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "topic-tab" + (idx === currentTopicIdx ? " active" : "");
+        btn.innerHTML =
+          "<span>Unit " + (idx + 1) + " &bull; " + unit.lessons.length + " Lessons</span>" +
+          "<strong>" + unit.topic + "</strong>";
+        btn.addEventListener("click", () => {
+          currentTopicIdx = idx;
+          currentLessonIdx = 0;
+          renderTopicTabs();
+          renderLessonList();
+          renderLessonContent();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderLessonList() {
+      const unit = CURRICULUM[currentTopicIdx];
+      document.getElementById("sidebarTopicTitle").textContent = unit.topic;
+      const list = document.getElementById("lessonList");
+      list.innerHTML = "";
+      unit.lessons.forEach((lesson, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "lesson-btn" + (idx === currentLessonIdx ? " active" : "");
+        btn.textContent = lesson.title;
+        btn.addEventListener("click", () => {
+          currentLessonIdx = idx;
+          renderLessonList();
+          renderLessonContent();
+        });
+        list.appendChild(btn);
+      });
+    }
+     function renderLessonContent() {
+      const unit = CURRICULUM[currentTopicIdx];
+      const lesson = unit.lessons[currentLessonIdx];
+      const viewer = document.getElementById("lessonViewer");
+      const lessonKey = currentTopicIdx + "-" + currentLessonIdx;
+      const isSubmitted = !!submittedLessons[lessonKey];
+
+      const videoHTML = lesson.videoUrl
+        ? '<iframe src="' + lesson.videoUrl + '" allowfullscreen></iframe>'
+        : '<div class="video-placeholder-icon">&#127909;</div>' +
+          '<strong>Video Lesson Spot</strong>' +
+          '<span style="color:#9ca3af;font-size:0.88rem;margin-top:4px;">Paste your YouTube embed link into <code>videoUrl</code> for ' + lesson.title + '</span>';
+
+      const guideHTML = lesson.guide.map(p => "<p>" + p + "</p>").join("");
+
+      let correctCount = 0;
+      const quizHTML = lesson.quiz.map((rawItem, qIdx) => {
+        const qKey = lessonKey + "-" + qIdx;
+        const item = getShuffledQuizItem(qKey, rawItem);
+        const chosen = selectedChoices[qKey];
+        if (isSubmitted && chosen === item.a) correctCount++;
+
+        const optsHTML = item.opts.map((optText, oIdx) => {
+          let cls = "option-btn";
+          let styleExtra = "";
+          let disabled = isSubmitted ? "disabled" : "";
+
+          if (!isSubmitted && chosen === oIdx) {
+            styleExtra = ' style="background-color:#1e3a8a;border-color:#3b82f6;color:#ffffff;"';
+          } else if (isSubmitted) {
+            if (oIdx === item.a) cls += " correct";
+            else if (oIdx === chosen) cls += " wrong";
+          }
+
+          return '<button class="' + cls + '"' + styleExtra + ' ' + disabled + ' onclick="selectAnswer(' + qIdx + ', ' + oIdx + ')">' + optText + '</button>';
+        }).join("");
+
+        let feedbackHTML = "";
+        if (isSubmitted) {
+          feedbackHTML = chosen === item.a
+            ? '<div class="q-feedback" style="color:#34d399;">&#9989; Correct! +7 Gems</div>'
+            : '<div class="q-feedback" style="color:#f87171;">&#10060; Incorrect — the correct answer is highlighted in green.</div>';
+        }
+
+        return '<div class="question-card">' +
+          '<p>' + (qIdx + 1) + '. ' + rawItem.q + '</p>' +
+          '<div class="options-list">' + optsHTML + '</div>' +
+          feedbackHTML +
+          '</div>';
+      }).join("");
+
+      const isLastLessonInUnit = currentLessonIdx === unit.lessons.length - 1;
+      const isLastUnit = currentTopicIdx === CURRICULUM.length - 1;
+      const nextBtnLabel = isLastLessonInUnit && isLastUnit
+        ? "Course Complete! Back to Unit 1 &rarr;"
+        : isLastLessonInUnit
+          ? "Next Unit: " + CURRICULUM[currentTopicIdx + 1].topic + " &rarr;"
+          : "Next Lesson &rarr;";
+
+      const actionBarHTML = !isSubmitted
+        ? '<div style="margin-top:24px;display:flex;justify-content:flex-end;">' +
+            '<button onclick="submitQuiz()" style="background:#10b981;color:#ffffff;border:none;border-radius:10px;padding:14px 28px;font-size:1rem;font-weight:700;cursor:pointer;">' +
+              'Submit Quiz' +
+            '</button>' +
+          '</div>'
+        : '<div style="margin-top:24px;padding:18px;background:#141414;border:1px solid #2a2a2a;border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">' +
+            '<div>' +
+              '<strong style="font-size:1.05rem;">Score: ' + correctCount + ' / ' + lesson.quiz.length + '</strong>' +
+              '<span style="color:#60a5fa;margin-left:12px;font-weight:700;">+' + (correctCount * 7) + ' Gems Earned!</span>' +
+            '</div>' +
+            '<button onclick="goToNextLesson()" style="background:#2563eb;color:#ffffff;border:none;border-radius:10px;padding:12px 22px;font-size:0.98rem;font-weight:700;cursor:pointer;">' +
+              nextBtnLabel +
+            '</button>' +
+          '</div>';
+
+      viewer.innerHTML =
+        '<span class="lesson-badge">' + unit.topic + '</span>' +
+        '<h2>' + lesson.title + '</h2>' +
+        '<div class="video-box">' + videoHTML + '</div>' +
+        '<div class="overview-section"><h3>Detailed Lesson Overview</h3>' + guideHTML + '</div>' +
+        '<div class="quiz-section">' +
+          '<div class="quiz-header-row">' +
+            '<h3>Practice Quiz (' + lesson.quiz.length + ' Questions)</h3>' +
+            '<span class="gem-reward-tag">&#128142; +7 Gems per correct answer</span>' +
+          '</div>' +
+          quizHTML +
+          actionBarHTML +
+        '</div>';
+    }
+
+    function selectAnswer(qIdx, chosenIdx) {
+      const lessonKey = currentTopicIdx + "-" + currentLessonIdx;
+      if (submittedLessons[lessonKey]) return;
+      selectedChoices[lessonKey + "-" + qIdx] = chosenIdx;
+      renderLessonContent();
+    }
+
+    function submitQuiz() {
+      const lesson = CURRICULUM[currentTopicIdx].lessons[currentLessonIdx];
+      const lessonKey = currentTopicIdx + "-" + currentLessonIdx;
+      if (submittedLessons[lessonKey]) return;
+
+      for (let i = 0; i < lesson.quiz.length; i++) {
+        if (selectedChoices[lessonKey + "-" + i] === undefined) {
+          alert("Please answer all " + lesson.quiz.length + " questions before submitting!");
+          return;
+        }
+      }
+
+      submittedLessons[lessonKey] = true;
+      let earned = 0;
+      lesson.quiz.forEach((rawItem, qIdx) => {
+        const qKey = lessonKey + "-" + qIdx;
+        const item = getShuffledQuizItem(qKey, rawItem);
+        if (selectedChoices[qKey] === item.a) earned += 7;
+      });
+
+      totalGems += earned;
+      syncGems(totalGems);
+      renderLessonContent();
+    }
+
+    function goToNextLesson() {
+      const unit = CURRICULUM[currentTopicIdx];
+      if (currentLessonIdx < unit.lessons.length - 1) {
+        currentLessonIdx++;
+      } else if (currentTopicIdx < CURRICULUM.length - 1) {
+        currentTopicIdx++;
+        currentLessonIdx = 0;
+      } else {
+        currentTopicIdx = 0;
+        currentLessonIdx = 0;
+      }
+      renderTopicTabs();
+      renderLessonList();
+      renderLessonContent();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncGems(amount) {
+      localStorage.setItem("saiPrepGems", amount);
+      localStorage.setItem("gems", amount);
+      localStorage.setItem("userGems", amount);
+      localStorage.setItem("totalGems", amount);
+      document.getElementById("gemTotal").textContent = amount;
+    }
+
+    totalGems = parseInt(
+      localStorage.getItem("gems") ||
+      localStorage.getItem("userGems") ||
+      localStorage.getItem("totalGems") ||
+      localStorage.getItem("saiPrepGems") ||
+      "0",
+      10
+    );
+    syncGems(totalGems);
+
+    renderTopicTabs();
+    renderLessonList();
+    renderLessonContent();
+  </script>
+</body>
+</html>
