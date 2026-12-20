@@ -344,7 +344,7 @@
   <!-- Top-Left Sidebar Dashboard -->
   <aside class="sidebar">
     <div class="brand">
-      <div class="logo-s" aria-label="SAI Education Lightning S Logo">
+       <div class="logo-s" id="sidebar-bolt-logo" aria-label="SAI Education Lightning S Logo">
         <svg width="38" height="38" viewBox="0 0 48 48" fill="none" xmlns="http://w3.org">
           <path d="M32 6L14 23H26L16 42L36 24H23L32 6Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2" stroke-linejoin="round"/>
         </svg>
@@ -510,29 +510,40 @@ const pointsEl = document.getElementById("points-display");
 if (pointsEl) pointsEl.textContent = points;
 
 // Update Gems Displays
+let syncedGems = parseInt(localStorage.getItem("userGems"), 10);
+if (isNaN(syncedGems)) syncedGems = gems;
+const formattedGems = "💎 " + syncedGems.toLocaleString();
+
 const gemsEl = document.getElementById("gems-display");
-if (gemsEl) gemsEl.textContent = "💎 " + gems;
-      // Update Accuracy Box & Subtext
-      document.getElementById("accuracy-display").textContent = accuracy + "%";
-      document.getElementById("accuracy-detail").textContent = totalCorrect + " / " + totalAnswered + " questions correct";
-    });
-function logout() {
-  localStorage.removeItem('saiPrepLoggedIn');
-  sessionStorage.clear();
-  window.location.href = 'welcome.html';
-}
+if (gemsEl) gemsEl.textContent = formattedGems;
+
+const topGemsEl = document.getElementById("top-gems-display");
+if (topGemsEl) topGemsEl.textContent = formattedGems + " Gems";
+
+// Update Accuracy Box & Subtext
+document.getElementById("accuracy-display").textContent = accuracy + "%";
+document.getElementById("accuracy-detail").textContent = totalCorrect + " / " + totalAnswered + " questions correct";
 </script>
 
 <script src="avatars.js"></script>
 <script>
   function renderDashboardAvatar() {
     const data = getAvatarData();
-    const avatar = AVATARS[data.equipped] || AVATARS.default;
-    const container = document.getElementById('dashboard-avatar');
-    
-    if (container) {
-      container.style.background = avatar.bg;
-      container.innerHTML = avatar.svg;
+    const equippedBolt = data.equipped ? AVATARS[data.equipped] : null;
+    if (!equippedBolt) return;
+
+    // 1. Update the main SAI Education sidebar logo
+    const sidebarLogo = document.getElementById('sidebar-bolt-logo');
+    if (sidebarLogo) {
+      sidebarLogo.style.background = equippedBolt.bg;
+      sidebarLogo.innerHTML = equippedBolt.svg;
+    }
+
+    // 2. Update the top-right profile avatar circle
+    const profileAvatar = document.getElementById('dashboard-avatar');
+    if (profileAvatar) {
+      profileAvatar.style.background = equippedBolt.bg;
+      profileAvatar.innerHTML = equippedBolt.svg;
     }
   }
 
