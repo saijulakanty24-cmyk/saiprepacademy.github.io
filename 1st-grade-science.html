@@ -1021,6 +1021,24 @@
       renderLessonContent();
     }
 
+  function getProfile() {
+      try {
+        return JSON.parse(localStorage.getItem("saiPrepProfile")) || {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function syncStats(gemsAdded, correctAdded, answeredAdded) {
+      const profile = getProfile();
+      profile.gems = (profile.gems || 0) + gemsAdded;
+      profile.totalCorrect = (profile.totalCorrect || 0) + correctAdded;
+      profile.totalAnswered = (profile.totalAnswered || 0) + answeredAdded;
+      localStorage.setItem("saiPrepProfile", JSON.stringify(profile));
+      totalGems = profile.gems;
+      document.getElementById("gemTotal").textContent = totalGems;
+    }
+
     function submitQuiz() {
       const lesson = CURRICULUM[currentTopicIdx].lessons[currentLessonIdx];
       const lessonKey = currentTopicIdx + "-" + currentLessonIdx;
@@ -1034,15 +1052,14 @@
       }
 
       submittedLessons[lessonKey] = true;
-      let earned = 0;
+      let correctCount = 0;
       lesson.quiz.forEach((rawItem, qIdx) => {
         const qKey = lessonKey + "-" + qIdx;
         const item = getShuffledQuizItem(qKey, rawItem);
-        if (selectedChoices[qKey] === item.a) earned += 7;
+        if (selectedChoices[qKey] === item.a) correctCount++;
       });
 
-      totalGems += earned;
-      syncGems(totalGems);
+      syncStats(correctCount * 7, correctCount, lesson.quiz.length);
       renderLessonContent();
     }
 
@@ -1063,23 +1080,8 @@
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function syncGems(amount) {
-      localStorage.setItem("saiPrepGems", amount);
-      localStorage.setItem("gems", amount);
-      localStorage.setItem("userGems", amount);
-      localStorage.setItem("totalGems", amount);
-      document.getElementById("gemTotal").textContent = amount;
-    }
-
-    totalGems = parseInt(
-      localStorage.getItem("gems") ||
-      localStorage.getItem("userGems") ||
-      localStorage.getItem("totalGems") ||
-      localStorage.getItem("saiPrepGems") ||
-      "0",
-      10
-    );
-    syncGems(totalGems);
+    totalGems = getProfile().gems || 0;
+    document.getElementById("gemTotal").textContent = totalGems;
 
     renderTopicTabs();
     renderLessonList();
