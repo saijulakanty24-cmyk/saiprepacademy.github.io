@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gem Shop - Sai Prep Academy</title>
+  <title>SAI Education Bolts - Gem Shop</title>
   <style>
     * {
       box-sizing: border-box;
@@ -81,6 +81,12 @@
       align-items: center;
       font-weight: bold;
       font-size: 1.15rem;
+      overflow: hidden;
+    }
+
+    .avatar svg {
+      width: 26px;
+      height: 26px;
     }
 
     /* Big Balance Box (Middle-to-Right Side) */
@@ -132,44 +138,52 @@
 
     .shop-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 24px;
     }
 
-    /* Subject Boxes (Structured like Homepage Boxes) */
-    .subject-card {
-      position: relative;
-      background-color: #ffffff;
+    .avatar-card {
+      background: #ffffff;
       border: 2px solid #e2e8f0;
       border-top: 4px solid #38bdf8;
       border-radius: 12px;
-      padding: 22px 22px 72px 22px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
-    .subject-card:hover {
+    .avatar-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 8px 18px rgba(0, 0, 0, 0.07);
     }
 
-    .subject-card h3 {
+    .avatar-preview {
+      width: 76px;
+      height: 76px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+    }
+
+    .avatar-card h3 {
       font-size: 1.3rem;
       color: #0284c7;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
-    .subject-card p {
+    .avatar-card p {
       font-size: 0.95rem;
       color: #475569;
-      line-height: 1.55;
+      line-height: 1.5;
     }
 
-    /* Bottom Right Corner Buy Button */
-    .buy-btn {
-      position: absolute;
-      bottom: 16px;
-      right: 16px;
+    .shop-btn {
       background-color: #2563eb;
       color: #ffffff;
       border: none;
@@ -178,64 +192,26 @@
       font-weight: 600;
       font-size: 0.9rem;
       cursor: pointer;
+      align-self: flex-end;
+      margin-top: 18px;
       transition: background-color 0.2s ease;
     }
 
-    .buy-btn:hover {
+    .shop-btn:hover {
       background-color: #1d4ed8;
     }
 
-    .buy-btn.purchased {
-      background-color: #10b981;
+    .shop-btn.equip {
+      background-color: #16a34a;
+    }
+
+    .shop-btn.equip:hover {
+      background-color: #15803d;
+    }
+
+    .shop-btn.equipped {
+      background-color: #64748b;
       cursor: default;
-      .shop-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-  gap: 20px;
-}
-
-.avatar-card {
-  background: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-top: 4px solid #3b82f6;
-  border-radius: 12px;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-}
-
-.avatar-preview {
-  width: 72px;
-  height: 72px;
-  border-radius: 16px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 14px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-}
-
-.shop-btn {
-  background-color: #2563eb;
-  color: white;
-  border: none;
-  padding: 10px 16px;
-  border-radius: 8px;
-  font-weight: 600;
-  cursor: pointer;
-  align-self: flex-end;
-  margin-top: 16px;
-}
-
-.shop-btn.equip {
-  background-color: #16a34a;
-}
-
-.shop-btn.equipped {
-  background-color: #64748b;
-  cursor: default;
     }
   </style>
 </head>
@@ -248,8 +224,8 @@
   <header>
     <a href="index.html" class="back-link">← Back to Homepage</a>
     <div class="user-profile">
-      <span class="user-name">Sai</span>
-      <div class="avatar">S</div>
+      <span class="user-name" id="shop-user-name">Sai</span>
+      <div class="avatar" id="shop-header-avatar">S</div>
     </div>
   </header>
 
@@ -262,78 +238,62 @@
     </div>
   </div>
 
-  <!-- Shop Section -->
+  <!-- SAI Education Bolts Section -->
   <section class="shop-section">
-    <h2>Shop</h2>
-    <div class="shop-grid">
-
-      <!-- 1. Business and Economics (2000 Gems) -->
-      <div class="subject-card">
-        <h3>Business and Economics</h3>
-        <p>Learn how markets work, personal finance, entrepreneurship, and global economics.</p>
-        <button class="buy-btn" id="btn-business" onclick="purchaseSubject('business', 'Business and Economics', 2000, 'Learn how markets work, personal finance, entrepreneurship, and global economics.', 'business.html')">
-          Buy for 2000 gems
-        </button>
-      </div>
-
-      <!-- 2. Medical Sciences (3400 Gems) -->
-      <div class="subject-card">
-        <h3>Medical Sciences</h3>
-        <p>An in-depth lesson covering nutrition, the human body, CPR, health problems, and diseases beyond basic 5th and 6th grade science.</p>
-        <button class="buy-btn" id="btn-medical" onclick="purchaseSubject('medical', 'Medical Sciences', 3400, 'An in-depth lesson covering nutrition, the human body, CPR, health problems, and diseases beyond basic 5th and 6th grade science.', 'medical.html')">
-          Buy for 3400 gems
-        </button>
-      </div>
-
-      <!-- 3. Music Theory (6100 Gems) -->
-      <div class="subject-card">
-        <h3>Music Theory</h3>
-        <p>Master reading sheet music, scales, chord progressions, rhythm, and musical composition.</p>
-        <button class="buy-btn" id="btn-music" onclick="purchaseSubject('music', 'Music Theory', 6100, 'Master reading sheet music, scales, chord progressions, rhythm, and musical composition.', 'music.html')">
-          Buy for 6100 gems
-        </button>
-      </div>
-
-      <!-- 4. Coding and Technology (10000 Gems) -->
-      <div class="subject-card">
-        <h3>Coding and Technology</h3>
-        <p>Explore programming languages, web development, algorithms, and modern computing.</p>
-        <button class="buy-btn" id="btn-coding" onclick="purchaseSubject('coding', 'Coding and Technology', 10000, 'Explore programming languages, web development, algorithms, and modern computing.', 'coding.html')">
-          Buy for 10000 gems
-        </button>
-      </div>
-
-    </div>
-    <h2 style="margin-top: 40px; margin-bottom: 20px; font-family: sans-serif;">Avatars</h2>
-<div id="avatar-shop-grid" class="shop-grid"></div>
+    <h2>SAI Education Bolts</h2>
+    <div id="avatar-shop-grid" class="shop-grid"></div>
   </section>
 
+  <script src="avatars.js"></script>
   <script>
-    // Read user gems from localStorage
-    let userGems = parseInt(localStorage.getItem('userGems'), 10);
-    if (isNaN(userGems)) {
-      userGems = 0;
+    // Sync gems across both localStorage.userGems and saiPrepProfile.gems
+    function loadUserGems() {
+      let profile = null;
+      try {
+        profile = JSON.parse(localStorage.getItem('saiPrepProfile'));
+      } catch (e) {}
+
+      let gems = parseInt(localStorage.getItem('userGems'), 10);
+      if (isNaN(gems)) {
+        gems = (profile && typeof profile.gems === 'number') ? profile.gems : 0;
+      } else if (profile && typeof profile.gems === 'number' && profile.gems > gems) {
+        gems = profile.gems;
+      }
+      return gems;
     }
 
-    let purchasedSubjects = [];
-    try {
-      purchasedSubjects = JSON.parse(localStorage.getItem('purchasedSubjects')) || [];
-    } catch (e) {
-      purchasedSubjects = [];
+    function saveUserGems(newBalance) {
+      localStorage.setItem('userGems', newBalance.toString());
+      try {
+        const profile = JSON.parse(localStorage.getItem('saiPrepProfile'));
+        if (profile) {
+          profile.gems = newBalance;
+          localStorage.setItem('saiPrepProfile', JSON.stringify(profile));
+        }
+      } catch (e) {}
     }
+
+    let userGems = loadUserGems();
 
     function refreshShop() {
-      document.getElementById('gem-balance').textContent = userGems;
-      document.getElementById('gems-left').textContent = userGems;
+      const formatted = userGems.toLocaleString();
+      document.getElementById('gem-balance').textContent = formatted;
+      document.getElementById('gems-left').textContent = formatted;
 
-      purchasedSubjects.forEach(item => {
-        const btn = document.getElementById('btn-' + item.id);
-        if (btn) {
-          btn.textContent = 'Purchased ✓';
-          btn.classList.add('purchased');
-          btn.disabled = true;
+      // Update top-right user name and equipped bolt icon
+      try {
+        const profile = JSON.parse(localStorage.getItem('saiPrepProfile'));
+        if (profile && profile.name) {
+          document.getElementById('shop-user-name').textContent = profile.name;
         }
-      });
+      } catch (e) {}
+
+      const data = getAvatarData();
+      const headerAvatar = document.getElementById('shop-header-avatar');
+      if (data.equipped && AVATARS[data.equipped]) {
+        headerAvatar.style.background = AVATARS[data.equipped].bg;
+        headerAvatar.innerHTML = AVATARS[data.equipped].svg;
+      }
     }
 
     function showNotEnoughGemsPopup() {
@@ -344,113 +304,78 @@
       }, 3000);
     }
 
-    function purchaseSubject(id, title, price, description, link) {
-      // Prevent buying twice
-      if (purchasedSubjects.some(item => item.id === id)) return;
+    function handleAvatarAction(avatarId) {
+      const avatar = AVATARS[avatarId];
+      const data = getAvatarData();
 
-      // Check balance
-      if (userGems < price) {
-        showNotEnoughGemsPopup();
-        return;
-      }
-
-      // Deduct gems & save
-      userGems -= price;
-      localStorage.setItem('userGems', userGems.toString());
-
-      // Save to purchasedSubjects so index.html displays it immediately
-      purchasedSubjects.push({ id, title, description, link });
-      localStorage.setItem('purchasedSubjects', JSON.stringify(purchasedSubjects));
-
-      refreshShop();
-    }
-
-    refreshShop();
-</script>
-
-<script src="avatars.js"></script>
-<script>
-  function handleAvatarAction(avatarId) {
-    const avatar = AVATARS[avatarId];
-    const data = getAvatarData();
-
-    if (data.owned.includes(avatarId)) {
-      // Equip an already-owned avatar
-      data.equipped = avatarId;
-      saveAvatarData(data);
-      renderAvatarShop();
-    } else {
-      // Buy a new avatar using your existing userGems variable
-      if (userGems >= avatar.price) {
-        userGems -= avatar.price;
-        localStorage.setItem('userGems', userGems.toString());
-        data.owned.push(avatarId);
+      if (data.owned.includes(avatarId)) {
         data.equipped = avatarId;
         saveAvatarData(data);
         refreshShop();
         renderAvatarShop();
       } else {
-        // Trigger your existing popup
-        showNotEnoughGemsPopup();
+        if (userGems >= avatar.price) {
+          userGems -= avatar.price;
+          saveUserGems(userGems);
+          data.owned.push(avatarId);
+          data.equipped = avatarId;
+          saveAvatarData(data);
+          refreshShop();
+          renderAvatarShop();
+        } else {
+          showNotEnoughGemsPopup();
+        }
       }
     }
-  }
 
-  function renderAvatarShop() {
-    const grid = document.getElementById('avatar-shop-grid');
-    const data = getAvatarData();
-    const shopIds = ['original', 'rare', 'legendary', 'king'];
+    function renderAvatarShop() {
+      const grid = document.getElementById('avatar-shop-grid');
+      const data = getAvatarData();
+      const shopIds = ['original', 'rare', 'legendary', 'king', 'emperor', 'special', 'sai'];
 
-    const descriptions = {
-      original: 'The classic blue and white lightning bolt emblem.',
-      rare: 'A vibrant green lightning bolt set against a bright yellow backdrop.',
-      legendary: 'A blazing hot red bolt striking through pure black.',
-      king: 'A royal deep blue bolt outlined in gold on a dark slate background.'
-    };
+      grid.innerHTML = shopIds.map(id => {
+        const item = AVATARS[id];
+        const isOwned = data.owned.includes(id);
+        const isEquipped = data.equipped === id;
 
-    grid.innerHTML = shopIds.map(id => {
-      const item = AVATARS[id];
-      const isOwned = data.owned.includes(id);
-      const isEquipped = data.equipped === id;
+        let btnText = `Buy for ${item.price.toLocaleString()} gems`;
+        let btnClass = 'shop-btn';
 
-      let btnText = `Buy for ${item.price} gems`;
-      let btnClass = 'shop-btn';
+        if (isEquipped) {
+          btnText = 'Equipped';
+          btnClass = 'shop-btn equipped';
+        } else if (isOwned) {
+          btnText = 'Equip';
+          btnClass = 'shop-btn equip';
+        }
 
-      if (isEquipped) {
-        btnText = 'Equipped';
-        btnClass = 'shop-btn equipped';
-      } else if (isOwned) {
-        btnText = 'Equip';
-        btnClass = 'shop-btn equip';
-      }
-
-      return `
-        <div class="avatar-card">
-          <div>
-            <div class="avatar-preview" style="background: ${item.bg};">
-              ${item.svg}
+        return `
+          <div class="avatar-card">
+            <div>
+              <div class="avatar-preview" style="background: ${item.bg};">
+                ${item.svg}
+              </div>
+              <h3>${item.name}</h3>
+              <p>${item.description}</p>
             </div>
-            <h3 style="margin: 0 0 8px 0; color: #0284c7;">${item.name}</h3>
-            <p style="margin: 0; color: #475569; font-size: 14px; line-height: 1.4;">
-              ${descriptions[id]}
-            </p>
+            <button
+              class="${btnClass}"
+              onclick="handleAvatarAction('${id}')"
+              ${isEquipped ? 'disabled' : ''}>
+              ${btnText}
+            </button>
           </div>
-          <button 
-            class="${btnClass}" 
-            onclick="handleAvatarAction('${id}')"
-            ${isEquipped ? 'disabled' : ''}>
-            ${btnText}
-          </button>
-        </div>
-      `;
-    }).join('');
-  }
+        `;
+      }).join('');
+    }
 
-  document.addEventListener('DOMContentLoaded', renderAvatarShop);
-</script>
+    document.addEventListener('DOMContentLoaded', () => {
+      refreshShop();
+      renderAvatarShop();
+    });
+  </script>
 </body>
 </html>
-     
 
  
      
