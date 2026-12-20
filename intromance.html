@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Intro to Romance Languages - SAI Education</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #181818; color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 0 24px 80px; line-height: 1.6; }
+    .navbar { max-width: 1180px; margin: 0 auto 24px; padding: 16px 0; border-bottom: 1px solid #2e2e2e; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .nav-brand { font-size: 1.25rem; font-weight: 800; color: #ffffff; text-decoration: none; letter-spacing: -0.02em; }
+    .nav-brand span { color: #3b82f6; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { color: #a1a1aa; text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: color 0.15s ease; }
+    .nav-links a:hover { color: #ffffff; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 8px; }
+    header p { color: #a1a1aa; font-size: 0.95rem; }
+    .units-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; }
+    @media (max-width: 900px) { .units-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .units-grid { grid-template-columns: 1fr; } }
+    .unit-card { background-color: #212121; border: 1.5px solid #303030; border-radius: 10px; padding: 16px 20px; text-align: left; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .unit-card:hover { border-color: #52525b; }
+    .unit-card.active { border-color: #3b82f6; background-color: #23272f; }
+    .unit-meta { font-size: 0.78rem; font-weight: 600; color: #60a5fa; margin-bottom: 4px; }
+    .unit-title { font-size: 1rem; font-weight: 700; color: #ffffff; }
+    .workspace { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 850px) { .workspace { grid-template-columns: 1fr; } }
+    .sidebar { background-color: #212121; border: 1px solid #303030; border-radius: 10px; padding: 18px 14px; }
+    .sidebar-header { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #a1a1aa; margin-bottom: 12px; padding-left: 8px; }
+    .lesson-list { display: flex; flex-direction: column; gap: 6px; }
+    .lesson-btn { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 10px 12px; color: #d4d4d8; font-size: 0.86rem; text-align: left; cursor: pointer; line-height: 1.4; }
+    .lesson-btn:hover { background-color: #2a2a2a; }
+    .lesson-btn.active { background-color: #232a36; border-color: #3b82f6; color: #ffffff; font-weight: 600; }
+    .lesson-pane { background-color: #212121; border: 1px solid #303030; border-radius: 10px; padding: 26px 30px; }
+    .unit-pill { display: inline-block; background-color: #232d3f; color: #60a5fa; font-size: 0.76rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .lesson-heading { font-size: 1.65rem; font-weight: 800; color: #ffffff; margin-bottom: 18px; }
+    .video-box { width: 100%; aspect-ratio: 16 / 9; background-color: #111111; border: 1px solid #303030; border-radius: 8px; margin-bottom: 28px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
+    .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .video-header-row { display: flex; align-items: center; gap: 10px; z-index: 2; }
+    .video-avatar { width: 34px; height: 34px; border-radius: 50%; background-color: #27272a; border: 1px solid #3f3f46; display: flex; align-items: center; justify-content: center; color: #ef4444; font-weight: 800; font-size: 0.9rem; }
+    .video-title { font-size: 0.95rem; font-weight: 600; color: #ffffff; }
+    .video-author { font-size: 0.75rem; color: #a1a1aa; }
+    .yt-play-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .yt-play-btn { width: 64px; height: 44px; background-color: #ff0000; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .yt-triangle { width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 16px solid #ffffff; margin-left: 3px; }
+    .guide-section { margin-bottom: 32px; padding-bottom: 26px; border-bottom: 1px solid #303030; }
+    .guide-section h3 { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin-bottom: 14px; }
+    .guide-section p { color: #d4d4d8; font-size: 0.95rem; margin-bottom: 14px; }
+    .guide-section p:last-child { margin-bottom: 0; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .quiz-top h3 { font-size: 1.2rem; font-weight: 700; color: #ffffff; }
+    .gems-pill { display: inline-flex; align-items: center; gap: 6px; background-color: #1e293b; border: 1px solid #3b82f6; color: #93c5fd; font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+    .q-card { background-color: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+    .q-title { font-size: 0.96rem; font-weight: 700; color: #ffffff; margin-bottom: 14px; }
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn { background-color: #262626; border: 1px solid #363636; border-radius: 8px; padding: 12px 16px; color: #e4e4e7; font-size: 0.92rem; text-align: left; cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; }
+    .opt-btn:hover { background-color: #2f2f2f; }
+    .opt-btn.selected { background-color: #232d3f; border-color: #3b82f6; color: #ffffff; font-weight: 600; }
+    .opt-btn.correct { background-color: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; font-weight: 600; }
+    .opt-btn.wrong { background-color: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5; }
+    .quiz-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; gap: 12px; }
+    .score-msg { font-size: 0.95rem; font-weight: 600; color: #60a5fa; }
+    .submit-btn { background-color: #10b981; color: #ffffff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-left: auto; }
+    .submit-btn:hover { background-color: #059669; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand"><span>SAI</span> Education</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="course.html">Courses</a>
+      <a href="languages.html">&larr; Back to Languages</a>
+      <span class="gems-pill">&#128142; <span id="nav-gems">0</span> Gems</span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Intro to Romance Languages</h1>
+      <p>Choose a unit below, watch the video lesson, read the detailed study guide, and earn 7 gems for every quiz question you answer right.</p>
+    </header>
+
+    <div class="units-grid" id="units-grid"></div>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-header" id="sidebar-topic">1. LATIN FOUNDATIONS</div>
+        <div class="lesson-list" id="lesson-list"></div>
+      </aside>
+
+      <main class="lesson-pane">
+        <div class="unit-pill" id="unit-pill">1. Latin foundations</div>
+        <h2 class="lesson-heading" id="lesson-heading">Lesson 1: What Are the Romance Languages?</h2>
+        <div class="video-box" id="video-box"></div>
+        <div class="guide-section">
+          <h3>Detailed Lesson Overview</h3>
+          <div id="guide-content"></div>
+        </div>
+        <div>
+          <div class="quiz-top">
+            <h3>Practice Quiz (8 Questions)</h3>
+            <div class="gems-pill">&#128142; +7 Gems per correct answer</div>
+          </div>
+          <div id="quiz-container"></div>
+          <div class="quiz-bottom">
+            <div class="score-msg" id="score-msg"></div>
+            <button class="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+          </div>
+        </div>
+      </main>
+    </div>
+     <script>
+    const unitsData = [
+      {
+        topic: "1. Latin foundations",
+        lessons: [
+          {
+            title: "Lesson 1: What Are the Romance Languages?",
+            videoUrl: "",
+            guide: [
+              "The Romance languages do not get their name from love stories—they are named after Rome! Over two thousand years ago, the Roman Empire spread the Latin language across Southern and Western Europe.",
+              "After the Roman Empire fell, regional varieties of spoken Latin slowly evolved into distinct sister languages. Today, over 900 million people worldwide speak a Romance language as their native tongue.",
+              "The five most widely spoken Romance languages are Spanish, Portuguese, French, Italian, and Romanian, alongside regional languages like Catalan and Galician."
+            ],
+            quiz: [
+              { q: "Where does the term 'Romance' in Romance languages come from?", opts: ["The city and empire of Rome", "Love poetry from Paris", "Ancient Greece", "The Romantic art movement"], a: 0 },
+              { q: "What ancient ancestor language did all Romance languages evolve from?", opts: ["Latin", "Old Norse", "Sanskrit", "Ancient Greek"], a: 0 },
+              { q: "Which of these is NOT a Romance language?", opts: ["German", "Spanish", "Italian", "Portuguese"], a: 0 },
+              { q: "Which Eastern European country speaks a major Romance language?", opts: ["Romania", "Poland", "Hungary", "Bulgaria"], a: 0 },
+              { q: "Approximately how many native speakers do Romance languages have worldwide?", opts: ["Over 900 million", "Around 15 million", "Under 50 million", "Exactly 100 million"], a: 0 },
+              { q: "Why are Spanish, French, Italian, and Portuguese called 'sister languages'?", opts: ["They all descended from the same parent language (Latin)", "They share the exact same grammar rules", "They were invented in the same year", "They are spoken only in one country"], a: 0 },
+              { q: "Which regional language of northeastern Spain is also a Romance language?", opts: ["Catalan", "Basque", "Breton", "Welsh"], a: 0 },
+              { q: "What happened to spoken Latin after the fall of the Western Roman Empire?", opts: ["It gradually split into separate regional languages", "It vanished completely overnight", "It turned into English", "Everyone stopped writing"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Classical Latin vs. Vulgar Latin",
+            videoUrl: "",
+            guide: [
+              "To understand how Romance languages formed, linguists distinguish between two forms of Latin: Classical Latin and Vulgar Latin.",
+              "Classical Latin was the formal, literary standard used by poets, senators, and scholars like Cicero and Virgil. Vulgar Latin (from 'vulgus,' meaning 'the common people') was the everyday spoken language of soldiers, merchants, and farmers.",
+              "Modern Romance languages descended from Vulgar Latin rather than Classical Latin—which is why the everyday Latin word 'caballus' (nag/workhorse) gave us Spanish 'caballo' and French 'cheval,' instead of Classical 'equus.'"
+            ],
+            quiz: [
+              { q: "What does the word 'Vulgar' mean in 'Vulgar Latin'?", opts: ["Of the common people (everyday speech)", "Rude or offensive", "Written only by emperors", "Religious Latin"], a: 0 },
+              { q: "From which form of Latin did modern Romance languages evolve?", opts: ["Vulgar Latin", "Classical Latin", "Medieval Church Latin", "Greek-Latin"], a: 0 },
+              { q: "Who primarily used Classical Latin?", opts: ["Scholars, senators, and formal writers", "Roman farmers and street merchants", "Only Roman children", "Viking traders"], a: 0 },
+              { q: "Which Latin word for 'horse' became Spanish 'caballo' and Italian 'cavallo'?", opts: ["caballus (Vulgar Latin)", "equus (Classical Latin)", "canis", "lupus"], a: 0 },
+              { q: "Why did Vulgar Latin differ across provinces like Gaul (France) and Hispania (Spain)?", opts: ["Distance and contact with local languages shaped each region differently", "Rome banned people from speaking the same way", "Every province used a different alphabet", "Latin had no vowels"], a: 0 },
+              { q: "What Classical Latin word for 'house' ('domus') was replaced in everyday speech by 'casa' (hut)?", opts: ["casa", "villa", "templum", "forum"], a: 0 },
+              { q: "How do linguists know what Vulgar Latin sounded like?", opts: ["From wall graffiti (like in Pompeii), plays, and comparing Romance languages", "From audio recordings", "From dictionaries written by Julius Caesar", "They guess randomly"], a: 0 },
+              { q: "Which modern Romance word comes from Vulgar Latin 'casa'?", opts: ["Spanish/Italian 'casa' (house)", "French 'chien' (dog)", "Spanish 'agua' (water)", "Italian 'libro' (book)"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: The Roman Alphabet and Vowel Evolution",
+            videoUrl: "",
+            guide: [
+              "All major Romance languages use the Latin (Roman) alphabet, originally adapted by the Romans from the Etruscan and Greek scripts. Classical Latin had 23 letters—J, U, and W were added centuries later!",
+              "Classical Latin had five vowels (A, E, I, O, U) that contrasted by length—short vowels versus long vowels. Over time, Vulgar Latin lost vowel length and shifted toward vowel quality (open vs. closed vowels).",
+              "In Spanish and Italian, stressed short 'e' and 'o' often broke into two-vowel diphthongs: Latin 'terra' (earth) became Spanish 'tierra,' and Latin 'porta' (door) became Spanish 'puerta' and Italian 'porta.'"
+            ],
+            quiz: [
+              { q: "How many letters were in the Classical Latin alphabet?", opts: ["23 letters", "26 letters", "30 letters", "18 letters"], a: 0 },
+              { q: "Which three modern English letters did NOT exist as separate letters in Classical Latin?", opts: ["J, U, and W", "A, E, and I", "M, N, and R", "P, T, and K"], a: 0 },
+              { q: "How did Classical Latin distinguish between vowels like 'a' and 'ā'?", opts: ["Vowel length (short vs. long duration)", "Tones like Mandarin", "Silent letters", "Capitalization"], a: 0 },
+              { q: "Latin 'terra' (earth/land) evolved into which Spanish word?", opts: ["tierra", "torre", "tarde", "todo"], a: 0 },
+              { q: "Latin 'porta' (gate/door) became which word in Spanish?", opts: ["puerta", "parte", "puerto", "perro"], a: 0 },
+              { q: "How many basic vowel letters do Spanish and Italian use?", opts: ["5 (a, e, i, o, u)", "3 (a, i, u)", "9", "12"], a: 0 },
+              { q: "Why do French and Portuguese have nasal vowels while Spanish does not?", opts: ["Vowels absorbed the sound of following 'n' or 'm' consonants", "They borrowed them from English", "Latin had 20 nasal vowels", "They dropped all consonants"], a: 0 },
+              { q: "What script did the Romans adapt to create the Latin alphabet?", opts: ["Etruscan and Greek alphabets", "Arabic script", "Chinese characters", "Runic script"], a: 0 }
+            ]
+          },
+            {
+            title: "Lesson 4: Consonant Shifts from Latin to Romance",
+            videoUrl: "",
+            guide: [
+              "As Latin evolved into Romance languages, consonants shifted in predictable, regular ways! Recognizing these patterns lets you decode unfamiliar words across all four languages.",
+              "First, Latin word-initial 'f-' stayed 'f' in Italian, French, and Portuguese, but often became a silent 'h-' in Spanish: Latin 'farina' (flour) became Italian 'farina,' French 'farine,' and Spanish 'harina.'",
+              "Second, Latin consonant clusters like 'ct' simplified differently: Latin 'noctem' (night) became Italian 'notte' (tt), Spanish 'noche' (ch), French 'nuit' (it), and Portuguese 'noite' (it)."
+            ],
+            quiz: [
+              { q: "Latin 'filius' (son) became Italian 'figlio' and French 'fils.' What did the initial 'f' become in Spanish 'hijo'?", opts: ["A silent 'h'", "A hard 'g'", "A 'p'", "A 'v'"], a: 0 },
+              { q: "Latin 'noctem' (night) became Italian 'notte' and Spanish 'noche.' What is it in French?", opts: ["nuit", "noche", "notte", "nochez"], a: 0 },
+              { q: "What happened to Latin 'lactem' (milk) in Spanish and Italian?", opts: ["Spanish 'leche' and Italian 'latte'", "Spanish 'latte' and Italian 'leche'", "Both became 'milk'", "Both became 'lait'"], a: 0 },
+              { q: "Latin 'octo' (eight) became Italian 'otto' and Spanish 'ocho.' What is it in Portuguese?", opts: ["oito", "otto", "ocho", "huit"], a: 0 },
+              { q: "In Western Romance (Spanish, Portuguese, French), voiceless stops (p, t, k) between vowels often softened to:", opts: ["Voiced consonants (b, d, g)", "Silent letters", "Double consonants", "Numbers"], a: 0 },
+              { q: "Latin 'vita' (life) stayed 'vita' in Italian, but softened to what in Spanish and Portuguese?", opts: ["vida", "vita", "vie", "vista"], a: 0 },
+              { q: "Latin 'amicus' (friend) became 'amico' in Italian. What did the 'c' soften to in Spanish and Portuguese?", opts: ["amigo", "amico", "ami", "amiko"], a: 0 },
+              { q: "Why do these consonant shifts help language learners?", opts: ["Once you know one pattern, you can predict words across sister languages", "They make every language identical", "They eliminate all grammar", "They only apply to numbers"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Latin Nouns and the Loss of Case Endings",
+            videoUrl: "",
+            guide: [
+              "In Classical Latin, nouns changed their endings depending on their grammatical job in a sentence—a system called grammatical cases (nominative for subjects, accusative for direct objects, genitive for possession, etc.).",
+              "For example, 'puella' meant 'girl' as a subject, while 'puellam' meant 'girl' as an object. Because word endings showed who did what, Latin word order was very flexible!",
+              "As Vulgar Latin evolved into modern Romance languages, almost all noun case endings wore away! Instead, Romance languages rely on word order (Subject-Verb-Object) and prepositions like 'de' (of) and 'a' (to)."
+            ],
+            quiz: [
+              { q: "How did Classical Latin show whether a noun was the subject or direct object?", opts: ["Through noun case endings", "Through strict word order only", "Through capital letters", "Through accent marks"], a: 0 },
+              { q: "What replaced Latin noun case endings in modern Romance languages?", opts: ["Prepositions (like 'de' and 'a') and word order", "Emoji symbols", "Verb tenses", "Silent vowels"], a: 0 },
+              { q: "Which modern Romance language is the only major one to keep a reduced noun case system?", opts: ["Romanian", "Spanish", "French", "Portuguese"], a: 0 },
+              { q: "Most modern Spanish, Italian, and Portuguese nouns evolved from which Latin case form?", opts: ["The accusative case (minus the final -m)", "The vocative case", "The ablative plural", "The genitive singular"], a: 0 },
+              { q: "How do Spanish, French, Italian, and Portuguese express possession ('the dog's bone') without Latin's genitive case?", opts: ["Using the preposition 'de' or 'di' ('of')", "Adding 's like English", "Putting the noun first", "Dropping the noun"], a: 0 },
+              { q: "Why was Classical Latin word order much freer than modern Spanish or French?", opts: ["Case endings clearly marked each word's role regardless of position", "Latin had no verbs", "Latin sentences only had two words", "Word order was illegal"], a: 0 },
+              { q: "What is the most common basic sentence order in modern Romance languages?", opts: ["Subject – Verb – Object", "Object – Subject – Verb", "Verb – Object – Subject", "Object – Verb – Subject"], a: 0 },
+              { q: "Which Latin preposition evolved into Spanish/Portuguese 'de' and Italian 'di'?", opts: ["de", "ad", "cum", "sine"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Grammatical Gender (From Three Genders to Two)",
+            videoUrl: "",
+            guide: [
+              "Classical Latin sorted every noun into one of three grammatical genders: Masculine, Feminine, or Neuter.",
+              "During the transition to Romance languages, the Neuter gender merged mostly into the Masculine gender! Today, Spanish, French, Italian, and Portuguese all have a two-gender system: Masculine and Feminine.",
+              "In Spanish, Italian, and Portuguese, nouns ending in -o are typically masculine (el libro, il libro, o livro) and nouns ending in -a are typically feminine (la casa, la casa, a casa)."
+            ],
+            quiz: [
+              { q: "How many grammatical genders did Classical Latin have?", opts: ["Three (Masculine, Feminine, Neuter)", "Two (Masculine and Feminine)", "Four", "None"], a: 0 },
+              { q: "How many grammatical genders do modern Spanish, French, Italian, and Portuguese have?", opts: ["Two (Masculine and Feminine)", "Three", "One", "Five"], a: 0 },
+              { q: "What happened to most Latin Neuter nouns as Romance languages developed?", opts: ["They merged into the Masculine gender", "They disappeared completely", "They all became verbs", "They became numbers"], a: 0 },
+              { q: "In Spanish, Italian, and Portuguese, nouns ending in '-o' are usually:", opts: ["Masculine", "Feminine", "Plural only", "Adjectives"], a: 0 },
+              { q: "In Spanish, Italian, and Portuguese, nouns ending in '-a' are usually:", opts: ["Feminine", "Masculine", "Verbs", "Prepositions"], a: 0 },
+              { q: "What must match a noun's grammatical gender in Romance languages?", opts: ["Articles ('the'/'a') and describing adjectives", "Only numbers", "Only proper names", "Punctuation marks"], a: 0 },
+              { q: "Which Latin neuter plural ending '-a' sometimes survived as a feminine singular in Italian (like 'la foglia' - leaf)?", opts: ["-a", "-us", "-um", "-is"], a: 0 },
+              { q: "Is grammatical gender in Romance languages only for living beings?", opts: ["No—every noun, including objects like 'table' and 'book,' has a gender", "Yes, only people and animals have gender", "Only food words have gender", "Only colors have gender"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: How Latin 'Ille' Created Definite Articles ('The')",
+            videoUrl: "",
+            guide: [
+              "Here is a surprising fact: Classical Latin had NO words for 'the' or 'a'! A Latin speaker simply said 'canis' to mean 'dog,' 'a dog,' or 'the dog.'",
+              "In Vulgar Latin, speakers began using the demonstrative word 'ille' ('that') before nouns for emphasis—and over centuries, 'ille' shortened into the definite articles ('the') used across all Romance languages!",
+              "Look at the family resemblance from Latin 'ille / illa': Spanish has 'el / la,' Italian has 'il / la,' French has 'le / la,' and Portuguese shortened it even further to 'o / a'!"
+            ],
+            quiz: [
+              { q: "Did Classical Latin have separate words for 'the' and 'a'?", opts: ["No, Classical Latin had no articles", "Yes, it used 'the' and 'a'", "It only had 'a'", "It had 10 articles"], a: 0 },
+              { q: "Which Latin demonstrative word ('that') evolved into 'el, la, il, le, o, a'?", opts: ["ille / illa", "hic / haec", "ego", "nos"], a: 0 },
+              { q: "Which Latin number evolved into the indefinite articles ('un, una, une, um, uma')?", opts: ["unus / una (one)", "duo (two)", "tres (three)", "centum (hundred)"], a: 0 },
+              { q: "What are the singular definite articles ('the') in Spanish?", opts: ["el (masculine) and la (feminine)", "il and la", "le and la", "o and a"], a: 0 },
+              { q: "What are the singular definite articles ('the') in French?", opts: ["le (masculine) and la (feminine)", "el and la", "il and lo", "o and a"], a: 0 },
+              { q: "What are the singular definite articles ('the') in Portuguese?", opts: ["o (masculine) and a (feminine)", "el and la", "le and la", "il and la"], a: 0 },
+              { q: "Which Italian singular definite articles correspond to masculine and feminine?", opts: ["il / lo (masculine) and la (feminine)", "el and la", "o and a", "le and les"], a: 0 },
+              { q: "Where does Romanian place its definite article compared to Western Romance languages?", opts: ["Attached to the end of the noun as a suffix", "Before the noun just like Spanish", "At the end of the verb", "Romanian has no articles"], a: 0 }
+            ]
+          },
+            {
+            title: "Lesson 8: Latin Verb Conjugations (-are, -ere, -ire)",
+            videoUrl: "",
+            guide: [
+              "Romance languages inherited their rich verb system directly from Latin! In Latin, infinitive verbs ('to speak,' 'to eat,' 'to sleep') fell into conjugation groups marked by their vowel endings: -are, -ēre, -ere, and -ire.",
+              "Look how cleanly these three core verb families survived into modern Romance languages: Latin 'cantare' (to sing) became Spanish 'cantar,' Italian 'cantare,' Portuguese 'cantar,' and French 'chanter.'",
+              "Because each verb ending shows who is doing the action (-o for 'I,' -s for 'you,' -t/-a for 'he/she'), Spanish, Italian, and Portuguese speakers often drop subject pronouns like 'I' or 'we'!"
+            ],
+            quiz: [
+              { q: "Which three main infinitive verb endings define verb groups in Spanish, Italian, and Portuguese?", opts: ["-ar/-are, -er/-ere, and -ir/-ire", "-ing, -ed, and -s", "-tion, -ment, and -ly", "-o, -a, and -e"], a: 0 },
+              { q: "Latin 'cantare' (to sing) became 'cantare' in Italian and 'cantar' in Spanish. What is it in French?", opts: ["chanter", "cantar", "cantare", "singare"], a: 0 },
+              { q: "Why can Spanish, Italian, and Portuguese speakers often omit subject pronouns ('I,' 'you,' 'we')?", opts: ["The verb ending already tells who is performing the action", "Pronouns do not exist in those languages", "Every sentence uses third person", "Verbs never change"], a: 0 },
+              { q: "Which major Romance language MUST still include subject pronouns (je, tu, il) because silent endings sound alike?", opts: ["French", "Spanish", "Italian", "Portuguese"], a: 0 },
+              { q: "In Latin, Spanish, Italian, and Portuguese, what ending usually marks the first-person singular ('I') in the present tense?", opts: ["-o (e.g., canto)", "-s", "-mos", "-ron"], a: 0 },
+              { q: "Latin 'dormire' (to sleep) evolved into which infinitive in Spanish and Portuguese?", opts: ["dormir", "dormare", "dormer", "durmo"], a: 0 },
+              { q: "What is a 'conjugation'?", opts: ["Changing a verb's ending to match person, number, and tense", "Making a noun plural", "Adding an accent mark", "Translating a dictionary"], a: 0 },
+              { q: "Which verb group (-ar/-are) is the largest and most regular in all Romance languages?", opts: ["The first conjugation (-ar / -are / -er in French)", "The third conjugation", "Irregular verbs only", "Modal verbs"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 9: Essential Latin Roots Every Learner Should Know",
+            videoUrl: "",
+            guide: [
+              "Mastering just a dozen core Latin roots gives you an instant vocabulary key across Spanish, French, Italian, Portuguese, and even advanced English!",
+              "Consider 'aqua' (water): it gives Spanish 'agua,' Italian 'acqua,' Portuguese 'água,' French 'eau,' and English 'aquarium.' Consider 'tempus' (time): Spanish 'tiempo,' Italian 'tempo,' Portuguese 'tempo,' and French 'temps.'",
+              "Other powerhouse roots include 'liber' (book), 'terra' (earth), 'manus' (hand), 'lux' (light), and 'vox' (voice)."
+            ],
+            quiz: [
+              { q: "What does the Latin root 'aqua' mean?", opts: ["Water", "Fire", "Earth", "Wind"], a: 0 },
+              { q: "What does the Latin root 'tempus' mean?", opts: ["Time", "Temperature", "Temple", "Storm"], a: 0 },
+              { q: "What does the Latin root 'manus' mean?", opts: ["Hand", "Foot", "Head", "Heart"], a: 0 },
+              { q: "Spanish 'libro,' Italian 'libro,' and Portuguese 'livro' all come from which Latin word?", opts: ["liber (book)", "lex (law)", "lumen (light)", "lingua (tongue)"], a: 0 },
+              { q: "What does the Latin root 'lingua' mean?", opts: ["Tongue / language", "Finger", "Ear", "Eye"], a: 0 },
+              { q: "Spanish 'sol,' French 'soleil,' Italian 'sole,' and Portuguese 'sol' come from the Latin word for:", opts: ["Sun", "Moon", "Star", "Cloud"], a: 0 },
+              { q: "What does the Latin root 'cor / cordis' mean (seen in Spanish 'corazón' and French 'cœur')?", opts: ["Heart", "Brain", "Bone", "Blood"], a: 0 },
+              { q: "What does the Latin root 'panis' mean (Spanish 'pan,' French 'pain,' Italian 'pane')?", opts: ["Bread", "Cheese", "Milk", "Apple"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 10: How Geographic Isolation Shaped the Romance Family",
+            videoUrl: "",
+            guide: [
+              "Why did Latin turn into French in France, Spanish in Spain, and Italian in Italy instead of staying one single language?",
+              "Linguists divide the Romance family into two main branches separated by the La Spezia–Rimini Line in northern Italy: Western Romance (Spanish, Portuguese, French, Catalan) and Eastern Romance (Standard Italian and Romanian).",
+              "Western Romance languages typically form plurals by adding '-s' (los libros, les livres, os livros), whereas Italian and Romanian form plurals by changing the final vowel (i libri, cărțile)!"
+            ],
+            quiz: [
+              { q: "How do Western Romance languages (Spanish, Portuguese, French) typically form noun plurals?", opts: ["By adding -s", "By changing the final vowel to -i or -e", "By repeating the whole word", "By adding -en"], a: 0 },
+              { q: "How does Standard Italian typically form noun plurals (e.g., 'libro' -> 'libri')?", opts: ["By changing the final vowel (-o to -i, -a to -e)", "By adding -s", "By adding -z", "Italian nouns never change in the plural"], a: 0 },
+              { q: "Which two major Romance languages belong to the Eastern Romance branch?", opts: ["Italian and Romanian", "Spanish and Portuguese", "French and Spanish", "Portuguese and French"], a: 0 },
+              { q: "What historical event accelerated the breakup of spoken Latin into regional languages?", opts: ["The fall of the Western Roman Empire and reduced travel/trade between regions", "The invention of the printing press", "The discovery of America", "The Industrial Revolution"], a: 0 },
+              { q: "Which two Romance languages share the highest lexical (vocabulary) similarity—around 89%?", opts: ["Spanish and Portuguese", "French and Romanian", "Italian and French", "English and Spanish"], a: 0 },
+              { q: "Which Romance language is geographically separated from the others by Slavic and Hungarian-speaking neighbors?", opts: ["Romanian", "Italian", "Portuguese", "Catalan"], a: 0 },
+              { q: "What is 'mutual intelligibility'?", opts: ["When speakers of two related languages can understand each other without studying", "Speaking only in sign language", "Translating with a dictionary", "Writing in Latin"], a: 0 },
+              { q: "Why is French sound pronunciation more different from Latin spelling than Italian is?", opts: ["French underwent heavier sound reductions and Germanic Frankish influence", "French never used Latin words", "French was invented in Asia", "Italian borrowed its words from French"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "2. Spanish, French, Italian, and Portuguese",
+        lessons: [
+          {
+            title: "Lesson 1: Greetings and Polite Expressions Side by Side",
+            videoUrl: "",
+            guide: [
+              "Comparing the four major Romance languages side by side immediately reveals their family bond! Look at how you say 'Good morning / Good day' across all four: Spanish 'Buenos días,' Portuguese 'Bom dia,' French 'Bonjour,' and Italian 'Buongiorno.'",
+              "Every single one combines the Latin root for 'good' ('bonus') with the root for 'day' ('dies' or 'diurnus')!",
+              "Now compare 'Thank you': Spanish 'Gracias,' Portuguese 'Obrigado / Obrigada,' Italian 'Grazie' (all from Latin 'gratias'), and French 'Merci' (from Latin 'merces,' meaning reward/favor)."
+            ],
+            quiz: [
+              { q: "How do you say 'Good day / Good morning' in French?", opts: ["Bonjour", "Buenos días", "Buongiorno", "Bom dia"], a: 0 },
+              { q: "How do you say 'Good day / Good morning' in Italian?", opts: ["Buongiorno", "Bonjour", "Buenos días", "Bom dia"], a: 0 },
+              { q: "Which Romance language says 'Obrigado' (spoken by males) or 'Obrigada' (spoken by females) for 'Thank you'?", opts: ["Portuguese", "Spanish", "Italian", "French"], a: 0 },
+              { q: "What do Spanish 'Gracias' and Italian 'Grazie' mean?", opts: ["Thank you", "Please", "Goodbye", "Excuse me"], a: 0 },
+              { q: "How do you say 'Hello' in Spanish and Italian?", opts: ["Spanish 'Hola' and Italian 'Ciao'", "Spanish 'Bonjour' and Italian 'Merci'", "Spanish 'Obrigado' and Italian 'Bom dia'", "Both say 'Salut'"], a: 0 },
+              { q: "How do you say 'Please' in Spanish and Portuguese?", opts: ["Por favor", "S'il vous plaît", "Per favore", "Merci beaucoup"], a: 0 },
+              { q: "What is 'Please' in French?", opts: ["S'il vous plaît", "Per favore", "Por favor", "De nada"], a: 0 },
+              { q: "What Latin root appears in 'Buenos días,' 'Bom dia,' 'Bonjour,' and 'Buongiorno'?", opts: ["bonus (good)", "malus (bad)", "magnus (big)", "parvus (small)"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Numbers 1 to 10 Across All Four Languages",
+            videoUrl: "",
+            guide: [
+              "Counting from 1 to 10 in Spanish, French, Italian, and Portuguese is one of the clearest demonstrations of shared Latin heritage!",
+              "Look at 1, 2, 3: Spanish (uno, dos, tres), Italian (uno, due, tre), Portuguese (um, dois, três), and French (un, deux, trois).",
+              "Look at 4, 5, 6, 7: Spanish (cuatro, cinco, seis, siete), Italian (quattro, cinque, sei, sette), Portuguese (quatro, cinco, seis, sete), and French (quatre, cinq, six, sept)."
+            ],
+            quiz: [
+              { q: "How do you say 'three' in Spanish, Italian, Portuguese, and French?", opts: ["tres, tre, três, trois", "uno, due, tre, quattro", "cinco, cinq, cinque, cinco", "siete, sette, sete, sept"], a: 0 },
+              { q: "Which language spells the number 4 as 'quattro' (with a double t)?", opts: ["Italian", "Spanish", "French", "Portuguese"], a: 0 },
+              { q: "What number is 'cinq' in French, 'cinco' in Spanish/Portuguese, and 'cinque' in Italian?", opts: ["5", "4", "6", "7"], a: 0 },
+              { q: "How do you say 'one' (masculine) in Spanish, Italian, French, and Portuguese?", opts: ["uno (ES), uno (IT), un (FR), um (PT)", "dos, due, deux, dois", "tres, tre, trois, três", "diez, dieci, dix, dez"], a: 0 },
+              { q: "Which language spells the number 10 as 'dieci'?", opts: ["Italian", "Spanish", "French", "Portuguese"], a: 0 },
+              { q: "What number is 'ocho' (ES), 'otto' (IT), 'oito' (PT), and 'huit' (FR)?", opts: ["8", "6", "9", "10"], a: 0 },
+              { q: "What number is 'nueve' (ES), 'nove' (IT/PT), and 'neuf' (FR)?", opts: ["9", "7", "8", "10"], a: 0 },
+              { q: "What number is 'diez' (ES), 'dieci' (IT), 'dez' (PT), and 'dix' (FR)?", opts: ["10", "5", "8", "12"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Days of the Week and Months of the Year",
+            videoUrl: "",
+            guide: [
+              "In Romance languages, days of the week are NOT capitalized unless they start a sentence—and Monday through Friday were named by the Romans after the Moon and planets!",
+              "Look at Monday (Moon's day): Spanish 'lunes,' French 'lundi,' Italian 'lunedì.' Tuesday (Mars's day): Spanish 'martes,' French 'mardi,' Italian 'martedì.'",
+              "Portuguese is the unique outlier: instead of planet names, Portuguese numbers weekdays as 'segunda-feira' (2nd day), 'terça-feira' (3rd day), 'quarta-feira' (4th day), 'quinta-feira' (5th day), and 'sexta-feira' (6th day)!"
+            ],
+            quiz: [
+              { q: "Which Romance language numbers its weekdays ('segunda-feira,' 'terça-feira') instead of naming them after planets?", opts: ["Portuguese", "Spanish", "French", "Italian"], a: 0 },
+              { q: "Which celestial body gives Monday its name in Spanish ('lunes'), French ('lundi'), and Italian ('lunedì')?", opts: ["The Moon (Luna)", "The Sun", "Mars", "Jupiter"], a: 0 },
+              { q: "Are days of the week and months of the year capitalized in Spanish, French, Italian, and Portuguese?", opts: ["No, they are written in lowercase unless starting a sentence", "Yes, always capitalized like English", "Only months are capitalized", "Only days are capitalized"], a: 0 },
+              { q: "What day of the week is 'viernes' (ES), 'vendredi' (FR), and 'venerdì' (IT), named after Venus?", opts: ["Friday", "Wednesday", "Thursday", "Saturday"], a: 0 },
+              { q: "What does 'domingo' (ES/PT), 'domenica' (IT), and 'dimanche' (FR) mean?", opts: ["Sunday (from Latin 'dies Dominicus,' the Lord's Day)", "Monday", "Wednesday", "Saturday"], a: 0 },
+              { q: "What month is 'enero' (ES), 'janvier' (FR), 'gennaio' (IT), and 'janeiro' (PT)?", opts: ["January", "June", "July", "August"], a: 0 },
+              { q: "Which planet is Wednesday ('miércoles,' 'mercredi,' 'mercoledì') named after?", opts: ["Mercury", "Mars", "Saturn", "Neptune"], a: 0 },
+              { q: "What month is 'agosto' in Spanish, Italian, and Portuguese (and 'août' in French)?", opts: ["August", "April", "October", "Autumn"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Colors and Descriptions Across the Four Sisters",
+            videoUrl: "",
+            guide: [
+              "Color words show both close Latin twins and fascinating historical borrowings! Look at 'green': Spanish 'verde,' Portuguese 'verde,' Italian 'verde,' and French 'vert' (all from Latin 'viridis').",
+              "Look at 'black': Spanish 'negro,' Portuguese 'preto / negro,' Italian 'nero,' and French 'noir' (from Latin 'niger').",
+              "Interestingly, 'white' does NOT come from Classical Latin 'albus' in most Romance languages—it comes from a Germanic word 'blank' (shining): Spanish 'blanco,' Portuguese 'branco,' Italian 'bianco,' and French 'blanc'!"
+            ],
+            quiz: [
+              { q: "What color is 'verde' (ES/IT/PT) and 'vert' (FR)?", opts: ["Green", "Blue", "Yellow", "Red"], a: 0 },
+              { q: "Which color word in Spanish ('blanco'), Italian ('bianco'), French ('blanc'), and Portuguese ('branco') came from an old Germanic word?", opts: ["White", "Black", "Green", "Purple"], a: 0 },
+              { q: "What color is 'rojo' (ES), 'rosso' (IT), 'rouge' (FR), and 'vermelho' (PT)?", opts: ["Red", "Yellow", "Blue", "Brown"], a: 0 },
+              { q: "What color is 'azul' (ES/PT), 'azzurro / blu' (IT), and 'bleu' (FR)?", opts: ["Blue", "Green", "Orange", "Gray"], a: 0 },
+              { q: "What color is 'nero' (IT), 'noir' (FR), and 'negro' (ES)?", opts: ["Black", "White", "Pink", "Gold"], a: 0 },
+              { q: "Where do describing adjectives usually go in Romance languages compared to English?", opts: ["After the noun (e.g., 'casa blanca' = house white)", "Always before the noun", "At the very start of the sentence", "Adjectives are never used"], a: 0 },
+              { q: "What color is 'giallo' in Italian and 'jaune' in French?", opts: ["Yellow", "Green", "Purple", "Black"], a: 0 },
+              { q: "Which language uses 'amarillo' for yellow and 'amarelo' in its closest neighbor?", opts: ["Spanish ('amarillo') and Portuguese ('amarelo')", "French and Italian", "Italian and Romanian", "French and Spanish"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 5: Family and People Vocabulary",
+            videoUrl: "",
+            guide: [
+              "Family words are some of the oldest and most stable words in any language! Look at 'mother' and 'father' across the four languages: Spanish 'madre / padre,' Italian 'madre / padre,' Portuguese 'mãe / pai,' and French 'mère / père.'",
+              "Look at 'friend': Spanish 'amigo,' Portuguese 'amigo,' Italian 'amico,' and French 'ami.'",
+              "Look at 'family' itself: Spanish 'familia,' Portuguese 'família,' Italian 'famiglia,' and French 'famille'!"
+            ],
+            quiz: [
+              { q: "How do you say 'mother' and 'father' in both Spanish and Italian?", opts: ["madre and padre", "mère and père", "mãe and pai", "hermana and hermano"], a: 0 },
+              { q: "In which Romance language are 'mother' and 'father' spelled 'mère' and 'père'?", opts: ["French", "Spanish", "Italian", "Portuguese"], a: 0 },
+              { q: "How do you say 'friend' (masculine) in French?", opts: ["ami", "amigo", "amico", "frère"], a: 0 },
+              { q: "What does 'hermano' (ES), 'fratello' (IT), 'irmão' (PT), and 'frère' (FR) mean?", opts: ["Brother", "Sister", "Uncle", "Cousin"], a: 0 },
+              { q: "What does 'figlio' (IT), 'hijo' (ES), 'filho' (PT), and 'fils' (FR) mean?", opts: ["Son", "Daughter", "Grandfather", "Neighbor"], a: 0 },
+              { q: "Which Romance language spells 'family' as 'famiglia'?", opts: ["Italian", "Spanish", "French", "Portuguese"], a: 0 },
+              { q: "What does 'persona' (ES/IT), 'pessoa' (PT), and 'personne' (FR) mean?", opts: ["Person", "Animal", "House", "City"], a: 0 },
+              { q: "What does 'bambino' (IT), 'niño' (ES), 'menino' (PT), and 'enfant' (FR) mean?", opts: ["Child", "Grandparent", "Teacher", "Doctor"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Food, Drink, and Cafe Words",
+            videoUrl: "",
+            guide: [
+              "Ordering at a cafe or reading a menu is a fun way to see Romance connections! Look at 'water': Spanish 'agua,' Portuguese 'água,' Italian 'acqua,' and French 'eau.'",
+              "Look at 'bread': Spanish 'pan,' Italian 'pane,' French 'pain,' and Portuguese 'pão.' Look at 'coffee': Spanish 'café,' French 'café,' Portuguese 'café,' and Italian 'caffè.'",
+              "Look at 'milk': Spanish 'leche,' Italian 'latte,' French 'lait,' and Portuguese 'leite'—all four come directly from Latin 'lactem'!"
+            ],
+            quiz: [
+              { q: "What do Spanish 'leche,' Italian 'latte,' French 'lait,' and Portuguese 'leite' all mean?", opts: ["Milk", "Coffee", "Water", "Juice"], a: 0 },
+              { q: "What do Spanish 'pan,' Italian 'pane,' French 'pain,' and Portuguese 'pão' all mean?", opts: ["Bread", "Butter", "Apple", "Cheese"], a: 0 },
+              { q: "Which language spells 'water' as 'eau'?", opts: ["French", "Spanish", "Italian", "Portuguese"], a: 0 },
+              { q: "What do Italian 'formaggio' and French 'fromage' mean?", opts: ["Cheese", "Meat", "Fish", "Soup"], a: 0 },
+              { q: "What do Spanish 'manzana,' Italian 'mela,' French 'pomme,' and Portuguese 'maçã' all mean?", opts: ["Apple", "Orange", "Banana", "Grape"], a: 0 },
+              { q: "Which word means 'coffee' across Spanish, French, and Portuguese?", opts: ["café", "té", "vino", "agua"], a: 0 },
+              { q: "What do Spanish 'vino,' Italian 'vino,' French 'vin,' and Portuguese 'vinho' mean?", opts: ["Wine", "Tea", "Milk", "Sugar"], a: 0 },
+              { q: "What do Spanish 'pescado/pez,' Italian 'pesce,' French 'poisson,' and Portuguese 'peixe' mean?", opts: ["Fish", "Chicken", "Bread", "Rice"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Essential Verbs ('To Be,' 'To Have,' 'To Go,' 'To Do')",
+            videoUrl: "",
+            guide: [
+              "The four most frequent verbs in any Romance language are 'to be,' 'to have,' 'to go,' and 'to do/make.'",
+              "Interestingly, Spanish, Portuguese, and Italian split English 'to be' into TWO different verbs: 'ser / essere' (for permanent traits and identity) and 'estar / stare' (for temporary states and locations)!",
+              "For 'to have' (possession), Spanish uses 'tener' and Portuguese uses 'ter' (from Latin 'tenere,' to hold), while French uses 'avoir' and Italian uses 'avere' (from Latin 'habere')."
+            ],
+            quiz: [
+              { q: "Which two verbs mean 'to be' in both Spanish and Portuguese?", opts: ["ser and estar", "avoir and être", "andare and fare", "comer and beber"], a: 0 },
+              { q: "What are the French verbs for 'to be' and 'to have'?", opts: ["être (to be) and avoir (to have)", "ser and tener", "essere and stare", "aller and faire"], a: 0 },
+              { q: "Which verb means 'to have' (possession) in Spanish and Portuguese?", opts: ["Spanish 'tener' and Portuguese 'ter'", "Spanish 'ser' and Portuguese 'ser'", "Spanish 'ir' and Portuguese 'ir'", "Spanish 'hablar' and Portuguese 'falar'"], a: 0 },
+              { q: "What do Spanish 'ir,' Portuguese 'ir,' French 'aller,' and Italian 'andare' all mean?", opts: ["To go", "To eat", "To sleep", "To read"], a: 0 },
+              { q: "What do Spanish 'hacer,' Portuguese 'fazer,' French 'faire,' and Italian 'fare' all mean (from Latin 'facere')?", opts: ["To do / to make", "To run", "To swim", "To sing"], a: 0 },
+              { q: "In Spanish and Portuguese, which 'to be' verb is used for temporary feelings or locations?", opts: ["estar", "ser", "ter", "ir"], a: 0 },
+              { q: "What is the Italian verb for 'to have'?", opts: ["avere", "essere", "andare", "dire"], a: 0 },
+              { q: "What do Spanish 'hablar' and Portuguese 'falar' mean?", opts: ["To speak / to talk", "To listen", "To write", "To walk"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 8: Question Words Across the Romance Family",
+            videoUrl: "",
+            guide: [
+              "Almost every Romance question word begins with 'qu-' or 'c-' because they all evolved from Latin question words starting with 'qu-' ('quis,' 'quid,' 'quando,' 'quomodo')!",
+              "Look at 'When?': Spanish '¿Cuándo?,' Portuguese 'Quando?,' French 'Quand?,' and Italian 'Quando?'",
+              "Look at 'Who?': Spanish '¿Quién?,' Portuguese 'Quem?,' French 'Qui?,' and Italian 'Chi?' (pronounced 'kee')."
+            ],
+            quiz: [
+              { q: "What do Spanish '¿Cuándo?,' Portuguese 'Quando?,' French 'Quand?,' and Italian 'Quando?' all mean?", opts: ["When?", "Where?", "Why?", "Who?"], a: 0 },
+              { q: "What do Spanish '¿Quién?,' Portuguese 'Quem?,' French 'Qui?,' and Italian 'Chi?' all mean?", opts: ["Who?", "What?", "How?", "Which?"], a: 0 },
+              { q: "What do Spanish '¿Cómo?,' Portuguese 'Como?,' French 'Comment?,' and Italian 'Come?' all mean?", opts: ["How?", "When?", "Where?", "Who?"], a: 0 },
+              { q: "Which punctuation mark does Spanish place upside down at the start of every question?", opts: ["¿", "¡", "«", "~"], a: 0 },
+              { q: "What do Spanish '¿Dónde?,' Portuguese 'Onde?,' French 'Où?,' and Italian 'Dove?' all mean?", opts: ["Where?", "When?", "Why?", "How much?"], a: 0 },
+              { q: "What do Spanish '¿Por qué?,' Portuguese 'Por que?,' French 'Pourquoi?,' and Italian 'Perché?' all mean?", opts: ["Why?", "Who?", "Where?", "When?"], a: 0 },
+              { q: "What do Spanish '¿Qué?,' Portuguese 'O quê?,' French 'Que / Quoi?,' and Italian 'Che / Cosa?' mean?", opts: ["What?", "When?", "Where?", "How many?"], a: 0 },
+              { q: "From which Latin letter combination did most Romance question words originate?", opts: ["qu- (quis, quid, quando)", "st-", "pl-", "tr-"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 9: Pronunciation Signatures — How Each Language Sounds",
+            videoUrl: "",
+            guide: [
+              "Even when two Romance languages write the exact same letters, each language has its own musical rhythm and signature sounds!",
+              "Spanish has crisp, pure vowels and distinct 'll' and 'ñ' sounds. Portuguese features rich nasal vowels (marked with a tilde like 'ã' and 'õ') and soft 'sh' sounds.",
+              "Italian is famous for its double consonants (held twice as long, like 'pizza' or 'notte') and clear final vowels, while French features nasal vowels, a throat-based 'r,' and many silent final consonants!"
+            ],
+            quiz: [
+              { q: "Which Romance language is famous for pronouncing double consonants (like 'tt' in 'notte') twice as long?", opts: ["Italian", "French", "Spanish", "Portuguese"], a: 0 },
+              { q: "Which Romance language frequently drops the pronunciation of final consonants (like the 's' in 'Paris' or 't' in 'petit')?", opts: ["French", "Italian", "Spanish", "Romanian"], a: 0 },
+              { q: "What special letter with a tilde (~) gives Spanish its 'ny' sound (as in 'español')?", opts: ["ñ", "ç", "ß", "ø"], a: 0 },
+              { q: "In Portuguese, what do tildes over vowels like 'ã' and 'õ' (as in 'não' and 'pão') indicate?", opts: ["Nasal vowel pronunciation", "Silent letters", "Double vowels", "A question"], a: 0 },
+              { q: "In Italian, how are 'ci' and 'ce' pronounced (as in 'ciao' and 'centro')?", opts: ["Like English 'ch' (chao, chentro)", "Like 'k'", "Like 's'", "Like 'z'"], a: 0 },
+              { q: "In Castilian (central/northern) Spanish, how are 'ci' and 'ce' (as in 'cinco') pronounced?", opts: ["Like English 'th' in 'think'", "Like 'ch'", "Like 'k'", "Like 'sh'"], a: 0 },
+              { q: "What does the cedilla mark under the letter 'ç' (in French 'français' and Portuguese 'coração') do?", opts: ["Makes 'c' sound like a soft 's' before a, o, or u", "Makes 'c' silent", "Turns 'c' into 'k'", "Doubles the letter"], a: 0 },
+              { q: "Which two Romance languages use nasal vowels extensively?", opts: ["French and Portuguese", "Spanish and Italian", "Italian and Romanian", "Spanish and Catalan"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 10: False Friends — Words That Look Alike But Trick You!",
+            videoUrl: "",
+            guide: [
+              "While thousands of Romance words share meanings, 'false friends' (faux amis / falsos amigos) look almost identical to English or sister-language words—yet mean something totally different!",
+              "For example, Spanish 'embarazada' does NOT mean embarrassed—it means pregnant! French 'librairie' does NOT mean library—it means bookstore (a library is 'bibliothèque').",
+              "Similarly, Italian 'camera' means room (not photo camera), and Spanish/Portuguese 'pasta' vs. 'pasta' in Italian (noodles) vs. Spanish 'pasta' (dough/money/toothpaste)!"
+            ],
+            quiz: [
+              { q: "What does the Spanish false friend 'embarazada' actually mean?", opts: ["Pregnant (NOT embarrassed)", "Embarrassed", "Angry", "Tired"], a: 0 },
+              { q: "What does the French word 'librairie' mean?", opts: ["Bookstore (NOT library)", "Public library", "Liberty", "Notebook"], a: 0 },
+              { q: "What does the Italian word 'camera' mean?", opts: ["Room (as in 'camera da letto' = bedroom)", "Digital photo camera", "Camel", "Shirt"], a: 0 },
+              { q: "What does Spanish 'carpeta' mean?", opts: ["Folder / binder (NOT carpet)", "Living room rug", "Car", "Hat"], a: 0 },
+              { q: "What does French 'blessé' mean?", opts: ["Injured / wounded (NOT blessed)", "Lucky and blessed", "Bored", "Blue"], a: 0 },
+              { q: "What does Portuguese 'puxar' (pronounced 'pooshar') mean?", opts: ["To pull (NOT push!)", "To push", "To punch", "To jump"], a: 0 },
+              { q: "What does Spanish 'éxito' mean?", opts: ["Success (NOT exit)", "Emergency exit door", "Exciting", "Extra"], a: 0 },
+              { q: "What does Italian 'caldo' mean?", opts: ["Hot / warm (NOT cold!)", "Freezing cold", "Bald", "Calm"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 11: Comparing Full Sentences Across All Four Languages",
+            videoUrl: "",
+            guide: [
+              "Now let's put everything together and read full parallel sentences across Spanish, Portuguese, French, and Italian! Notice how grammar, vocabulary, and word order align.",
+              "English: 'The house is big and white.' -> Spanish: 'La casa es grande y blanca.' -> Portuguese: 'A casa é grande e branca.' -> Italian: 'La casa è grande e bianca.' -> French: 'La maison est grande et blanche.'",
+              "Look how easily you can read all four sentences once you recognize 'casa/maison' (house), 'es/é/è/est' (is), 'grande' (big), and 'blanca/branca/bianca/blanche' (white)!"
+            ],
+            quiz: [
+              { q: "Translate: 'La casa è grande e bianca' (Italian):", opts: ["The house is big and white", "The car is small and black", "The school is old and red", "The dog is fast and brown"], a: 0 },
+              { q: "Which word means 'and' in Spanish ('y'), Portuguese ('e'), Italian ('e'), and French ('et')?", opts: ["And", "Or", "But", "With"], a: 0 },
+              { q: "In 'Je parle français et espagnol,' what does 'parle' mean?", opts: ["Speak", "Eat", "Write", "Read"], a: 0 },
+              { q: "Translate: 'Eu gosto de música e livros' (Portuguese):", opts: ["I like music and books", "I hate noise and tests", "You have two cats", "We go to school"], a: 0 },
+              { q: "In 'El gato negro bebe leche,' which word is the adjective and where is it placed?", opts: ["'negro' (black), placed AFTER the noun 'gato'", "'El', placed first", "'bebe', placed in the middle", "'leche', placed last"], a: 0 },
+              { q: "Which word means 'is' across Spanish ('es'), Portuguese ('é'), Italian ('è'), and French ('est')?", opts: ["Is (from Latin 'est')", "Was", "Has", "Goes"], a: 0 },
+              { q: "Translate: 'Nous habitons dans une petite ville' (French):", opts: ["We live in a small town/city", "They work in a big hospital", "I drive a red car", "She reads three books"], a: 0 },
+              { q: "What is the biggest advantage of studying Romance languages together?", opts: ["Shared Latin roots and grammar let you understand multiple languages at once", "You never need to practice", "All four have identical pronunciation", "English stops using verbs"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "3. Focusing On Cognates",
+        lessons: [
+          {
+            title: "Lesson 1: What Are Cognates? (Shared Roots Across Languages)",
+            videoUrl: "",
+            guide: [
+              "Cognates are words in two or more languages that share the exact same ancient ancestor—usually Latin—and still have similar spellings and meanings today!",
+              "Because English borrowed thousands of Latin and French words, you already know thousands of Romance words without even studying them first.",
+              "For example, the English word 'animal' is spelled 'animal' in Spanish, French, and Portuguese, and 'animale' in Italian!"
+            ],
+            quiz: [
+              { q: "What are 'cognates'?", opts: ["Words in different languages that share a common root and similar meaning", "Words that sound alike but mean the exact opposite", "Words borrowed from Japanese", "Words spelled backwards"], a: 0 },
+              { q: "Why does English share so many cognates with Romance languages?", opts: ["English absorbed thousands of Latin and French words over centuries", "English is a Romance language", "All languages use the exact same grammar", "Romance languages came from Old English"], a: 0 },
+              { q: "What do Spanish 'animal', French 'animal', Italian 'animale', and Portuguese 'animal' all mean?", opts: ["Animal", "Plant", "Mineral", "Person"], a: 0 },
+              { q: "Which word is an exact cognate across English, Spanish, French, and Portuguese?", opts: ["Color / couleur / colore", "Dog / perro / chien", "House / casa / maison", "Water / agua / eau"], a: 0 },
+              { q: "What do Spanish 'hospital', French 'hôpital', Italian 'ospedale', and Portuguese 'hospital' all mean?", opts: ["Hospital", "Hotel", "Library", "School"], a: 0 },
+              { q: "Which English word is a cognate of Spanish 'música', French 'musique', and Italian 'musica'?", opts: ["Music", "Museum", "Magic", "Mountain"], a: 0 },
+              { q: "What does Italian 'telefono' / Spanish 'teléfono' / French 'téléphone' mean?", opts: ["Telephone", "Television", "Telescope", "Telegram"], a: 0 },
+              { q: "How do cognates help beginners learning a Romance language?", opts: ["They let you recognize thousands of words immediately", "They eliminate the need to learn pronunciation", "They make all verbs irregular", "They replace numbers"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Noun Suffix Patterns (-tion -> -ción, -tion, -zione, -ção)",
+            videoUrl: "",
+            guide: [
+              "One of the biggest shortcuts in Romance vocabulary is spotting noun suffix patterns! Almost every English noun ending in '-tion' comes from Latin '-tio' and has an instant twin in all four Romance languages.",
+              "English '-tion' becomes '-ción' in Spanish, '-tion' in French, '-zione' in Italian, and '-ção' in Portuguese!",
+              "For example, English 'nation' becomes 'nación' (ES), 'nation' (FR), 'nazione' (IT), and 'nação' (PT)—and 'information' becomes 'información,' 'information,' 'informazione,' and 'informação.'"
+            ],
+            quiz: [
+              { q: "How does the English ending '-tion' usually appear in Spanish?", opts: ["-ción", "-zione", "-ção", "-mente"], a: 0 },
+              { q: "How does the English ending '-tion' usually appear in Italian?", opts: ["-zione", "-ción", "-ção", "-tion"], a: 0 },
+              { q: "How does the English ending '-tion' usually appear in Portuguese?", opts: ["-ção", "-ción", "-zione", "-oso"], a: 0 },
+              { q: "What do 'información' (ES), 'information' (FR), 'informazione' (IT), and 'informação' (PT) all mean?", opts: ["Information", "Imagination", "Invitation", "Invention"], a: 0 },
+              { q: "Which English word matches Spanish 'educación' and Italian 'educazione'?", opts: ["Education", "Election", "Emotion", "Edition"], a: 0 },
+              { q: "What is the Portuguese cognate for 'nation'?", opts: ["Nação", "Nación", "Nazione", "Natura"], a: 0 },
+              { q: "What do French 'conversation' and Spanish 'conversación' mean?", opts: ["Conversation", "Conservation", "Celebration", "Concentration"], a: 0 },
+              { q: "How does French usually spell cognates ending in '-tion'?", opts: ["With the exact same '-tion' ending as English", "With '-zione'", "With '-ção'", "With '-ción'"], a: 0 }
+            ]
+          },
+            {
+            title: "Lesson 3: Adjective Cognate Patterns (-ous, -al, -ble, -ic)",
+            videoUrl: "",
+            guide: [
+              "Describing words (adjectives) also follow predictable spelling bridges between English and the Romance languages!",
+              "English adjectives ending in '-ous' (like 'famous' or 'curious') usually end in '-oso / -osa' in Spanish, Italian, and Portuguese, and '-eux / -euse' in French (like 'famoso' and 'fameux').",
+              "Meanwhile, words ending in '-al' (natural, central, original) and '-ble' (possible, terrible, visible) look almost identical across all four languages!"
+            ],
+            quiz: [
+              { q: "How does the English adjective ending '-ous' usually appear in Spanish, Italian, and Portuguese?", opts: ["-oso / -osa", "-mente", "-ción", "-are"], a: 0 },
+              { q: "What do Spanish/Italian/Portuguese 'famoso' and French 'fameux' mean?", opts: ["Famous", "Furious", "Fabulous", "Familiar"], a: 0 },
+              { q: "What does Spanish 'curioso' / French 'curieux' / Italian 'curioso' mean?", opts: ["Curious", "Careful", "Courageous", "Certain"], a: 0 },
+              { q: "Which English word matches Spanish 'posible', French 'possible', Italian 'possibile', and Portuguese 'possível'?", opts: ["Possible", "Popular", "Positive", "Personal"], a: 0 },
+              { q: "What do Spanish 'natural', French 'naturel', Italian 'naturale', and Portuguese 'natural' mean?", opts: ["Natural", "National", "Neutral", "Normal"], a: 0 },
+              { q: "Which English word is a cognate of Italian 'fantastico' and French 'fantastique'?", opts: ["Fantastic", "Familiar", "Favorite", "Flexible"], a: 0 },
+              { q: "What does Spanish 'delicioso' / Italian 'delizioso' / Portuguese 'delicioso' mean?", opts: ["Delicious", "Delicate", "Dangerous", "Different"], a: 0 },
+              { q: "Which English ending stays almost identical in 'terrible' (ES/FR) and 'terrível' (PT)?", opts: ["-ble / -vel", "-tion", "-ly", "-ness"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Adverb Cognates (-ly -> -mente / -ment)",
+            videoUrl: "",
+            guide: [
+              "In English, we turn adjectives into adverbs by adding '-ly' (like 'naturally,' 'finally,' or 'completely'). Romance languages do the exact same thing using a Latin root meaning 'in that manner'!",
+              "Spanish, Italian, and Portuguese add '-mente' to the adjective (for example: 'naturalmente,' 'finalmente,' 'completamente').",
+              "French adds '-ment' instead (for example: 'naturellement,' 'finalement,' 'complètement')—giving you an instant pattern for hundreds of adverbs!"
+            ],
+            quiz: [
+              { q: "Which ending corresponds to English '-ly' in Spanish, Italian, and Portuguese?", opts: ["-mente", "-ment", "-ción", "-oso"], a: 0 },
+              { q: "Which ending corresponds to English '-ly' in French?", opts: ["-ment", "-mente", "-zione", "-ção"], a: 0 },
+              { q: "What do 'finalmente' (ES/IT/PT) and 'finalement' (FR) mean?", opts: ["Finally", "Finely", "Firmly", "Firstly"], a: 0 },
+              { q: "What does Spanish/Italian/Portuguese 'naturalmente' mean?", opts: ["Naturally", "Nationally", "Normally", "Nearly"], a: 0 },
+              { q: "Which English adverb matches French 'complètement' and Spanish 'completamente'?", opts: ["Completely", "Correctly", "Carefully", "Clearly"], a: 0 },
+              { q: "What does Italian 'probabilmente' / Spanish 'probablemente' mean?", opts: ["Probably", "Properly", "Privately", "Proudly"], a: 0 },
+              { q: "From which Latin noun meaning 'mind' or 'manner' did '-mente' and '-ment' evolve?", opts: ["Mens / mente", "Manus", "Mons", "Mare"], a: 0 },
+              { q: "What does Portuguese 'rapidamente' / French 'rapidement' mean?", opts: ["Rapidly / quickly", "Rarely", "Recently", "Really"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 5: Verb Cognates (-ar, -er, -ir / -re / -are, -ere, -ire)",
+            videoUrl: "",
+            guide: [
+              "Thousands of English verbs share exact roots with Romance infinitives! Simply removing the Romance infinitive ending (-ar, -er, -ir, -re, -are, -ere, -ire) often reveals a familiar English verb.",
+              "For example, Latin 'decidere' became Spanish 'decidir,' French 'décider,' Italian 'decidere,' and Portuguese 'decidir'—all meaning 'to decide.'",
+              "Similarly, 'prepare' matches Spanish/Portuguese 'preparar,' French 'préparer,' and Italian 'preparare,' making action words immediately recognizable across all four languages."
+            ],
+            quiz: [
+              { q: "What do Spanish 'decidir', French 'décider', and Italian 'decidere' all mean?", opts: ["To decide", "To divide", "To describe", "To defend"], a: 0 },
+              { q: "What does the verb 'preparar' (Spanish/Portuguese) / 'préparer' (French) mean?", opts: ["To prepare", "To repair", "To compare", "To separate"], a: 0 },
+              { q: "Which English verb matches French 'observer' and Spanish 'observar'?", opts: ["To observe", "To preserve", "To serve", "To deserve"], a: 0 },
+              { q: "What do Italian 'esplorare' and Spanish 'explorar' mean?", opts: ["To explore", "To explode", "To explain", "To export"], a: 0 },
+              { q: "Which English verb is a cognate of French 'imaginer' and Portuguese 'imaginar'?", opts: ["To imagine", "To imitate", "To ignite", "To import"], a: 0 },
+              { q: "What does Spanish 'existir' / French 'exister' mean?", opts: ["To exist", "To exit", "To insist", "To resist"], a: 0 },
+              { q: "Which English verb matches Italian 'proteggere' and Spanish 'proteger'?", opts: ["To protect", "To project", "To protest", "To produce"], a: 0 },
+              { q: "How can you often spot a Romance verb cognate?", opts: ["Drop the infinitive ending (-ar, -er, -ir, -re) to reveal the English root", "Look only at the last letter", "Check if it starts with z", "Count the syllables"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: False Friends (Faux Amis) to Watch Out For",
+            videoUrl: "",
+            guide: [
+              "While most look-alike words are helpful cognates, a few tricky pairs—called 'false friends' or 'faux amis'—look similar to English words but have completely different meanings!",
+              "For example, Spanish 'embarazada' does not mean embarrassed—it means pregnant! Spanish 'carpeta' means folder (not carpet), and 'éxito' means success (not exit).",
+              "In French, 'librairie' means bookstore (while 'bibliothèque' means library), and 'attendre' means to wait for (not to attend)."
+            ],
+            quiz: [
+              { q: "What are 'false friends' (faux amis) in language learning?", opts: ["Words that look alike across languages but have different meanings", "Words with identical meanings", "Words borrowed from Greek", "Slang words"], a: 0 },
+              { q: "What does Spanish 'éxito' actually mean?", opts: ["Success", "Exit door", "Extra", "Exercise"], a: 0 },
+              { q: "What does French 'librairie' mean?", opts: ["Bookstore", "Public library", "Liberty", "Librarian"], a: 0 },
+              { q: "What does Spanish 'carpeta' mean?", opts: ["Folder or binder", "Floor carpet", "Small car", "Carpenter"], a: 0 },
+              { q: "What does French 'attendre' mean?", opts: ["To wait for", "To attend an event", "To pay attention", "To attempt"], a: 0 },
+              { q: "What does Spanish 'embarazada' mean?", opts: ["Pregnant", "Embarrassed", "Embraced", "Embargoed"], a: 0 },
+              { q: "What does Italian 'camera' usually mean?", opts: ["Room or bedroom", "Digital camera", "Camel", "Camp"], a: 0 },
+              { q: "What does Spanish 'sopa' mean?", opts: ["Soup", "Bar of soap", "Sofa", "Soda"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Decoding Sentences Using Cognate Clues",
+            videoUrl: "",
+            guide: [
+              "When you combine true cognates with basic articles and verbs, you can read full Romance sentences on your very first day!",
+              "Look at Spanish: 'El artista famoso prepara una exposición importante en el museo.' Nearly every content word—artista, famoso, prepara, exposición, importante, museo—is a direct cognate!",
+              "Reading for cognates first gives you the core meaning of a sentence before you even look up a single unfamiliar word."
+            ],
+            quiz: [
+              { q: "What does 'El artista famoso prepara una exposición en el museo' mean?", opts: ["The famous artist prepares an exhibition in the museum", "The fast athlete runs a race in the stadium", "The funny author writes a novel at home", "The friendly doctor works at the hospital"], a: 0 },
+              { q: "In French 'La musique classique est très populaire,' what does 'classique' mean?", opts: ["Classical", "Classroom", "Plastic", "Loud"], a: 0 },
+              { q: "In Italian 'Il ristorante italiano serve pizza deliziosa,' what does 'deliziosa' mean?", opts: ["Delicious", "Delicate", "Delivered", "Different"], a: 0 },
+              { q: "In Portuguese 'O astronauta explora o universo,' what is the sentence about?", opts: ["The astronaut explores the universe", "The artist paints the ocean", "The author reads a book", "The architect builds a bridge"], a: 0 },
+              { q: "In Spanish 'La medicina moderna salva vidas humanas,' what does 'medicina moderna' mean?", opts: ["Modern medicine", "Ancient history", "Musical instruments", "Natural science"], a: 0 },
+              { q: "In French 'Le président prononce un discours important,' what kind of speech is it?", opts: ["An important speech", "A secret speech", "A short joke", "A quiet song"], a: 0 },
+              { q: "What is the best strategy when reading a new Romance paragraph?", opts: ["Spot the familiar cognates first to grasp the main idea", "Skip every long word", "Translate letter by letter backwards", "Ignore punctuation"], a: 0 },
+              { q: "In Italian 'La fotografia digitale è fantastica,' how is digital photography described?", opts: ["Fantastic", "Difficult", "Expensive", "Broken"], a: 0 }
+            ]
+          }
+        ]
+      },
+       {
+        topic: "4. Common Vocabulary",
+        lessons: [
+          {
+            title: "Lesson 1: Greetings and Polite Expressions Across All Four",
+            videoUrl: "",
+            guide: [
+              "Every conversation begins with warm greetings and polite phrases! Comparing them across Spanish, French, Italian, and Portuguese reveals their shared Latin roots.",
+              "For 'Good day / Hello': Spanish says 'Buenos días,' French says 'Bonjour,' Italian says 'Buongiorno,' and Portuguese says 'Bom dia'—all built from Latin 'bonus dies' (good day)!",
+              "For 'Thank you': Spanish uses 'Gracias' and Italian uses 'Grazie' (from Latin 'gratias'), French uses 'Merci' (from Latin 'merces'), and Portuguese uses 'Obrigado / Obrigada.'"
+            ],
+            quiz: [
+              { q: "Which Latin phrase gave rise to 'Buenos días', 'Bonjour', 'Buongiorno', and 'Bom dia'?", opts: ["Bonus dies (good day)", "Bona nox (good night)", "Salve amice (hello friend)", "Vale (farewell)"], a: 0 },
+              { q: "How do you say 'Thank you' in Spanish and Italian?", opts: ["Gracias (ES) / Grazie (IT)", "Merci (ES) / Obrigado (IT)", "Por favor (ES) / Prego (IT)", "Hola (ES) / Ciao (IT)"], a: 0 },
+              { q: "What is the standard French word for 'Thank you'?", opts: ["Merci", "Gracias", "Grazie", "Obrigado"], a: 0 },
+              { q: "What does 'Por favor' (Spanish/Portuguese) / 'Per favore' (Italian) mean?", opts: ["Please", "Excuse me", "Good night", "See you tomorrow"], a: 0 },
+              { q: "Which word means 'Please' in French?", opts: ["S'il vous plaît", "Bonjour", "Au revoir", "De rien"], a: 0 },
+              { q: "How do you say 'Thank you' in Portuguese (said by a male speaker)?", opts: ["Obrigado", "Grazie", "Merci", "Perdón"], a: 0 },
+              { q: "Which greeting is famously used in Italian for both 'Hi' and 'Bye'?", opts: ["Ciao", "Bonjour", "Adiós", "Obrigado"], a: 0 },
+              { q: "What do Spanish 'Adiós', French 'Adieu', Italian 'Addio', and Portuguese 'Adeus' literally trace back to?", opts: ["'To God' (ad Deum)", "'Good morning'", "'See you soon'", "'Welcome home'"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Numbers 1 to 10 in Spanish, French, Italian, and Portuguese",
+            videoUrl: "",
+            guide: [
+              "Counting from 1 to 10 across all four Romance languages is one of the clearest demonstrations of their common Latin ancestry!",
+              "Look at 1–5: Latin 'unus, duo, tres, quattuor, quinque' became Spanish 'uno, dos, tres, cuatro, cinco'; French 'un, deux, trois, quatre, cinq'; Italian 'uno, due, tre, quattro, cinque'; and Portuguese 'um, dois, três, quatro, cinco.'",
+              "Look at 6–10: 'seis, siete, ocho, nueve, diez' (ES); 'six, sept, huit, neuf, dix' (FR); 'sei, sette, otto, nove, dieci' (IT); and 'seis, sete, oito, nove, dez' (PT)."
+            ],
+            quiz: [
+              { q: "Which number is 'tres' (ES), 'trois' (FR), 'tre' (IT), and 'três' (PT)?", opts: ["3", "2", "4", "13"], a: 0 },
+              { q: "Which number is 'cinco' (ES/PT), 'cinq' (FR), and 'cinque' (IT)?", opts: ["5", "4", "6", "15"], a: 0 },
+              { q: "What is the number 8 in Italian and Portuguese?", opts: ["Otto (IT) / Oito (PT)", "Sette (IT) / Sete (PT)", "Nove (IT) / Nove (PT)", "Dieci (IT) / Dez (PT)"], a: 0 },
+              { q: "Which number is 'diez' (ES), 'dix' (FR), 'dieci' (IT), and 'dez' (PT)?", opts: ["10", "2", "7", "12"], a: 0 },
+              { q: "What is the French word for the number 2?", opts: ["Deux", "Due", "Dos", "Dois"], a: 0 },
+              { q: "Which number is 'cuatro' (ES), 'quatre' (FR), 'quattro' (IT), and 'quatro' (PT)?", opts: ["4", "14", "9", "1"], a: 0 },
+              { q: "What is the number 7 in Spanish, French, Italian, and Portuguese?", opts: ["Siete, sept, sette, sete", "Seis, six, sei, seis", "Nueve, neuf, nove, nove", "Uno, un, uno, um"], a: 0 },
+              { q: "From which ancient language did all four Romance number systems evolve?", opts: ["Latin", "Old English", "Arabic", "Mandarin"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Days of the Week and Planetary Roots",
+            videoUrl: "",
+            guide: [
+              "In Romance languages, Monday through Friday are named after the classical planets and Roman gods visible in the night sky!",
+              "Monday is Moon-day ('lunes, lundi, lunedì'), Tuesday is Mars-day ('martes, mardi, martedì'), Wednesday is Mercury-day ('miércoles, mercredi, mercoledì'), Thursday is Jupiter-day ('jueves, jeudi, giovedì'), and Friday is Venus-day ('viernes, vendredi, venerdì').",
+              "Notice that Portuguese is the unique exception for weekdays, numbering them as 'segunda-feira' (second day) through 'sexta-feira' (sixth day)!"
+            ],
+            quiz: [
+              { q: "Which heavenly body is Monday ('lunes', 'lundi', 'lunedì') named after?", opts: ["The Moon (Luna)", "Mars", "Jupiter", "Venus"], a: 0 },
+              { q: "Which Roman god/planet is Wednesday ('miércoles', 'mercredi', 'mercoledì') named after?", opts: ["Mercury", "Mars", "Saturn", "Neptune"], a: 0 },
+              { q: "Which day of the week is 'viernes' (ES), 'vendredi' (FR), and 'venerdì' (IT)?", opts: ["Friday (Venus-day)", "Thursday (Jupiter-day)", "Tuesday (Mars-day)", "Monday (Moon-day)"], a: 0 },
+              { q: "How does Portuguese uniquely name Monday through Friday?", opts: ["By numbering them (segunda-feira through sexta-feira)", "After English gods", "After seasons of the year", "After colors"], a: 0 },
+              { q: "Which day is 'sábado' (ES/PT), 'samedi' (FR), and 'sabato' (IT)?", opts: ["Saturday", "Sunday", "Friday", "Wednesday"], a: 0 },
+              { q: "What does 'domingo' (ES/PT) / 'domenica' (IT) / 'dimanche' (FR) mean?", opts: ["Sunday ('Day of the Lord')", "Monday", "Thursday", "Saturday"], a: 0 },
+              { q: "Which day of the week is 'martes' (ES), 'mardi' (FR), and 'martedì' (IT)?", opts: ["Tuesday (Mars-day)", "Wednesday", "Friday", "Sunday"], a: 0 },
+              { q: "Which planet is Thursday ('jueves', 'jeudi', 'giovedì') named after?", opts: ["Jupiter (Jove)", "Mercury", "Mars", "Venus"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 4: Family and People Vocabulary",
+            videoUrl: "",
+            guide: [
+              "Core family words stay remarkably close across all four languages because they are passed down from generation to generation at home.",
+              "'Mother' is 'madre' (ES/IT), 'mère' (FR), and 'mãe' (PT) from Latin 'mater.' 'Father' is 'padre' (ES/IT), 'père' (FR), and 'pai' (PT) from Latin 'pater.'",
+              "'Friend' is 'amigo / amiga' in both Spanish and Portuguese, 'amico / amica' in Italian, and 'ami / amie' in French—all from Latin 'amicus'!"
+            ],
+            quiz: [
+              { q: "From which Latin word did 'madre', 'mère', and 'mãe' (mother) evolve?", opts: ["Mater", "Pater", "Frater", "Soror"], a: 0 },
+              { q: "What do Spanish/Portuguese 'amigo', Italian 'amico', and French 'ami' all mean?", opts: ["Friend", "Brother", "Cousin", "Neighbor"], a: 0 },
+              { q: "What is the French word for 'father'?", opts: ["Père", "Mère", "Frère", "Fils"], a: 0 },
+              { q: "What do Spanish 'hermano' and Portuguese 'irmão' mean?", opts: ["Brother", "Uncle", "Grandfather", "Son"], a: 0 },
+              { q: "What is the Italian word for 'family'?", opts: ["Famiglia", "Familia", "Famille", "Amico"], a: 0 },
+              { q: "Which Latin word for 'father' gave us 'padre' (ES/IT), 'père' (FR), and 'pai' (PT)?", opts: ["Pater", "Mater", "Filius", "Amicus"], a: 0 },
+              { q: "What does 'sœur' (FR) / 'sorella' (IT) mean?", opts: ["Sister", "Mother", "Aunt", "Daughter"], a: 0 },
+              { q: "What do Spanish 'familia', French 'famille', Italian 'famiglia', and Portuguese 'família' share?", opts: ["A direct root from Latin 'familia'", "Borrowed from German", "No shared origin", "Used only for pets"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Food, Drink, and Essential Everyday Nouns",
+            videoUrl: "",
+            guide: [
+              "Ordering food and water in a café is effortless once you see the shared Latin food roots across all four languages!",
+              "From Latin 'aqua' (water), we get 'agua' (ES), 'água' (PT), 'acqua' (IT), and 'eau' (FR). From Latin 'panis' (bread), we get 'pan' (ES), 'pain' (FR), 'pane' (IT), and 'pão' (PT).",
+              "From Latin 'lac' (milk), we get 'leche' (ES), 'lait' (FR), 'latte' (IT), and 'leite' (PT)—which is also where English gets 'café latte'!"
+            ],
+            quiz: [
+              { q: "Which Latin word produced 'agua' (ES), 'água' (PT), 'acqua' (IT), and 'eau' (FR)?", opts: ["Aqua (water)", "Panis (bread)", "Vinum (wine)", "Lac (milk)"], a: 0 },
+              { q: "What do 'pan' (ES), 'pain' (FR), 'pane' (IT), and 'pão' (PT) all mean?", opts: ["Bread", "Cheese", "Apple", "Soup"], a: 0 },
+              { q: "What does Italian 'latte' (and Spanish 'leche', French 'lait', Portuguese 'leite') mean?", opts: ["Milk", "Coffee", "Sugar", "Tea"], a: 0 },
+              { q: "What is 'café' (ES/FR/PT) / 'caffè' (IT)?", opts: ["Coffee", "Juice", "Butter", "Rice"], a: 0 },
+              { q: "Which word means 'fruit' across Spanish ('fruta'), French ('fruit'), Italian ('frutta'), and Portuguese ('fruta')?", opts: ["Fruit", "Vegetable", "Meat", "Fish"], a: 0 },
+              { q: "What do 'sal' (ES/PT), 'sel' (FR), and 'sale' (IT) all mean?", opts: ["Salt", "Pepper", "Honey", "Oil"], a: 0 },
+              { q: "Which Latin word for 'book' gave us 'libro' (ES/IT), 'livre' (FR), and 'livro' (PT)?", opts: ["Liber", "Terra", "Aqua", "Nox"], a: 0 },
+              { q: "What does 'casa' (ES/IT/PT) mean?", opts: ["House or home", "School", "Street", "Garden"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "5. Loanwords In English",
+        lessons: [
+          {
+            title: "Lesson 1: French Loanwords in English (Cuisine, Art, and Fashion)",
+            videoUrl: "",
+            guide: [
+              "Over 28% of all English vocabulary comes directly from French! Because Norman French was spoken by England's rulers for centuries after 1066, English absorbed thousands of French words.",
+              "In food and dining, English uses 'restaurant,' 'menu,' 'chef,' 'dessert,' and 'cuisine' directly from French.",
+              "In art, fashion, and everyday life, words like 'ballet,' 'boutique,' 'déjà vu,' 'souvenir,' and 'entrepreneur' keep their original French spellings and pronunciations."
+            ],
+            quiz: [
+              { q: "Approximately what percentage of English words come from French?", opts: ["About 28%–30%", "Less than 1%", "Exactly 90%", "0%"], a: 0 },
+              { q: "Which group of English words was borrowed directly from French?", opts: ["Restaurant, menu, chef, ballet", "Taco, patio, plaza, fiesta", "Pizza, piano, solo, opera", "Kindergarten, pretzel, waltz"], a: 0 },
+              { q: "What historical event in 1066 brought thousands of French words into English?", opts: ["The Norman Conquest of England", "The invention of the printing press", "The American Revolution", "The fall of Constantinople"], a: 0 },
+              { q: "What does the French loanword 'déjà vu' literally mean?", opts: ["Already seen", "Never forgotten", "Good journey", "With pleasure"], a: 0 },
+              { q: "Which French loanword means a keepsake bought on a trip?", opts: ["Souvenir", "Menu", "Ballet", "Garage"], a: 0 },
+              { q: "What does the French phrase 'bon voyage' mean?", opts: ["Have a good trip", "Enjoy your meal", "Happy birthday", "See you later"], a: 0 },
+              { q: "Which English word for a small stylish shop comes directly from French?", opts: ["Boutique", "Plaza", "Piazza", "Bodega"], a: 0 },
+              { q: "Why do English words like 'ballet' and 'gourmet' have a silent final -t?", opts: ["They kept their French spelling and pronunciation rules", "It is a typo", "They come from Latin numbers", "They were borrowed from Italian"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Spanish Loanwords in English (Geography, Food, and Culture)",
+            videoUrl: "",
+            guide: [
+              "English has borrowed hundreds of vibrant words from Spanish, especially across the Americas in geography, ranching, food, and festivals!",
+              "Geography and nature words like 'canyon' (cañón), 'mesa,' 'tornado,' 'alligator' (el lagarto), and 'hurricane' (huracán) entered English through Spanish.",
+              "Everyday cultural and food words like 'patio,' 'plaza,' 'fiesta,' 'siesta,' 'taco,' 'salsa,' and 'vanilla' (vainilla) are used around the world."
+            ],
+            quiz: [
+              { q: "Which English geography word comes from Spanish 'cañón'?", opts: ["Canyon", "Island", "Glacier", "Peninsula"], a: 0 },
+              { q: "Which English animal name comes from Spanish 'el lagarto' (the lizard)?", opts: ["Alligator", "Elephant", "Penguin", "Kangaroo"], a: 0 },
+              { q: "What does the Spanish loanword 'plaza' mean in English?", opts: ["An open public square or marketplace", "A tall mountain peak", "A deep ocean trench", "A snowy forest"], a: 0 },
+              { q: "Which group of English words comes from Spanish?", opts: ["Patio, fiesta, tornado, canyon", "Opera, tempo, violin, umbrella", "Chef, ballet, souvenir, menu", "Bossa nova, flamingo, cobra"], a: 0 },
+              { q: "What does the Spanish loanword 'siesta' mean?", opts: ["An afternoon rest or nap", "A midnight party", "A breakfast pastry", "A summer storm"], a: 0 },
+              { q: "Which sweet flavoring in English comes from Spanish 'vainilla'?", opts: ["Vanilla", "Cinnamon", "Ginger", "Nutmeg"], a: 0 },
+              { q: "What is a 'mesa' in geography (from Spanish for 'table')?", opts: ["A flat-topped hill or mountain with steep sides", "An underground cave", "A winding river", "A sandy beach"], a: 0 },
+              { q: "Which English word for an outdoor paved courtyard comes directly from Spanish?", opts: ["Patio", "Balcony", "Attic", "Cellar"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 3: Italian Loanwords in English (Music, Food, and Arts)",
+            videoUrl: "",
+            guide: [
+              "Because Italy was the heart of the Renaissance and classical music, Italian gave English almost all of its musical terms!",
+              "Words like 'piano' (short for pianoforte, meaning soft-loud), 'opera,' 'solo,' 'tempo,' 'soprano,' and 'violin' are pure Italian.",
+              "In food and everyday objects, English also borrowed 'pizza,' 'pasta,' 'espresso,' 'gelato,' 'broccoli,' 'umbrella' (from ombrello), and 'studio' directly from Italian."
+            ],
+            quiz: [
+              { q: "Which field contributed the largest number of Italian loanwords to English?", opts: ["Music and the arts", "Space exploration", "Computer coding", "Arctic navigation"], a: 0 },
+              { q: "What did the Italian word 'piano' (pianoforte) originally describe?", opts: ["An instrument that could play both soft (piano) and loud (forte)", "A small wooden drum", "A brass trumpet", "A singing voice"], a: 0 },
+              { q: "Which group of English words comes directly from Italian?", opts: ["Opera, tempo, solo, umbrella", "Canyon, patio, fiesta, ranch", "Chef, boutique, ballet, déjà vu", "Jaguar, piranha, cashew"], a: 0 },
+              { q: "From which Italian word (meaning 'little shade') did English get 'umbrella'?", opts: ["Ombrello", "Finestra", "Porta", "Tavolo"], a: 0 },
+              { q: "What does the musical term 'tempo' mean in Italian?", opts: ["Time or speed of music", "Volume of a drum", "Lyrics of a song", "A musical instrument"], a: 0 },
+              { q: "Which green vegetable name in English is an Italian plural word?", opts: ["Broccoli", "Carrot", "Potato", "Onion"], a: 0 },
+              { q: "What does 'solo' mean in Italian and English?", opts: ["Alone / performed by one person", "Very fast", "With an orchestra", "Quietly"], a: 0 },
+              { q: "Which artist workspace word comes directly from Italian?", opts: ["Studio", "Garage", "Kitchen", "Garden"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Portuguese and Direct Latin Loanwords in English",
+            videoUrl: "",
+            guide: [
+              "Portuguese explorers traveled the globe in the 15th and 16th centuries, bringing words from Brazil, Africa, and Asia into English!",
+              "English words like 'jaguar,' 'piranha,' 'toucan,' 'cashew' (caju), 'flamingo,' 'cobra,' and 'bossa nova' all entered English through Portuguese.",
+              "Meanwhile, English also uses direct, unchanged Latin phrases every day—including 'etc.' (et cetera = and the rest), 'versus' (vs.), 'bonus,' 'agenda,' 'campus,' and 'curriculum.'"
+            ],
+            quiz: [
+              { q: "Which English animal names entered English via Portuguese?", opts: ["Jaguar, piranha, toucan, flamingo", "Alligator, canyon, mustang", "Chameleon, hippopotamus", "Hedgehog, badger, squirrel"], a: 0 },
+              { q: "What does the direct Latin abbreviation 'etc.' (et cetera) mean?", opts: ["And the rest / and so forth", "For example", "That is to say", "Against"], a: 0 },
+              { q: "What does the Latin loanword 'versus' (vs.) mean?", opts: ["Against / turned toward", "Together with", "Inside of", "Before"], a: 0 },
+              { q: "Which nut name comes from the Portuguese word 'caju'?", opts: ["Cashew", "Almond", "Walnut", "Hazelnut"], a: 0 },
+              { q: "Which school-related words are direct, unchanged Latin nouns?", opts: ["Campus, curriculum, alumnus", "Playground, backpack, locker", "Chalkboard, notebook, eraser", "Pencil, ruler, folder"], a: 0 },
+              { q: "What did the Latin word 'bonus' originally mean?", opts: ["Good", "Extra money", "Fast", "Large"], a: 0 },
+              { q: "Which famous Brazilian music style name is a Portuguese loanword in English?", opts: ["Bossa nova", "Opera", "Ballet", "Flamenco"], a: 0 },
+              { q: "Why are Romance loanwords so helpful for English speakers learning Spanish, French, Italian, or Portuguese?", opts: ["You already know thousands of Romance roots through everyday English", "They prove English is a Romance language", "They mean English has no Germanic words", "They allow you to skip grammar"], a: 0 }
+            ]
+          }
+        ]
+      }
+    ];
+       let activeUnit = 0;
+    let activeLesson = 0;
+    let selectedAnswers = {};
+    let totalGems = Number(localStorage.getItem("sai_gems")) || 0;
+    let completedQuizzes = JSON.parse(localStorage.getItem("sai_romance_done") || "[]");
+
+    document.getElementById("nav-gems").textContent = totalGems;
+
+    function renderUnits() {
+      const grid = document.getElementById("units-grid");
+      grid.innerHTML = unitsData.map((u, idx) => `
+        <button class="unit-card ${idx === activeUnit ? "active" : ""}" onclick="selectUnit(${idx})">
+          <div class="unit-meta">Unit ${idx + 1} &bull; ${u.lessons.length} Lessons</div>
+          <div class="unit-title">${u.topic}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderSidebar() {
+      const unit = unitsData[activeUnit];
+      document.getElementById("sidebar-topic").textContent = unit.topic.toUpperCase();
+      const list = document.getElementById("lesson-list");
+      list.innerHTML = unit.lessons.map((l, idx) => `
+        <button class="lesson-btn ${idx === activeLesson ? "active" : ""}" onclick="selectLesson(${idx})">
+          ${l.title}
+        </button>
+      `).join("");
+    }
+
+    function renderLesson() {
+      const unit = unitsData[activeUnit];
+      const lesson = unit.lessons[activeLesson];
+
+      document.getElementById("unit-pill").textContent = unit.topic;
+      document.getElementById("lesson-heading").textContent = lesson.title;
+
+      const videoBox = document.getElementById("video-box");
+      if (lesson.videoUrl) {
+        videoBox.innerHTML = `<iframe src="${lesson.videoUrl}" allowfullscreen></iframe>`;
+      } else {
+        videoBox.innerHTML = `
+          <div class="video-header-row">
+            <div class="video-avatar">S</div>
+            <div>
+              <div class="video-title">Intro to Romance Languages Video Lecture</div>
+              <div class="video-author">CyberSai24</div>
+            </div>
+          </div>
+          <div class="yt-play-center">
+            <div class="yt-play-btn"><div class="yt-triangle"></div></div>
+          </div>
+        `;
+      }
+
+      document.getElementById("guide-content").innerHTML = lesson.guide
+        .map(p => `<p>${p}</p>`)
+        .join("");
+
+      selectedAnswers = {};
+      document.getElementById("score-msg").textContent = "";
+      renderQuiz(false);
+    }
+
+    function renderQuiz(submitted) {
+      const lesson = unitsData[activeUnit].lessons[activeLesson];
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = lesson.quiz.map((item, qIdx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = "opt-btn";
+          if (!submitted && selectedAnswers[qIdx] === oIdx) {
+            cls += " selected";
+          } else if (submitted) {
+            if (oIdx === item.a) cls += " correct";
+            else if (selectedAnswers[qIdx] === oIdx) cls += " wrong";
+          }
+          return `<button class="${cls}" onclick="pickOption(${qIdx}, ${oIdx}, ${submitted})">${opt}</button>`;
+        }).join("");
+
+        return `
+          <div class="q-card">
+            <div class="q-title">${qIdx + 1}. ${item.q}</div>
+            <div class="opt-list">${optsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pickOption(qIdx, oIdx, submitted) {
+      if (submitted) return;
+      selectedAnswers[qIdx] = oIdx;
+      renderQuiz(false);
+    }
+
+    function submitQuiz() {
+      const lesson = unitsData[activeUnit].lessons[activeLesson];
+      let right = 0;
+      lesson.quiz.forEach((item, idx) => {
+        if (selectedAnswers[idx] === item.a) right++;
+      });
+
+      const gems = right * 7;
+      const quizId = `${activeUnit}-${activeLesson}`;
+      if (!completedQuizzes.includes(quizId)) {
+        totalGems += gems;
+        completedQuizzes.push(quizId);
+        localStorage.setItem("sai_gems", totalGems);
+        localStorage.setItem("sai_romance_done", JSON.stringify(completedQuizzes));
+        document.getElementById("nav-gems").textContent = totalGems;
+      }
+
+      document.getElementById("score-msg").textContent =
+        `You got ${right} / ${lesson.quiz.length} right (+${gems} Gems)!`;
+      renderQuiz(true);
+    }
+
+    function selectUnit(idx) {
+      activeUnit = idx;
+      activeLesson = 0;
+      renderUnits();
+      renderSidebar();
+      renderLesson();
+    }
+
+    function selectLesson(idx) {
+      activeLesson = idx;
+      renderSidebar();
+      renderLesson();
+    }
+
+    renderUnits();
+    renderSidebar();
+    renderLesson();
+  </script>
+</body>
+</html>
+  </div>
