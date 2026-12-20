@@ -5,12 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Kindergarten Prep Science | Sai Prep Academy</title>
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       background-color: #141414;
       color: #ffffff;
@@ -18,7 +13,6 @@
       line-height: 1.6;
       min-height: 100vh;
     }
-
     header {
       background-color: #1c1c1c;
       border-bottom: 1px solid #2a2a2a;
@@ -30,36 +24,11 @@
       top: 0;
       z-index: 100;
     }
-
-    .logo {
-      color: #ffffff;
-      font-size: 1.35rem;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    nav {
-      display: flex;
-      gap: 24px;
-    }
-
-    nav a {
-      color: #d4d4d4;
-      text-decoration: none;
-      font-size: 0.95rem;
-      transition: color 0.2s ease;
-    }
-
-    nav a:hover {
-      color: #ffffff;
-    }
-
+    .logo { color: #ffffff; font-size: 1.35rem; font-weight: 700; text-decoration: none; }
+    .nav-right { display: flex; align-items: center; gap: 24px; }
+    nav { display: flex; gap: 24px; }
+    nav a { color: #d4d4d4; text-decoration: none; font-size: 0.95rem; transition: color 0.2s ease; }
+    nav a:hover { color: #ffffff; }
     .gem-counter {
       background-color: #162638;
       border: 1px solid #2563eb;
@@ -72,35 +41,11 @@
       align-items: center;
       gap: 6px;
     }
-     main {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 48px 28px 80px;
-    }
-
-    .page-header {
-      text-align: center;
-      margin-bottom: 44px;
-    }
-
-    .page-header h1 {
-      font-size: 2.5rem;
-      font-weight: 700;
-      margin-bottom: 10px;
-    }
-
-    .page-header p {
-      color: #b5b5b5;
-      font-size: 1.02rem;
-    }
-
-    .topic-tabs {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 32px;
-    }
-
+    main { max-width: 1200px; margin: 0 auto; padding: 48px 28px 80px; }
+    .page-header { text-align: center; margin-bottom: 44px; }
+    .page-header h1 { font-size: 2.5rem; font-weight: 700; margin-bottom: 10px; }
+    .page-header p { color: #b5b5b5; font-size: 1.02rem; }
+    .topic-tabs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 32px; }
     .topic-tab {
       background-color: #1e1e1e;
       border: 1px solid #2d2d2d;
@@ -111,41 +56,11 @@
       cursor: pointer;
       transition: all 0.2s ease;
     }
-
-    .topic-tab:hover,
-    .topic-tab.active {
-      background-color: #262626;
-      border-color: #3b82f6;
-      color: #ffffff;
-    }
-
-    .topic-tab span {
-      display: block;
-      font-size: 0.78rem;
-      color: #60a5fa;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .topic-tab strong {
-      font-size: 1rem;
-      display: block;
-    }
-
-    .workspace {
-      display: grid;
-      grid-template-columns: 300px 1fr;
-      gap: 28px;
-      align-items: start;
-    }
-
-    .lesson-sidebar {
-      background-color: #1c1c1c;
-      border: 1px solid #2a2a2a;
-      border-radius: 14px;
-      padding: 18px;
-    }
-
+    .topic-tab:hover, .topic-tab.active { background-color: #262626; border-color: #3b82f6; color: #ffffff; }
+    .topic-tab span { display: block; font-size: 0.78rem; color: #60a5fa; font-weight: 600; margin-bottom: 4px; }
+    .topic-tab strong { font-size: 1rem; display: block; }
+    .workspace { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; }
+    .lesson-sidebar { background-color: #1c1c1c; border: 1px solid #2a2a2a; border-radius: 14px; padding: 18px; }
     .lesson-sidebar h3 {
       font-size: 0.95rem;
       color: #9ca3af;
@@ -155,7 +70,6 @@
       padding-bottom: 10px;
       border-bottom: 1px solid #2a2a2a;
     }
-
     .lesson-btn {
       width: 100%;
       background: transparent;
@@ -167,31 +81,11 @@
       font-size: 0.9rem;
       cursor: pointer;
       margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       transition: all 0.15s ease;
     }
-
-    .lesson-btn:hover {
-      background-color: #262626;
-      color: #ffffff;
-    }
-
-    .lesson-btn.active {
-      background-color: #1e293b;
-      border-color: #3b82f6;
-      color: #ffffff;
-      font-weight: 600;
-    }
-
-    .lesson-content {
-      background-color: #1c1c1c;
-      border: 1px solid #2a2a2a;
-      border-radius: 14px;
-      padding: 32px;
-    }
-
+    .lesson-btn:hover { background-color: #262626; color: #ffffff; }
+    .lesson-btn.active { background-color: #1e293b; border-color: #3b82f6; color: #ffffff; font-weight: 600; }
+    .lesson-content { background-color: #1c1c1c; border: 1px solid #2a2a2a; border-radius: 14px; padding: 32px; }
     .lesson-badge {
       display: inline-block;
       background-color: #1e293b;
@@ -202,12 +96,7 @@
       border-radius: 999px;
       margin-bottom: 10px;
     }
-
-    .lesson-content h2 {
-      font-size: 1.85rem;
-      margin-bottom: 20px;
-    }
-
+    .lesson-content h2 { font-size: 1.85rem; margin-bottom: 20px; }
     .video-box {
       background-color: #121212;
       border: 2px dashed #333333;
@@ -222,44 +111,18 @@
       text-align: center;
       padding: 20px;
     }
-
-    .video-box iframe {
-      width: 100%;
-      height: 100%;
-      border: none;
-    }
-
-    .video-placeholder-icon {
-      font-size: 2.5rem;
-      margin-bottom: 8px;
-    }
-
-    .overview-section h3,
-    .quiz-section h3 {
+    .video-box iframe { width: 100%; height: 100%; border: none; }
+    .video-placeholder-icon { font-size: 2.5rem; margin-bottom: 8px; }
+    .overview-section h3, .quiz-section h3 {
       font-size: 1.3rem;
       margin-bottom: 14px;
       color: #f3f4f6;
       border-bottom: 1px solid #2c2c2c;
       padding-bottom: 8px;
     }
-
-    .overview-section p {
-      color: #d1d5db;
-      margin-bottom: 14px;
-      font-size: 0.98rem;
-    }
-
-    .quiz-section {
-      margin-top: 36px;
-    }
-
-    .quiz-header-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 18px;
-    }
-
+    .overview-section p { color: #d1d5db; margin-bottom: 14px; font-size: 0.98rem; }
+    .quiz-section { margin-top: 36px; }
+    .quiz-header-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .gem-reward-tag {
       background-color: #172554;
       color: #93c5fd;
@@ -269,26 +132,9 @@
       font-size: 0.82rem;
       font-weight: 600;
     }
-
-    .question-card {
-      background-color: #141414;
-      border: 1px solid #2a2a2a;
-      border-radius: 10px;
-      padding: 18px;
-      margin-bottom: 16px;
-    }
-
-    .question-card p {
-      font-weight: 600;
-      margin-bottom: 12px;
-      color: #ffffff;
-    }
-
-    .options-list {
-      display: grid;
-      gap: 8px;
-    }
-
+    .question-card { background-color: #141414; border: 1px solid #2a2a2a; border-radius: 10px; padding: 18px; margin-bottom: 16px; }
+    .question-card p { font-weight: 600; margin-bottom: 12px; color: #ffffff; }
+    .options-list { display: grid; gap: 8px; }
     .option-btn {
       background-color: #1f1f1f;
       border: 1px solid #333333;
@@ -300,38 +146,17 @@
       font-size: 0.92rem;
       transition: all 0.15s ease;
     }
-
-    .option-btn:hover:not(:disabled) {
-      background-color: #2a2a2a;
-      border-color: #555555;
-    }
-
-    .option-btn.correct {
-      background-color: #064e3b;
-      border-color: #10b981;
-      color: #ffffff;
-    }
-
-    .option-btn.wrong {
-      background-color: #7f1d1d;
-      border-color: #ef4444;
-      color: #ffffff;
-    }
-
-    .q-feedback {
-      margin-top: 10px;
-      font-size: 0.86rem;
-      font-weight: 600;
-    }
-
+    .option-btn:hover:not(:disabled) { background-color: #2a2a2a; border-color: #555555; }
+    .option-btn.correct { background-color: #064e3b; border-color: #10b981; color: #ffffff; }
+    .option-btn.wrong { background-color: #7f1d1d; border-color: #ef4444; color: #ffffff; }
+    .q-feedback { margin-top: 10px; font-size: 0.86rem; font-weight: 600; }
     @media (max-width: 900px) {
       .topic-tabs { grid-template-columns: repeat(2, 1fr); }
       .workspace { grid-template-columns: 1fr; }
     }
   </style>
 </head>
-<body>
-
+  <body>
   <header>
     <a href="index.html" class="logo">Sai Prep Academy</a>
     <div class="nav-right">
@@ -347,17 +172,14 @@
   <main>
     <div class="page-header">
       <h1>Kindergarten Prep Science</h1>
-      <p>Choose a unit below, watch the video lesson, read the detailed study guide, and earn 7 gems for every quiz question you answer right.</p>
+      <p>Choose a topic below, watch the video lesson or read the overview, and answer questions correctly.</p>
     </div>
-
     <div class="topic-tabs" id="topicTabs"></div>
-
     <div class="workspace">
       <aside class="lesson-sidebar">
         <h3 id="sidebarTopicTitle">Lessons</h3>
         <div id="lessonList"></div>
       </aside>
-
       <section class="lesson-content" id="lessonViewer"></section>
     </div>
   </main>
@@ -368,7 +190,7 @@
     const answeredQuestions = {};
 
     const CURRICULUM = [
-     {
+      {
         topic: "Basic Living Things",
         lessons: [
           {
@@ -428,7 +250,7 @@
               { q: "If you look at a carrot, which part of the plant are you eating?", opts: ["The root", "The flower", "The leaf", "The seed"], a: 0 }
             ]
           },
-           {
+  {
             title: "Lesson 4: What Animals Need to Survive",
             videoUrl: "",
             guide: [
@@ -546,6 +368,204 @@
         ]
       },
        {
+        topic: "How Motion Works",
+        lessons: [
+          {
+            title: "Lesson 1: Pushes and Pulls (What Is a Force?)",
+            videoUrl: "",
+            guide: [
+              "Nothing around you can start moving all by itself—it needs a force! A force is simply a push or a pull that makes an object start moving, stop moving, or change direction. Every time you play on a playground, open a door, or put on your shoes, you are using pushes and pulls.",
+              "When you push something, you press it away from you. Pushing a friend on a swing, kicking a soccer ball, pressing an elevator button, and shoving a heavy box across the floor are all pushes. When you pull something, you tug it closer toward you, like pulling a wagon behind you, zipping up your coat, or tugging on a rope in tug-of-war.",
+              "A big, strong push or pull makes an object move far and fast, while a gentle, soft push or pull moves it only a tiny distance."
+            ],
+            quiz: [
+              { q: "What is a force?", opts: ["A push or a pull", "A type of cloud", "A sleeping animal", "A shiny rock"], a: 0 },
+              { q: "When you kick a soccer ball away from you, what force are you using?", opts: ["A push", "A pull", "A magnet", "Sunlight"], a: 0 },
+              { q: "When you tug a wagon behind you, what force are you using?", opts: ["A pull", "A push", "Gravity only", "Wind only"], a: 0 },
+              { q: "Which action is an example of a push?", opts: ["Pressing an elevator button", "Pulling up your socks", "Tugging a sled uphill", "Opening a drawer toward yourself"], a: 0 },
+              { q: "Which action is an example of a pull?", opts: ["Reeling in a fish on a fishing pole", "Throwing a basketball", "Pushing a shopping cart", "Kicking a football"], a: 0 },
+              { q: "Can a toy car on a flat floor start moving without a push or a pull?", opts: ["No, it needs a force to start moving", "Yes, whenever it feels bored", "Yes, because toys are alive", "Yes, if you look at it"], a: 0 },
+              { q: "When you zip up your coat, what are you doing to the zipper?", opts: ["Pulling it up", "Pushing it away", "Dropping it", "Melting it"], a: 0 },
+              { q: "What happens when you push a toy car gently?", opts: ["It rolls away from you a short distance", "It disappears", "It turns into a rock", "It stays glued to the floor"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Fast and Slow Motion (Speed)",
+            videoUrl: "",
+            guide: [
+              "Motion means changing position from one place to another. Objects can move at different speeds—some move very fast, and some move very slow! Speed tells us how quickly something travels from start to finish. A cheetah, a race car, and a falling raindrop move fast.",
+              "A garden snail, a crawling caterpillar, and a creeping turtle move slow. You can change the speed of an object using the strength of your push or pull: a big, strong push makes a toy car zoom fast, while a tiny tap makes it creep slowly.",
+              "You can also slow down or stop a moving object by applying a force in the opposite direction—like catching a fast baseball with your glove or squeezing the brakes on your bicycle."
+            ],
+            quiz: [
+              { q: "What does speed tell us about a moving object?", opts: ["How fast or slow it moves", "What color it is", "How much it weighs", "What it smells like"], a: 0 },
+              { q: "Which animal moves very slowly?", opts: ["A garden snail", "A running cheetah", "A flying hawk", "A leaping frog"], a: 0 },
+              { q: "How can you make a swing go higher and faster?", opts: ["Give it a bigger, stronger push", "Stop touching it", "Blow a feather at it", "Close your eyes"], a: 0 },
+              { q: "What happens when you catch a rolling ball with your hands?", opts: ["Your hands apply a force that stops its motion", "The ball goes faster", "The ball turns into water", "The ball floats into space"], a: 0 },
+              { q: "Which of these moves the fastest?", opts: ["An airplane in the sky", "A crawling worm", "A walking turtle", "A floating leaf"], a: 0 },
+              { q: "If two toy cars start at the same line, which one wins the race?", opts: ["The one moving at the faster speed", "The one moving at the slower speed", "The one that never moves", "The heaviest rock"], a: 0 },
+              { q: "What does squeezing the hand brakes on a bike do?", opts: ["Slows down and stops the wheels", "Makes the bike fly", "Makes the bike go twice as fast", "Turns the bike into a boat"], a: 0 },
+              { q: "What does 'motion' mean in science?", opts: ["Changing position from one place to another", "Staying completely still forever", "Sleeping in a bed", "Changing colors"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Directions of Motion (Straight, Zigzag, Round & Back-and-Forth)",
+            videoUrl: "",
+            guide: [
+              "Objects do not just move fast or slow—they also move in different paths and directions! An object can move in a straight line, like a bowling ball rolling straight down a wooden lane or a train traveling on straight tracks.",
+              "An object can also move in a zigzag path, turning sharply left and right like a soccer player dribbling around cones or a rabbit dodging through grass. Other things move round and round in a circle, like the wheels on a bicycle, a spinning top, or a Ferris wheel.",
+              "Finally, many playground toys move back and forth, repeating the same path over and over—like a playground swing, a rocking chair, or the pendulum inside a grandfather clock. A push or pull from the side can change a moving object's direction right away!"
+            ],
+            quiz: [
+              { q: "How do the wheels on a moving bicycle travel?", opts: ["Round and round in a circle", "In a sharp zigzag", "Up into the clouds", "Backwards only"], a: 0 },
+              { q: "How does a playground swing move when someone pushes you?", opts: ["Back and forth", "Round and round in a full circle", "Straight underground", "In a square"], a: 0 },
+              { q: "What kind of path does a bowling ball take down a straight lane?", opts: ["A straight line", "A zigzag", "A spiral", "A bounce"], a: 0 },
+              { q: "What is a zigzag path?", opts: ["A path with sharp turns back and forth left and right", "A smooth round circle", "Standing completely still", "Falling straight down"], a: 0 },
+              { q: "How can you make a rolling soccer ball change direction?", opts: ["Kick or tap it from the side", "Stare at it", "Wait for it to stop", "Paint it blue"], a: 0 },
+              { q: "Which toy moves round and round when you twist it?", opts: ["A spinning top", "A wooden block", "A pillow", "A book"], a: 0 },
+              { q: "How does a rocking chair move?", opts: ["Back and forth", "In a zigzag across the yard", "Straight up to the ceiling", "Round and round"], a: 0 },
+              { q: "When a batter hits a pitched baseball with a bat, what happens to the ball?", opts: ["It changes direction and flies back into the field", "It stops in midair forever", "It sinks into the dirt", "It turns into a cube"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Gravity (Why Things Fall Down)",
+            videoUrl: "",
+            guide: [
+              "Have you ever wondered why an apple falls down from a tree instead of floating up into the sky? That happens because of an invisible pulling force called gravity! Gravity is Earth's invisible pull that tugs everything toward the ground.",
+              "Every time you jump up on a trampoline or hop off a step, gravity gently pulls your feet right back down to Earth. When you drop a crayon, pour water from a pitcher, or toss a basketball toward a hoop, gravity pulls it downward.",
+              "Gravity is super helpful because it keeps us, our houses, oceans, cars, and air safely anchored to Earth's surface so nothing floats away into outer space!"
+            ],
+            quiz: [
+              { q: "What is gravity?", opts: ["Earth's invisible force that pulls things down toward the ground", "A push that sends toys into space", "A type of sunny weather", "A kind of magnet"], a: 0 },
+              { q: "When you jump high into the air, what brings you back down to the ground?", opts: ["Gravity", "Wind", "Sunlight", "Shadows"], a: 0 },
+              { q: "If you let go of a pencil in your hand, which way will gravity pull it?", opts: ["Down toward the floor", "Up toward the ceiling", "Sideways out the window", "Nowhere—it will float"], a: 0 },
+              { q: "Why does water flow downward out of a faucet into a sink?", opts: ["Because gravity pulls the water down", "Because water is afraid of air", "Because magnets pull water", "Because water is alive"], a: 0 },
+              { q: "What would happen to us if Earth had no gravity?", opts: ["We would float off the ground into the air", "We would stick to the floor twice as hard", "We would turn into trees", "Nothing would change"], a: 0 },
+              { q: "When an acorn falls off an oak tree branch, what force is acting on it?", opts: ["Gravity pulling it down", "A push from a magnet", "A pull from the moon only", "Friction from ice"], a: 0 },
+              { q: "Does gravity pull on heavy things AND light things?", opts: ["Yes, gravity pulls everything toward Earth", "No, only on purple things", "No, only on rocks", "No, only on water"], a: 0 },
+              { q: "Why does a sled slide down a snowy hill?", opts: ["Gravity pulls the sled down the slope", "The snow pushes it uphill", "Batteries power the sled", "The sun pulls it sideways"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Ramps and Rolling (Inclined Planes)",
+            videoUrl: "",
+            guide: [
+              "A ramp is a flat surface that is tilted so one end is higher than the other—like a playground slide, a wheelchair ramp, or a tilted wooden board. Scientists call a ramp an inclined plane, and ramps make moving and rolling things much easier!",
+              "When you place a ball or a toy car at the top of a ramp and let go, gravity pulls it down the slanted surface so it rolls faster and faster. If you make the ramp steeper (higher at one end), the ball rolls even faster and travels farther across the floor!",
+              "Ramps also help people move heavy things upward with less effort. Instead of lifting a heavy box straight up into a truck, workers roll it smoothly up a ramp."
+            ],
+            quiz: [
+              { q: "What does a ramp look like?", opts: ["A flat surface tilted with one end higher than the other", "A round rubber ball", "A flat table with four equal legs", "A bowl of soup"], a: 0 },
+              { q: "Which playground equipment is a great example of a ramp?", opts: ["A slide", "A sandbox", "A monkey bar", "A jump rope"], a: 0 },
+              { q: "What happens when you make a ramp steeper?", opts: ["A ball rolls down faster and goes farther", "A ball stops moving completely", "A ball rolls uphill by itself", "The ball turns into a square"], a: 0 },
+              { q: "Which shape rolls easiest down a ramp?", opts: ["A round sphere like a marble or ball", "A flat square block", "A sticky piece of tape", "A soft pillow"], a: 0 },
+              { q: "Why do moving trucks use a ramp to load heavy boxes?", opts: ["Rolling boxes up a ramp takes less force than lifting them straight up", "To make boxes heavier", "To keep boxes from moving", "To wash the boxes"], a: 0 },
+              { q: "What pulls a toy car down a slanted ramp?", opts: ["Gravity", "A magnet at the top", "Shadows", "Moonlight"], a: 0 },
+              { q: "If you put a toy car on a completely flat board vs. a tilted ramp, which one rolls on its own?", opts: ["The car on the tilted ramp", "The car on the flat board", "Neither car will ever move", "Both fly upward"], a: 0 },
+              { q: "What happens to a rolling ball after it reaches the bottom of a ramp?", opts: ["It keeps rolling across the floor until friction slows it down", "It immediately teleports back to the top", "It sinks into the floor", "It turns into ice"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Magnets (Attract and Repel)",
+            videoUrl: "",
+            guide: [
+              "A magnet is a special object that can push or pull certain metals without even touching them! Magnets stick to objects made of iron, steel, nickel, and cobalt—like paperclips, refrigerator doors, and metal nails. Magnets will NOT stick to wood, plastic, glass, rubber, or paper.",
+              "Every magnet has two invisible ends called poles: a North pole (N) and a South pole (S). Magnets follow a special rule with their poles: opposite poles attract (pull together), so a North pole and a South pole snap right together!",
+              "However, like poles repel (push apart)! If you try to push two North poles together—or two South poles together—you will feel an invisible magnetic push keeping them apart."
+            ],
+            quiz: [
+              { q: "Which object will stick to a magnet?", opts: ["A steel paperclip", "A wooden pencil", "A plastic spoon", "A rubber eraser"], a: 0 },
+              { q: "What are the two ends of every magnet called?", opts: ["The North pole and the South pole", "The East pole and the West pole", "The Top and the Bottom", "The Left and the Right"], a: 0 },
+              { q: "What happens when you bring a North pole and a South pole close together?", opts: ["They attract (pull together)", "They repel (push apart)", "They melt", "Nothing happens"], a: 0 },
+              { q: "What happens when you push two North poles together?", opts: ["They repel (push apart)", "They snap together tightly", "They turn into water", "They lose their color"], a: 0 },
+              { q: "Which of these will a magnet NOT attract?", opts: ["A glass marble", "An iron nail", "A steel safety pin", "A metal refrigerator door"], a: 0 },
+              { q: "Can a magnet pull a paperclip through a thin sheet of paper?", opts: ["Yes, magnetic force can pass through paper", "No, paper blocks all magnets", "Only if the paper is wet", "Only in the dark"], a: 0 },
+              { q: "What does the word 'attract' mean for magnets?", opts: ["To pull closer together", "To push away", "To spin in circles", "To break in half"], a: 0 },
+              { q: "What does the word 'repel' mean for magnets?", opts: ["To push away from each other", "To stick together", "To glow in the dark", "To fall down"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "Basic Weather",
+        lessons: [
+          {
+            title: "Lesson 1: What Is Weather? (Sunny, Cloudy, Rainy, Windy & Snowy)",
+            videoUrl: "",
+            guide: [
+              "Weather is what the air and sky outside look and feel like right now! Because the air around Earth is always moving and warming up or cooling down, the weather can change from day to day—and even from morning to afternoon.",
+              "On a sunny day, the sky is bright blue with few or no clouds, and the sun warms the ground. On a cloudy day, fluffy or gray clouds cover the sky like a blanket and block some of the sunlight. On a rainy day, heavy dark clouds drop liquid water droplets down to water plants and fill puddles.",
+              "On a windy day, air moves fast across the land, blowing leaves, flying kites, and rustling tree branches. On a snowy day, the air is freezing cold, so water in the clouds freezes into delicate ice crystals called snowflakes!"
+            ],
+            quiz: [
+              { q: "What is weather?", opts: ["What the air and sky outside look and feel like each day", "The rocks deep underground", "The planets in outer space", "The food inside a refrigerator"], a: 0 },
+              { q: "What kind of weather is best for flying a kite high in the sky?", opts: ["Windy weather", "Calm indoor weather", "Heavy hailstorm", "Foggy night"], a: 0 },
+              { q: "What falls from clouds when the air outside is freezing cold?", opts: ["Snowflakes", "Warm lemonade", "Pebbles", "Feathers"], a: 0 },
+              { q: "How does the sky look on a sunny day?", opts: ["Bright and clear with plenty of sunshine", "Covered in thick dark storm clouds", "Filled with falling snow", "Pitch black at noon"], a: 0 },
+              { q: "What is wind?", opts: ["Moving air outside", "Falling ice cubes", "Sunlight bouncing off water", "Smoke from trees"], a: 0 },
+              { q: "What should you wear if the weather outside is rainy?", opts: ["A raincoat and waterproof boots", "A swimsuit and sunglasses", "Only sandals", "Pajamas"], a: 0 },
+              { q: "Can the weather change from morning to afternoon on the same day?", opts: ["Yes, weather changes as air and clouds move", "No, weather stays the exact same all year", "No, clouds never move", "Only on weekends"], a: 0 },
+              { q: "Which type of weather leaves puddles on the sidewalk?", opts: ["Rainy weather", "Sunny dry weather", "Windy desert weather", "Clear night"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Temperature (Hot, Warm, Cool & Cold)",
+            videoUrl: "",
+            guide: [
+              "Temperature tells us how hot or cold the air outside is! Scientists and weather reporters measure temperature using a special tool called a thermometer. Inside a thermometer, liquid rises higher when the air warms up and drops lower when the air gets cold.",
+              "When the temperature is hot—like on a sunny summer afternoon—we wear shorts and T-shirts and drink cool water. When the temperature is warm or mild, a light shirt feels comfortable. When the temperature drops to cool, we put on a sweater or light jacket.",
+              "When the temperature is freezing cold (below 32°F or 0°C), water turns into ice, frost forms on grass, and we bundle up in heavy coats, mittens, and warm hats!"
+            ],
+            quiz: [
+              { q: "What does temperature measure?", opts: ["How hot or cold something is", "How loud thunder is", "How fast wind blows", "How tall a tree is"], a: 0 },
+              { q: "Which weather tool measures temperature?", opts: ["A thermometer", "A rain gauge", "A wind vane", "A ruler"], a: 0 },
+              { q: "What happens to the liquid inside a thermometer when the weather gets hotter?", opts: ["It rises higher up the tube", "It drops down to the bottom", "It turns into a rock", "It disappears"], a: 0 },
+              { q: "What clothes should you wear when the temperature is freezing cold?", opts: ["A heavy winter coat, hat, and mittens", "Shorts and a tank top", "A bathing suit", "Flip-flops"], a: 0 },
+              { q: "What happens to liquid water when the temperature drops below freezing?", opts: ["It freezes into solid ice", "It boils into steam", "It turns green", "It floats into space"], a: 0 },
+              { q: "When is the temperature usually warmer during the day?", opts: ["In the afternoon when the sun is high", "In the middle of the night", "Inside a freezer", "During a blizzard"], a: 0 },
+              { q: "If a thermometer shows a very high number, how does the air feel outside?", opts: ["Hot", "Freezing cold", "Icy", "Snowy"], a: 0 },
+              { q: "Why do we check the temperature before going outside in the morning?", opts: ["To choose the right clothes to stay comfortable and safe", "To know what time bedtime is", "To count the stars", "To feed the fish"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Clouds and Rain (Where Rain Comes From)",
+            videoUrl: "",
+            guide: [
+              "Look up at the sky and you will often see white, puffy clouds floating above you. Even though clouds look like giant cotton balls, they are actually made of millions of tiny water droplets or ice crystals floating high in the air!",
+              "How do clouds get there? When the warm sun shines on oceans, lakes, and puddles, tiny invisible bits of water rise up into the sky—this is called evaporation. High up where the air is cool, that invisible water vapor turns back into tiny water droplets that gather together to form a cloud.",
+              "As more and more water droplets bump together inside a cloud, they grow heavier and heavier. When the droplets become too heavy to float in the air, gravity pulls them down to Earth as rain, snow, sleet, or hail!"
+            ],
+            quiz: [
+              { q: "What are clouds made of?", opts: ["Millions of tiny water droplets or ice crystals", "Fluffy white cotton balls", "White smoke from cars", "Feathers from birds"], a: 0 },
+              { q: "What warms up puddles and lakes so water rises into the sky?", opts: ["The sun", "The moon", "Rocks", "Trees"], a: 0 },
+              { q: "Why do raindrops eventually fall out of a cloud?", opts: ["The water droplets get too heavy to float in the air", "The clouds get angry", "Birds push the rain out", "The ground pulls clouds down"], a: 0 },
+              { q: "What do dark, thick gray clouds usually tell us is coming?", opts: ["Rain or a storm", "A hot dry heatwave", "No weather at all", "A shooting star"], a: 0 },
+              { q: "What happens to a puddle on a sunny sidewalk after a few hours?", opts: ["The sun warms it and the water evaporates into the air", "It turns into a rock", "It grows deeper without rain", "It freezes in hot sun"], a: 0 },
+              { q: "Where does rainwater go after it falls on the ground?", opts: ["It soaks into soil for plants and flows into rivers and lakes", "It disappears forever", "It turns into metal", "It stays on clouds"], a: 0 },
+              { q: "What do we call water falling from clouds as rain, snow, sleet, or hail?", opts: ["Precipitation", "Evaporation", "Magnetism", "Gravity"], a: 0 },
+              { q: "Which weather tool collects and measures how much rain fell?", opts: ["A rain gauge", "A thermometer", "A compass", "A clock"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: The Four Seasons (Spring, Summer, Fall & Winter)",
+            videoUrl: "",
+            guide: [
+              "As Earth travels around the sun each year, our weather goes through four repeating seasons: spring, summer, fall (autumn), and winter. Each season brings its own special weather patterns and changes in plants and animals.",
+              "In spring, the weather warms up, rain showers fall, flowers bloom, baby animals are born, and green leaves sprout on trees. Next comes summer, the hottest season of the year with long sunny days, green forests, and plenty of time for swimming.",
+              "After summer comes fall (autumn), when the air turns crisp and cool, leaves change to red, orange, and yellow before falling off trees, and squirrels gather nuts. Finally comes winter, the coldest season with short days, bare trees, frost, and snow in many places."
+            ],
+            quiz: [
+              { q: "How many seasons are in one year?", opts: ["Four", "Two", "Seven", "Twelve"], a: 0 },
+              { q: "Which season is the hottest with the longest sunny days?", opts: ["Summer", "Winter", "Fall", "Spring"], a: 0 },
+              { q: "In which season do tree leaves turn red, orange, and yellow and fall to the ground?", opts: ["Fall (Autumn)", "Summer", "Spring", "Winter"], a: 0 },
+              { q: "Which season is the coldest and often brings snow and ice?", opts: ["Winter", "Summer", "Spring", "Autumn"], a: 0 },
+              { q: "In which season do flowers bloom, rain showers fall, and baby birds hatch?", opts: ["Spring", "Winter", "Fall", "Midnight"], a: 0 },
+              { q: "What order do the four seasons follow starting with spring?", opts: ["Spring, summer, fall, winter", "Winter, summer, spring, fall", "Summer, winter, fall, spring", "Fall, spring, winter, summer"], a: 0 },
+              { q: "Why do bears eat extra food in the fall before winter arrives?", opts: ["To prepare for cold winter weather when food is hard to find", "Because they hate summer", "Because they turn into plants", "To learn to fly"], a: 0 },
+              { q: "Which season comes right after winter?", opts: ["Spring", "Fall", "Summer", "Winter again"], a: 0 }
+            ]
+          },
+           {
             title: "Lesson 5: Wind and Moving Air",
             videoUrl: "",
             guide: [
@@ -564,7 +584,7 @@
               { q: "What happens to tree branches during a very strong wind gust?", opts: ["They bend and sway back and forth", "They turn into metal", "They sink underground", "They stop needing sunlight"], a: 0 }
             ]
           },
-      {
+          {
             title: "Lesson 6: Sun and Shadows (How Sunlight Warms Earth)",
             videoUrl: "",
             guide: [
@@ -583,7 +603,7 @@
               { q: "Does your shadow move when you walk and wave your arms in the sun?", opts: ["Yes, your shadow copies your shape and movement", "No, shadows stay glued to one spot", "No, shadows run away from you", "Only if you wear red shoes"], a: 0 }
             ]
           },
-       {
+          {
             title: "Lesson 7: Severe Weather & Staying Safe",
             videoUrl: "",
             guide: [
@@ -604,7 +624,7 @@
           }
         ]
       },
-    {
+       {
         topic: "Earth and The Premise Of The Solar System",
         lessons: [
           {
@@ -645,7 +665,7 @@
               { q: "Are rocks living or nonliving things?", opts: ["Nonliving things", "Living animals", "Living plants", "Insects"], a: 0 }
             ]
           },
-           {
+          {
             title: "Lesson 3: Day and Night (How Earth Spins)",
             videoUrl: "",
             guide: [
@@ -664,7 +684,7 @@
               { q: "Do we feel Earth spinning fast beneath our feet?", opts: ["No, Earth spins smoothly and steadily with everything on it", "Yes, we bounce up and down", "Yes, trees fall over every hour", "No, Earth never moves"], a: 0 }
             ]
           },
-           {
+          {
             title: "Lesson 4: The Sun (Our Neighborhood Star)",
             videoUrl: "",
             guide: [
@@ -683,7 +703,7 @@
               { q: "What two forms of energy does the sun send to Earth every day?", opts: ["Light and heat", "Sound and rain", "Snow and wind", "Rocks and soil"], a: 0 }
             ]
           },
-           {
+          {
             title: "Lesson 5: The Moon and Its Changing Shapes (Phases)",
             videoUrl: "",
             guide: [
@@ -702,7 +722,7 @@
               { q: "What do we call the repeating pattern of the moon's changing shapes?", opts: ["Phases of the moon", "Seasons of the year", "Life cycles", "Weather forecasts"], a: 0 }
             ]
           },
-           {
+          {
             title: "Lesson 6: Stars and Constellations in the Night Sky",
             videoUrl: "",
             guide: [
@@ -740,7 +760,7 @@
               { q: "What do all eight planets travel around?", opts: ["The Sun", "The Moon", "Mars", "A cloud"], a: 0 }
             ]
           },
-            {
+          {
             title: "Lesson 8: Space Exploration & Astronauts",
             videoUrl: "",
             guide: [
@@ -757,11 +777,12 @@
               { q: "Why do astronauts float inside a space station orbiting Earth?", opts: ["Because they are in free-fall microgravity around Earth", "Because they have wings", "Because the station is underwater", "Because they wear magnetic shoes"], a: 0 },
               { q: "Can a rocket fly to the Sun and land on it?", opts: ["No, the Sun is made of super-hot gas and would melt any spacecraft", "Yes, at night when it is cold", "Yes, because the Sun is made of grass", "Yes, with a parachute"], a: 0 },
               { q: "How do Mars rovers share what they find with scientists on Earth?", opts: ["They send radio signals and photos back to Earth", "They mail paper letters", "Astronauts walk to Mars every week", "They shout across space"], a: 0 }
-            ]
+               ]
           }
         ]
       }
     ];
+
     let currentTopicIdx = 0;
     let currentLessonIdx = 0;
 
@@ -802,7 +823,6 @@
         list.appendChild(btn);
       });
     }
-
     function renderLessonContent() {
       const unit = CURRICULUM[currentTopicIdx];
       const lesson = unit.lessons[currentLessonIdx];
@@ -843,8 +863,7 @@
           feedbackHTML +
           '</div>';
       }).join("");
-
-      viewer.innerHTML =
+       viewer.innerHTML =
         '<span class="lesson-badge">' + unit.topic + '</span>' +
         '<h2>' + lesson.title + '</h2>' +
         '<div class="video-box">' + videoHTML + '</div>' +
@@ -875,6 +894,5 @@
     renderLessonList();
     renderLessonContent();
   </script>
-
 </body>
 </html>
