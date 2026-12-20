@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic Spelling - SAI Education</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #181818; color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 0 24px 80px; line-height: 1.6; }
+    .navbar { max-width: 1180px; margin: 0 auto 24px; padding: 16px 0; border-bottom: 1px solid #2e2e2e; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .nav-brand { font-size: 1.25rem; font-weight: 800; color: #ffffff; text-decoration: none; letter-spacing: -0.02em; }
+    .nav-brand span { color: #3b82f6; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { color: #a1a1aa; text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: color 0.15s ease; }
+    .nav-links a:hover { color: #ffffff; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 8px; }
+    header p { color: #a1a1aa; font-size: 0.95rem; }
+    .units-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; }
+    @media (max-width: 900px) { .units-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .units-grid { grid-template-columns: 1fr; } }
+    .unit-card { background-color: #212121; border: 1.5px solid #303030; border-radius: 10px; padding: 16px 20px; text-align: left; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .unit-card:hover { border-color: #52525b; }
+    .unit-card.active { border-color: #3b82f6; background-color: #23272f; }
+    .unit-meta { font-size: 0.78rem; font-weight: 600; color: #60a5fa; margin-bottom: 4px; }
+    .unit-title { font-size: 1rem; font-weight: 700; color: #ffffff; }
+    .workspace { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 850px) { .workspace { grid-template-columns: 1fr; } }
+    .sidebar { background-color: #212121; border: 1px solid #303030; border-radius: 10px; padding: 18px 14px; }
+    .sidebar-header { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #a1a1aa; margin-bottom: 12px; padding-left: 8px; }
+    .lesson-list { display: flex; flex-direction: column; gap: 6px; }
+    .lesson-btn { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 10px 12px; color: #d4d4d8; font-size: 0.86rem; text-align: left; cursor: pointer; line-height: 1.4; }
+    .lesson-btn:hover { background-color: #2a2a2a; }
+    .lesson-btn.active { background-color: #232a36; border-color: #3b82f6; color: #ffffff; font-weight: 600; }
+    .lesson-pane { background-color: #212121; border: 1px solid #303030; border-radius: 10px; padding: 26px 30px; }
+    .unit-pill { display: inline-block; background-color: #232d3f; color: #60a5fa; font-size: 0.76rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .lesson-heading { font-size: 1.65rem; font-weight: 800; color: #ffffff; margin-bottom: 18px; }
+    .video-box { width: 100%; aspect-ratio: 16 / 9; background-color: #111111; border: 1px solid #303030; border-radius: 8px; margin-bottom: 28px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
+    .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .video-header-row { display: flex; align-items: center; gap: 10px; z-index: 2; }
+    .video-avatar { width: 34px; height: 34px; border-radius: 50%; background-color: #27272a; border: 1px solid #3f3f46; display: flex; align-items: center; justify-content: center; color: #ef4444; font-weight: 800; font-size: 0.9rem; }
+    .video-title { font-size: 0.95rem; font-weight: 600; color: #ffffff; }
+    .video-author { font-size: 0.75rem; color: #a1a1aa; }
+    .yt-play-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .yt-play-btn { width: 64px; height: 44px; background-color: #ff0000; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .yt-triangle { width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 16px solid #ffffff; margin-left: 3px; }
+    .guide-section { margin-bottom: 32px; padding-bottom: 26px; border-bottom: 1px solid #303030; }
+    .guide-section h3 { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin-bottom: 14px; }
+    .guide-section p { color: #d4d4d8; font-size: 0.95rem; margin-bottom: 14px; }
+    .guide-section p:last-child { margin-bottom: 0; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .quiz-top h3 { font-size: 1.2rem; font-weight: 700; color: #ffffff; }
+    .gems-pill { display: inline-flex; align-items: center; gap: 6px; background-color: #1e293b; border: 1px solid #3b82f6; color: #93c5fd; font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+    .q-card { background-color: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+    .q-title { font-size: 0.96rem; font-weight: 700; color: #ffffff; margin-bottom: 14px; }
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn { background-color: #262626; border: 1px solid #363636; border-radius: 8px; padding: 12px 16px; color: #e4e4e7; font-size: 0.92rem; text-align: left; cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; }
+    .opt-btn:hover { background-color: #2f2f2f; }
+    .opt-btn.selected { background-color: #232d3f; border-color: #3b82f6; color: #ffffff; font-weight: 600; }
+    .opt-btn.correct { background-color: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; font-weight: 600; }
+    .opt-btn.wrong { background-color: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5; }
+    .quiz-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; gap: 12px; }
+    .score-msg { font-size: 0.95rem; font-weight: 600; color: #60a5fa; }
+    .submit-btn { background-color: #10b981; color: #ffffff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-left: auto; }
+    .submit-btn:hover { background-color: #059669; }
+  </style>
+</head>
+  <body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand"><span>SAI</span> Education</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="course.html">Courses</a>
+      <a href="spelling.html">&larr; Back to Spelling</a>
+      <span class="gems-pill">&#128142; <span id="nav-gems">0</span> Gems</span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Basic Spelling</h1>
+      <p>Choose a unit below, watch the video lesson, read the detailed study guide, and earn 7 gems for every quiz question you answer right.</p>
+    </header>
+
+    <div class="units-grid" id="units-grid"></div>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-header" id="sidebar-topic">1. PHONICS PATTERNS</div>
+        <div class="lesson-list" id="lesson-list"></div>
+      </aside>
+
+      <main class="lesson-pane">
+        <div class="unit-pill" id="unit-pill">1. Phonics patterns</div>
+        <h2 class="lesson-heading" id="lesson-heading">Lesson 1: Beginning and Ending Consonant Sounds</h2>
+
+        <div class="video-box" id="video-box"></div>
+
+        <div class="guide-section">
+          <h3>Detailed Lesson Overview</h3>
+          <div id="guide-content"></div>
+        </div>
+
+        <div>
+          <div class="quiz-top">
+            <h3>Practice Quiz (8 Questions)</h3>
+            <div class="gems-pill">&#128142; +7 Gems per correct answer</div>
+          </div>
+          <div id="quiz-container"></div>
+          <div class="quiz-bottom">
+            <div class="score-msg" id="score-msg"></div>
+            <button class="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+   <script>
+    const unitsData = [
+      {
+        topic: "1. Phonics patterns",
+        lessons: [
+          {
+            title: "Lesson 1: Beginning and Ending Consonant Sounds",
+            videoUrl: "",
+            guide: [
+              "Every simple word is built from clear beginning and ending letter sounds! When you hear a short word like cat, dog, or sun, your ears first catch the starting consonant sound and finish with the ending consonant sound.",
+              "To spell a word accurately, say it slowly out loud and stretch out the first sound and the last sound. For example, in the word map, your lips press together for /m/ at the start and pop open for /p/ at the end.",
+              "Mastering beginning and ending consonants gives you the strong frame of a word so you can easily fill in the middle vowel sound later."
+            ],
+            quiz: [
+              { q: "Which letter makes the beginning sound in the word 'bat'?", opts: ["b", "t", "a", "d"], a: 0 },
+              { q: "Which letter makes the ending sound in the word 'dog'?", opts: ["g", "d", "o", "k"], a: 0 },
+              { q: "Which word starts with the same consonant sound as 'sun'?", opts: ["sock", "cat", "pig", "hat"], a: 0 },
+              { q: "Which word ends with the /p/ sound?", opts: ["cup", "cut", "cub", "cud"], a: 0 },
+              { q: "What is the first letter of the word 'pig'?", opts: ["p", "b", "g", "i"], a: 0 },
+              { q: "What is the last letter of the word 'hat'?", opts: ["t", "h", "a", "d"], a: 0 },
+              { q: "Which word begins with the letter 'm'?", opts: ["map", "nap", "tap", "lap"], a: 0 },
+              { q: "Which word ends with the letter 'n'?", opts: ["pen", "pet", "peg", "pep"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Short A Word Families (-at, -an, -ap)",
+            videoUrl: "",
+            guide: [
+              "Word families are groups of words that share the exact same ending vowel and consonant letters! When words end in -at, -an, or -ap, they rhyme and follow the exact same spelling pattern.",
+              "Once you know how to spell one word in a family, like cat, you can spell dozens of new words just by swapping the first letter—turning cat into hat, mat, sat, and bat.",
+              "Look for the short a sound in the middle of each word, which makes the sound you hear at the very beginning of the word apple."
+            ],
+            quiz: [
+              { q: "Which word belongs in the '-at' word family?", opts: ["cat", "can", "cap", "cab"], a: 0 },
+              { q: "Which letter goes in the blank to spell the word for a cooking pan: _an?", opts: ["p", "t", "m", "f"], a: 0 },
+              { q: "Which word rhymes with 'map' and shares its spelling ending?", opts: ["cap", "mat", "man", "mad"], a: 0 },
+              { q: "How do you spell the word for a small rug you wipe your feet on?", opts: ["mat", "met", "mit", "mot"], a: 0 },
+              { q: "Which word is part of the '-an' family?", opts: ["fan", "fat", "fin", "fun"], a: 0 },
+              { q: "Change the first letter of 'hat' to 's'. What new word do you spell?", opts: ["sat", "sit", "set", "sad"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["man", "mn", "maan", "men"], a: 0 },
+              { q: "Which word does NOT belong in the '-ap' word family?", opts: ["cat", "nap", "tap", "lap"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Short E and Short I Word Families (-et, -en, -ig, -in)",
+            videoUrl: "",
+            guide: [
+              "Short e and short i sound very close to each other, so careful spellers listen closely to the middle of the word! Short e makes the /e/ sound at the start of egg, while short i makes the /i/ sound at the start of igloo.",
+              "In short e word families like -et and -en, you spell words such as pet, net, pen, and ten. In short i word families like -ig and -in, you spell words such as pig, big, pin, and win.",
+              "Pay special attention to pairs like pen and pin or ten and tin—changing just that single middle vowel completely changes the word's meaning."
+            ],
+            quiz: [
+              { q: "Which word has the short 'i' sound like 'igloo'?", opts: ["pig", "pet", "pen", "net"], a: 0 },
+              { q: "Which word has the short 'e' sound like 'egg'?", opts: ["hen", "pin", "win", "fin"], a: 0 },
+              { q: "How do you spell the number 10?", opts: ["ten", "tin", "tan", "ton"], a: 0 },
+              { q: "Which word rhymes with 'big' and shares the '-ig' ending?", opts: ["dig", "dog", "dug", "den"], a: 0 },
+              { q: "Choose the correct spelling for a sharp sewing pin:", opts: ["pin", "pen", "pan", "pun"], a: 0 },
+              { q: "Which word belongs in the '-et' word family?", opts: ["net", "nut", "not", "nit"], a: 0 },
+              { q: "What vowel is missing in 'w_n' (to come in first place)?", opts: ["i", "e", "o", "u"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["pet", "pit", "paet", "peet"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Short O and Short U Word Families (-ot, -op, -ug, -un)",
+            videoUrl: "",
+            guide: [
+              "Short o makes the round /o/ sound at the start of octopus, while short u makes the /u/ sound at the start of umbrella. Checking your mouth shape helps you tell them apart!",
+              "Common short o word families include -ot (hot, pot, dot) and -op (top, mop, hop). Common short u word families include -ug (bug, rug, hug) and -un (sun, run, fun).",
+              "When spelling three-letter CVC (consonant-vowel-consonant) words, tap out each of the three sounds on your fingers before writing them down."
+            ],
+            quiz: [
+              { q: "Which word has the short 'o' sound?", opts: ["hot", "hut", "hat", "hit"], a: 0 },
+              { q: "Which word has the short 'u' sound?", opts: ["bug", "bog", "bag", "big"], a: 0 },
+              { q: "How do you spell the bright star in the sky during the day?", opts: ["sun", "son", "san", "sen"], a: 0 },
+              { q: "Which word belongs in the '-op' word family?", opts: ["mop", "map", "mud", "mug"], a: 0 },
+              { q: "Choose the correct spelling for a floor rug:", opts: ["rug", "rog", "rag", "rig"], a: 0 },
+              { q: "Which word rhymes with 'pot'?", opts: ["dot", "dug", "dip", "den"], a: 0 },
+              { q: "What vowel is missing in 'r_n' (to move fast on foot)?", opts: ["u", "o", "a", "e"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["top", "tup", "toop", "tap"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: The FLOSS Rule (Double ff, ll, ss, zz)",
+            videoUrl: "",
+            guide: [
+              "Have you ever wondered why words like bell, miss, and buzz end with two of the same letter? They all follow a special spelling pattern called the FLOSS Rule!",
+              "When a one-syllable word has one short vowel and ends with the sound /f/, /l/, /s/, or /z/, you double the final consonant letter—giving you ff, ll, ss, or zz.",
+              "Remember the letters in the word FLOSS (f, l, s, plus z) to know which four ending letters get doubled right after a short vowel, as in off, hill, grass, and jazz."
+            ],
+            quiz: [
+              { q: "Which word follows the FLOSS rule by doubling its final consonant?", opts: ["bell", "bel", "bele", "beal"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["miss", "mis", "mise", "miis"], a: 0 },
+              { q: "How do you spell the sound a bee makes?", opts: ["buzz", "buz", "buze", "boz"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["off", "of", "offe", "oaf"], a: 0 },
+              { q: "Why does the word 'hill' end with two l's?", opts: ["It has 1 syllable and 1 short vowel before /l/", "It has a long vowel", "All words end in ll", "It is plural"], a: 0 },
+              { q: "Choose the correct spelling for green lawn grass:", opts: ["grass", "gras", "grase", "graas"], a: 0 },
+              { q: "Which word does NOT double its final letter because it has a vowel team?", opts: ["leaf", "puff", "doll", "kiss"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["jazz", "jaz", "jaze", "jaaz"], a: 0 }
+            ]
+          },
+            {
+            title: "Lesson 6: Ending with -ck vs. -k",
+            videoUrl: "",
+            guide: [
+              "Both -ck and -k make the exact same /k/ sound at the end of a word, so how do you know which one to write? Look right before the /k/ sound!",
+              "Use -ck at the end of a one-syllable word when the /k/ sound comes right after a single short vowel, as in duck, back, sock, and kick.",
+              "Use a single -k when a consonant or a vowel team comes right before the /k/ sound, as in milk, desk, book, and look."
+            ],
+            quiz: [
+              { q: "Which spelling is correct for a baby bird that swims: du__?", opts: ["duck", "duk", "ducc", "dukk"], a: 0 },
+              { q: "Why does 'milk' end with a single 'k' instead of 'ck'?", opts: ["A consonant (l) comes before the /k/", "It has two syllables", "It starts with m", "It has a silent e"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["sock", "sok", "socc", "sook"], a: 0 },
+              { q: "Which word ends with '-ck' because it has a single short vowel?", opts: ["back", "book", "desk", "park"], a: 0 },
+              { q: "Choose the correct spelling for a school desk:", opts: ["desk", "desck", "deskk", "des"], a: 0 },
+              { q: "How do you spell the word 'kick'?", opts: ["kick", "kik", "kic", "kikk"], a: 0 },
+              { q: "Which word uses a single '-k' because of a vowel team?", opts: ["book", "bock", "back", "buck"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["lock", "lok", "locc", "lokk"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Hard and Soft C (cat vs. city)",
+            videoUrl: "",
+            guide: [
+              "The letter c does not have its own sound—it borrows either the hard /k/ sound or the soft /s/ sound depending on the letter that comes right after it!",
+              "When c is followed by e, i, or y, it makes its soft /s/ sound, as in cent, city, cycle, and ice.",
+              "When c is followed by a, o, u, or any consonant, it makes its hard /k/ sound, as in cat, cup, cot, and clap."
+            ],
+            quiz: [
+              { q: "In which word does the letter 'c' make a soft /s/ sound?", opts: ["city", "cat", "cup", "cot"], a: 0 },
+              { q: "Which three vowels make the letter 'c' say its soft /s/ sound?", opts: ["e, i, y", "a, o, u", "a, e, o", "o, u, y"], a: 0 },
+              { q: "In which word does 'c' make a hard /k/ sound?", opts: ["cup", "cent", "cycle", "cell"], a: 0 },
+              { q: "Choose the correct spelling for frozen water:", opts: ["ice", "ise", "ike", "icye"], a: 0 },
+              { q: "What sound does 'c' make in the word 'cent'?", opts: ["/s/", "/k/", "/ch/", "/sh/"], a: 0 },
+              { q: "Choose the correct spelling for a large town:", opts: ["city", "sity", "kity", "citee"], a: 0 },
+              { q: "In the word 'face', why does 'c' make the /s/ sound?", opts: ["It is followed by e", "It is at the start", "It follows a", "It is doubled"], a: 0 },
+              { q: "Which word has a hard 'c' sound?", opts: ["cat", "cent", "city", "ice"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 8: Hard and Soft G (goat vs. giant)",
+            videoUrl: "",
+            guide: [
+              "Just like the letter c, the letter g has both a hard sound (/g/ as in goat) and a soft sound (/j/ as in giant).",
+              "When g is followed by e, i, or y, it usually makes its soft /j/ sound, as in gem, giant, giraffe, and page.",
+              "When g is followed by a, o, or u, it makes its hard /g/ sound, as in game, goat, and gum."
+            ],
+            quiz: [
+              { q: "In which word does the letter 'g' make a soft /j/ sound?", opts: ["giant", "goat", "game", "gum"], a: 0 },
+              { q: "In which word does 'g' make a hard /g/ sound?", opts: ["goat", "gem", "giraffe", "page"], a: 0 },
+              { q: "Which letter after 'g' signals the soft /j/ sound in 'gem'?", opts: ["e", "g", "m", "a"], a: 0 },
+              { q: "Choose the correct spelling for a page in a book:", opts: ["page", "paje", "pag", "paige"], a: 0 },
+              { q: "What sound does the first 'g' make in 'giraffe'?", opts: ["/j/", "/g/", "/k/", "/s/"], a: 0 },
+              { q: "Which word starts with a hard 'g' sound?", opts: ["game", "gem", "giant", "gym"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["cage", "caje", "cag", "kage"], a: 0 },
+              { q: "Which word has a soft 'g' sound?", opts: ["gem", "gum", "gas", "got"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 9: R-Controlled Vowels (ar, or, er, ir, ur)",
+            videoUrl: "",
+            guide: [
+              "When the letter r comes right after a vowel, it becomes a 'bossy r' and changes the vowel's normal short or long sound!",
+              "The combination ar makes the /ar/ sound as in car and star, while or makes the /or/ sound as in fork and corn.",
+              "The three combinations er, ir, and ur all make the exact same /er/ sound, as in her, bird, and turn. Reading and grouping words by pattern helps you remember which one to use."
+            ],
+            quiz: [
+              { q: "Which letters spell the /ar/ sound in 'car' and 'star'?", opts: ["ar", "or", "er", "ir"], a: 0 },
+              { q: "Choose the correct spelling for a yellow vegetable on the cob:", opts: ["corn", "carn", "cern", "curn"], a: 0 },
+              { q: "Which word has the same /er/ sound as 'bird'?", opts: ["turn", "car", "fork", "star"], a: 0 },
+              { q: "Choose the correct spelling for a flying animal with feathers:", opts: ["bird", "berd", "burd", "bard"], a: 0 },
+              { q: "How do you spell the word for a kitchen fork?", opts: ["fork", "fark", "ferk", "furk"], a: 0 },
+              { q: "Which word is spelled with 'ur'?", opts: ["turn", "tern", "tirn", "tarn"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["star", "stor", "ster", "stur"], a: 0 },
+              { q: "Which three r-controlled patterns all make the /er/ sound?", opts: ["er, ir, ur", "ar, or, er", "ar, ir, or", "or, ur, ar"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "2. Short and long vowel rules",
+        lessons: [
+          {
+            title: "Lesson 1: Closed Syllables and Short Vowels",
+            videoUrl: "",
+            guide: [
+              "A closed syllable is a word or word part that has one vowel followed by one or more consonants at the end! Think of the ending consonant as a door closing the vowel in.",
+              "Because the vowel is closed in by a consonant, it says its short sound—as in stop, frog, ship, desk, and lamp.",
+              "Even when a word starts with two consonants, like drum or clap, it is still a closed syllable as long as one vowel is closed in at the end."
+            ],
+            quiz: [
+              { q: "What makes 'stop' a closed syllable?", opts: ["One vowel is closed in by a consonant at the end", "It ends with a vowel", "It has a silent e", "It has two vowels"], a: 0 },
+              { q: "What sound does a vowel make in a closed syllable?", opts: ["Its short sound", "Its long name", "No sound", "The /oo/ sound"], a: 0 },
+              { q: "Which word is a closed syllable with a short vowel?", opts: ["frog", "go", "me", "hi"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["lamp", "laamp", "lampe", "lmp"], a: 0 },
+              { q: "Which word has a short 'u' in a closed syllable?", opts: ["drum", "cube", "blue", "flute"], a: 0 },
+              { q: "How do you spell a bird's home made of twigs?", opts: ["nest", "neest", "neste", "nst"], a: 0 },
+              { q: "Which word is NOT a closed syllable?", opts: ["we", "ship", "desk", "clap"], a: 0 },
+              { q: "Select the correctly spelled closed-syllable word:", opts: ["clap", "clape", "claip", "claap"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Open Syllables and Long Vowels",
+            videoUrl: "",
+            guide: [
+              "An open syllable ends with a single vowel and has no consonant blocking it at the end! Because the door is wide open, the vowel shouts its own name (its long sound).",
+              "Short everyday words like me, he, we, go, no, so, and hi are all open syllables.",
+              "Notice that you only need a single vowel letter at the end of these words—you do not add a silent e or a second vowel."
+            ],
+            quiz: [
+              { q: "Why does the 'o' in 'go' say its long name?", opts: ["It is an open syllable ending in a vowel", "It has a silent e", "It is followed by t", "It is a closed syllable"], a: 0 },
+              { q: "Which word is an open syllable?", opts: ["me", "met", "men", "mess"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["hi", "hie", "hii", "hy"], a: 0 },
+              { q: "Which word ends with an open long 'e' sound?", opts: ["we", "wet", "web", "well"], a: 0 },
+              { q: "How do you spell the opposite of 'yes'?", opts: ["no", "noe", "noo", "now"], a: 0 },
+              { q: "What vowel sound do you hear in an open syllable?", opts: ["Long vowel sound", "Short vowel sound", "Silent vowel", "Bossy r sound"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["so", "soe", "soo", "sow"], a: 0 },
+              { q: "Which of these words is an open syllable?", opts: ["he", "hen", "hem", "help"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Silent E (VCe) with Long A (cap vs. cape)",
+            videoUrl: "",
+            guide: [
+              "Adding a silent e to the end of a short-vowel word is like adding magic! The silent e stays quiet at the end, jumps over one consonant, and makes the first vowel say its long name.",
+              "For example, adding a silent e turns cap into cape, mad into made, and tap into tape.",
+              "When you hear the long /a/ sound in the middle of a word followed by one consonant sound, check if it needs a silent e at the end, like cake, lake, name, and gate."
+            ],
+            quiz: [
+              { q: "What happens when you add a silent 'e' to the word 'cap'?", opts: ["It becomes 'cape' with a long a", "It stays short a", "The c becomes soft", "It adds a syllable"], a: 0 },
+              { q: "Choose the correct spelling for a birthday cake:", opts: ["cake", "cak", "caik", "cacke"], a: 0 },
+              { q: "Which word has a long 'a' made by a silent e?", opts: ["lake", "lack", "lap", "last"], a: 0 },
+              { q: "How do you spell the word 'name'?", opts: ["name", "nam", "naim", "namme"], a: 0 },
+              { q: "Change 'mad' into a long-vowel word by adding silent e:", opts: ["made", "maid", "madd", "madde"], a: 0 },
+              { q: "Choose the correct spelling for a fence gate:", opts: ["gate", "gat", "gait", "gatte"], a: 0 },
+              { q: "Why is the 'e' at the end of 'wave' called silent e?", opts: ["It makes no sound itself but makes 'a' long", "It says /ee/", "It makes 'v' silent", "It is pronounced /uh/"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["same", "sam", "saim", "samme"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Silent E (VCe) with Long I (kit vs. kite)",
+            videoUrl: "",
+            guide: [
+              "The silent e pattern works the exact same way with the letter i! A silent e at the end jumps over one consonant to make the i say its long name /i/.",
+              "Look at how adding silent e changes kit into kite, pin into pine, and hid into hide.",
+              "Common long i words with silent e include bike, time, five, line, and ride."
+            ],
+            quiz: [
+              { q: "Adding a silent 'e' to 'kit' spells which word?", opts: ["kite", "kitt", "kight", "keit"], a: 0 },
+              { q: "Choose the correct spelling for a bicycle:", opts: ["bike", "bik", "bick", "byke"], a: 0 },
+              { q: "Which word has a long 'i' sound?", opts: ["five", "fin", "fish", "fit"], a: 0 },
+              { q: "How do you spell what a clock tells?", opts: ["time", "tim", "tyme", "timme"], a: 0 },
+              { q: "Change 'pin' into a tree name by adding silent e:", opts: ["pine", "pinn", "pyne", "pien"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["line", "lin", "lyne", "linn"], a: 0 },
+              { q: "Which word does NOT have a long 'i' sound?", opts: ["hid", "hide", "ride", "side"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["ride", "rid", "ryde", "ridd"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Silent E (VCe) with Long O and Long U (hop vs. hope, cub vs. cube)",
+            videoUrl: "",
+            guide: [
+              "Silent e also turns short o and short u into long vowels! When e sits at the end after one consonant, o says /o/ and u says /u/ or /oo/.",
+              "Adding silent e turns hop into hope, not into note, cub into cube, and tub into tube.",
+              "Practice reading and spelling pairs side by side (hop/hope, cub/cube) so your eyes automatically spot that final e."
+            ],
+            quiz: [
+              { q: "Adding a silent 'e' to 'hop' spells which word?", opts: ["hope", "hoop", "hopp", "hoap"], a: 0 },
+              { q: "Adding a silent 'e' to 'cub' spells which word?", opts: ["cube", "cubb", "coob", "cuub"], a: 0 },
+              { q: "Choose the correct spelling for a dog's bone:", opts: ["bone", "bon", "boan", "bonn"], a: 0 },
+              { q: "Which word has a long 'u' sound?", opts: ["cute", "cut", "cup", "cub"], a: 0 },
+              { q: "How do you spell the place where you live: ho__?", opts: ["home", "hom", "hoam", "homme"], a: 0 },
+              { q: "Change 'not' into a short written message by adding silent e:", opts: ["note", "noat", "nott", "noot"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["mule", "mul", "muul", "mulle"], a: 0 },
+              { q: "Which word has a long 'o' sound?", opts: ["hope", "hop", "hot", "hog"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 6: Long A Vowel Teams (ai and ay)",
+            videoUrl: "",
+            guide: [
+              "Sometimes two vowels team up together to spell one long vowel sound! Both ai and ay spell the long /a/ sound.",
+              "Here is the easy trick for choosing between them: use ai in the middle of a word (as in rain, train, tail, and mail), and use ay at the end of a word (as in play, day, stay, and may).",
+              "Because the letter i is shy at the end of English words, ay always takes its place at the end!"
+            ],
+            quiz: [
+              { q: "Which vowel team is used at the END of a word for long a?", opts: ["ay", "ai", "ae", "ea"], a: 0 },
+              { q: "Choose the correct spelling for water falling from clouds:", opts: ["rain", "rayn", "rane", "ran"], a: 0 },
+              { q: "Choose the correct spelling for what kids do at recess:", opts: ["play", "plai", "plae", "pla"], a: 0 },
+              { q: "Which word uses 'ai' in the middle?", opts: ["train", "trayn", "tray", "trayne"], a: 0 },
+              { q: "How do you spell a dog's wagging tail?", opts: ["tail", "tayl", "tal", "tael"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["day", "dai", "dae", "da"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["mail", "mayl", "mal", "mael"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["stay", "stai", "stae", "sta"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Long E Vowel Teams (ee and ea)",
+            videoUrl: "",
+            guide: [
+              "When two vowels go walking, the first one often does the talking! Both ee and ea commonly spell the long /e/ sound.",
+              "Common words spelled with ee include tree, feet, seed, and green. Common words spelled with ea include eat, read, leaf, and team.",
+              "Grouping ee words and ea words together in your memory helps you picture the right double-vowel pattern when writing."
+            ],
+            quiz: [
+              { q: "Choose the correct spelling for a tall plant with branches:", opts: ["tree", "trea", "tre", "trie"], a: 0 },
+              { q: "Choose the correct spelling for a green leaf on a tree:", opts: ["leaf", "leef", "lef", "lief"], a: 0 },
+              { q: "How do you spell the color of grass?", opts: ["green", "grean", "gren", "grene"], a: 0 },
+              { q: "Choose the correct spelling for what you do with a book:", opts: ["read", "reed", "red", "ried"], a: 0 },
+              { q: "Which word is spelled with 'ee'?", opts: ["feet", "feat", "fet", "fiet"], a: 0 },
+              { q: "Choose the correct spelling for a sports team:", opts: ["team", "teem", "tem", "tiem"], a: 0 },
+              { q: "How do you spell what you plant in the ground to grow a flower?", opts: ["seed", "sead", "sed", "sied"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["eat", "eet", "et", "iet"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 8: Long I Spelling Patterns (igh and -y)",
+            videoUrl: "",
+            guide: [
+              "Besides silent e, there are two more very common ways to spell the long /i/ sound: the three-letter team igh and the letter y at the end of a short word!",
+              "The team igh spells long i in words like night, light, high, and right—the g and h stay completely silent.",
+              "At the end of a short one-syllable word with no other vowel, the letter y acts as a vowel and says long i, as in fly, sky, cry, and try."
+            ],
+            quiz: [
+              { q: "Which letters are silent in the word 'night'?", opts: ["gh", "nt", "ni", "ht"], a: 0 },
+              { q: "Choose the correct spelling for a bird flying in the sky:", opts: ["fly", "fli", "fligh", "flie"], a: 0 },
+              { q: "Choose the correct spelling for turning on a lamp:", opts: ["light", "lite", "lyt", "ligt"], a: 0 },
+              { q: "How do you spell the opposite of wrong or left?", opts: ["right", "rite", "ryt", "rigt"], a: 0 },
+              { q: "Which word uses '-y' at the end to make the long i sound?", opts: ["sky", "ski", "skigh", "skye"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["high", "hi", "hy", "hie"], a: 0 },
+              { q: "How do you spell the word 'try'?", opts: ["try", "tri", "trigh", "trie"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["cry", "cri", "crigh", "crie"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 9: Long O Vowel Teams (oa and ow)",
+            videoUrl: "",
+            guide: [
+              "The vowel teams oa and ow both spell the long /o/ sound! Knowing where the sound appears in the word helps you pick the right team.",
+              "Use oa in the middle of a word right before an ending consonant, as in boat, coat, road, and soap.",
+              "Use ow most often at the very end of a word to spell the long /o/ sound, as in snow, grow, show, and slow."
+            ],
+            quiz: [
+              { q: "Choose the correct spelling for a ship on the water:", opts: ["boat", "bowt", "bote", "bot"], a: 0 },
+              { q: "Choose the correct spelling for white flakes in winter:", opts: ["snow", "snoa", "sno", "snoe"], a: 0 },
+              { q: "Which vowel team usually spells long o in the MIDDLE of a word?", opts: ["oa", "ow", "oo", "oy"], a: 0 },
+              { q: "How do you spell a winter jacket or coat?", opts: ["coat", "cowt", "cote", "cot"], a: 0 },
+              { q: "Choose the correct spelling for how plants get taller:", opts: ["grow", "groa", "gro", "groe"], a: 0 },
+              { q: "Which word uses 'oa'?", opts: ["road", "rowd", "rod", "roed"], a: 0 },
+              { q: "Choose the correct spelling for the opposite of fast:", opts: ["slow", "sloa", "slo", "sloe"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["soap", "sowp", "sope", "sop"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 10: Long U Spelling Patterns (oo, ue, ew)",
+            videoUrl: "",
+            guide: [
+              "The long /u/ or /oo/ sound can be spelled with oo in the middle of words, or with ue and ew at the end of words!",
+              "Look for oo in the middle of words like moon, spoon, and food.",
+              "At the end of words, look for ue (as in blue, true, and glue) or ew (as in new and flew)."
+            ],
+            quiz: [
+              { q: "Choose the correct spelling for what shines in the night sky:", opts: ["moon", "mune", "mewn", "mon"], a: 0 },
+              { q: "Choose the correct spelling for the color of the sky:", opts: ["blue", "bloo", "blu", "bluw"], a: 0 },
+              { q: "How do you spell the opposite of old?", opts: ["new", "noo", "nu", "nuw"], a: 0 },
+              { q: "Choose the correct spelling for a kitchen spoon:", opts: ["spoon", "spune", "spewn", "spon"], a: 0 },
+              { q: "Which word ends with 'ue'?", opts: ["glue", "gloo", "glu", "gluw"], a: 0 },
+              { q: "Choose the correct spelling for what a bird did in the sky:", opts: ["flew", "floo", "flu", "flue"], a: 0 },
+              { q: "How do you spell what you eat for lunch?", opts: ["food", "fude", "fewd", "fod"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["true", "troo", "tru", "truw"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "3. Consonant Blends",
+        lessons: [
+          {
+            title: "Lesson 1: L-Blends at the Beginning (bl, cl, fl, gl, pl, sl)",
+            videoUrl: "",
+            guide: [
+              "A consonant blend is two consonants standing side by side where each letter keeps its own sound! In L-blends, a starting consonant blends smoothly into the letter l.",
+              "The six main L-blends are bl (black, blue), cl (clap, clock), fl (flag, fly), gl (glad, glass), pl (plan, play), and sl (slip, sled).",
+              "Say the word slowly and make sure you hear both the first consonant and the /l/ sound before writing the vowel."
+            ],
+            quiz: [
+              { q: "Which L-blend starts the word 'flag'?", opts: ["fl", "fr", "cl", "pl"], a: 0 },
+              { q: "Choose the correct spelling for putting your hands together:", opts: ["clap", "cap", "lap", "crap"], a: 0 },
+              { q: "Which word starts with the 'bl' blend?", opts: ["black", "back", "lack", "brick"], a: 0 },
+              { q: "Choose the correct spelling for a wall clock:", opts: ["clock", "cock", "lock", "crock"], a: 0 },
+              { q: "Which L-blend starts the word 'glad'?", opts: ["gl", "gr", "cl", "sl"], a: 0 },
+              { q: "How do you spell 'slip'?", opts: ["slip", "sip", "lip", "snip"], a: 0 },
+              { q: "Which word starts with 'pl'?", opts: ["plan", "pan", "lan", "pran"], a: 0 },
+              { q: "Select the correctly spelled L-blend word:", opts: ["blue", "bue", "lue", "brue"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: R-Blends at the Beginning (br, cr, dr, fr, gr, pr, tr)",
+            videoUrl: "",
+            guide: [
+              "R-blends pair a starting consonant with the letter r! The seven common R-blends are br, cr, dr, fr, gr, pr, and tr.",
+              "You can hear R-blends at the start of words like brick, crab, drum, frog, green, print, and tree.",
+              "Be extra careful with dr and tr—say them clearly so you remember to write d-r or t-r instead of j or ch."
+            ],
+            quiz: [
+              { q: "Which R-blend starts the word 'frog'?", opts: ["fr", "fl", "gr", "tr"], a: 0 },
+              { q: "Choose the correct spelling for a musical drum:", opts: ["drum", "jrum", "dum", "rum"], a: 0 },
+              { q: "Which word starts with the 'tr' blend?", opts: ["tree", "chree", "tee", "free"], a: 0 },
+              { q: "Choose the correct spelling for an ocean crab:", opts: ["crab", "cab", "rab", "clab"], a: 0 },
+              { q: "Which R-blend starts the word 'brick'?", opts: ["br", "bl", "dr", "cr"], a: 0 },
+              { q: "How do you spell 'print'?", opts: ["print", "pint", "rint", "plint"], a: 0 },
+              { q: "Which word starts with 'gr'?", opts: ["green", "geen", "reen", "gleen"], a: 0 },
+              { q: "Select the correctly spelled R-blend word:", opts: ["train", "chain", "tain", "rain"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: S-Blends at the Beginning (sc, sk, sm, sn, sp, st, sw)",
+            videoUrl: "",
+            guide: [
+              "S-blends place the letter s right before another consonant at the start of a word! Common S-blends include sc, sk, sm, sn, sp, st, and sw.",
+              "Listen for both sounds in words like scarf, skip, smile, snow, spot, star, and swim.",
+              "Because the s sound hisses quickly at the start, stretching out the beginning of the word helps ensure you don't skip the second consonant."
+            ],
+            quiz: [
+              { q: "Which S-blend starts the word 'star'?", opts: ["st", "sp", "sn", "sw"], a: 0 },
+              { q: "Choose the correct spelling for moving in a pool:", opts: ["swim", "sim", "wim", "slim"], a: 0 },
+              { q: "Which word starts with the 'sm' blend?", opts: ["smile", "sile", "mile", "snile"], a: 0 },
+              { q: "Choose the correct spelling for a red stop sign:", opts: ["stop", "sop", "top", "spot"], a: 0 },
+              { q: "Which S-blend starts the word 'skip'?", opts: ["sk", "sc", "sp", "st"], a: 0 },
+              { q: "How do you spell a Dalmatian dog's spot?", opts: ["spot", "sot", "pot", "stop"], a: 0 },
+              { q: "Which word starts with 'sn'?", opts: ["snow", "sow", "now", "slow"], a: 0 },
+              { q: "Select the correctly spelled S-blend word:", opts: ["scarf", "sarf", "carf", "skarf"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Three-Letter Beginning Blends (scr, spl, spr, str)",
+            videoUrl: "",
+            guide: [
+              "Some words start with three consonants blended smoothly together! The four most common three-letter blends are scr, spl, spr, and str.",
+              "You can hear all three sounds when you say words like scrap, splash, spring, and street slowly.",
+              "Try breaking the blend into an S-blend plus r or l (like st + r in strong) so you never leave out the middle consonant."
+            ],
+            quiz: [
+              { q: "Which three-letter blend starts the word 'street'?", opts: ["str", "spr", "scr", "spl"], a: 0 },
+              { q: "Choose the correct spelling for jumping into a puddle:", opts: ["splash", "spash", "slash", "sprash"], a: 0 },
+              { q: "Which word starts with 'spr'?", opts: ["spring", "sting", "string", "sing"], a: 0 },
+              { q: "Choose the correct spelling for a scrap of paper:", opts: ["scrap", "sap", "crap", "strap"], a: 0 },
+              { q: "Which three-letter blend starts the word 'strong'?", opts: ["str", "st", "sr", "scr"], a: 0 },
+              { q: "How do you spell a piece of kite string?", opts: ["string", "sting", "sing", "spring"], a: 0 },
+              { q: "Which word starts with 'spl'?", opts: ["split", "spit", "slit", "sprit"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["spray", "spay", "sray", "stray"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Ending Consonant Blends (-nd, -nk, -nt, -st, -mp)",
+            videoUrl: "",
+            guide: [
+              "Consonant blends don't just happen at the beginning of words—they also come at the very end after the vowel! Common ending blends include -nd, -nk, -nt, -st, and -mp.",
+              "Listen closely to words like hand, pink, tent, fast, and jump.",
+              "The letters n and m can hide right before d, k, t, or p, so say the word slowly to make sure you write both ending consonants!"
+            ],
+            quiz: [
+              { q: "Which ending blend finishes the word 'hand'?", opts: ["nd", "nt", "nk", "mp"], a: 0 },
+              { q: "Choose the correct spelling for a camping tent:", opts: ["tent", "tet", "ten", "tend"], a: 0 },
+              { q: "Which word ends with the '-mp' blend?", opts: ["jump", "jup", "jum", "junk"], a: 0 },
+              { q: "Choose the correct spelling for the color pink:", opts: ["pink", "pik", "pin", "ping"], a: 0 },
+              { q: "Which ending blend finishes the word 'fast'?", opts: ["st", "sp", "sk", "nd"], a: 0 },
+              { q: "How do you spell beach sand?", opts: ["sand", "sad", "san", "sant"], a: 0 },
+              { q: "Which word ends with '-nk'?", opts: ["bank", "bak", "ban", "band"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["nest", "net", "nes", "next"], a: 0 }
+            ]
+          }
+        ]
+      },
+      {
+        topic: "4. Digraphs",
+        lessons: [
+          {
+            title: "Lesson 1: The Consonant Digraph sh",
+            videoUrl: "",
+            guide: [
+              "A consonant digraph is two letters that team up together to make one brand-new sound! Unlike a blend where you hear both letters, a digraph makes a single combined sound.",
+              "When s and h join together, they make the quiet /sh/ sound—like putting your finger to your lips and saying 'shhh!'",
+              "You can spell with sh at the beginning of words (ship, shop, shell) or at the end of words (fish, dish, wish, brush)."
+            ],
+            quiz: [
+              { q: "What is a consonant digraph?", opts: ["Two letters that team up to make one new sound", "Three vowels together", "A silent letter at the end", "Two words joined together"], a: 0 },
+              { q: "Choose the correct spelling for a big boat on the ocean:", opts: ["ship", "sip", "chip", "hip"], a: 0 },
+              { q: "Which word ends with the 'sh' digraph?", opts: ["fish", "fist", "fits", "fin"], a: 0 },
+              { q: "Choose the correct spelling for a seashell:", opts: ["shell", "sell", "chell", "tell"], a: 0 },
+              { q: "How do you spell a hairbrush?", opts: ["brush", "brus", "bruch", "bresh"], a: 0 },
+              { q: "Which word starts with the 'sh' sound?", opts: ["shop", "stop", "chop", "hop"], a: 0 },
+              { q: "Choose the correct spelling for making a birthday wish:", opts: ["wish", "wich", "wis", "whish"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["dish", "dis", "dich", "dash"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: The Consonant Digraphs ch and -tch",
+            videoUrl: "",
+            guide: [
+              "The letters c and h team up to make the /ch/ sound, like a train chugging 'choo-choo!' You see ch at the beginning of words like chin, chip, and chop, and at the end of words like lunch and rich.",
+              "At the end of a one-syllable word, how do you know whether to write -ch or -tch? Look at the vowel right before it!",
+              "Use -tch right after a single short vowel (as in catch, match, and witch), and use -ch after a consonant or vowel team (as in lunch and beach)."
+            ],
+            quiz: [
+              { q: "Which digraph starts the word 'chin'?", opts: ["ch", "sh", "th", "wh"], a: 0 },
+              { q: "Choose the correct spelling for catching a ball:", opts: ["catch", "cach", "catsh", "katch"], a: 0 },
+              { q: "Why does 'lunch' end with '-ch' instead of '-tch'?", opts: ["A consonant (n) comes right before /ch/", "It has a long vowel", "It starts with l", "It has two syllables"], a: 0 },
+              { q: "Choose the correct spelling for a potato chip:", opts: ["chip", "ship", "tip", "whip"], a: 0 },
+              { q: "Which word uses '-tch' after a short vowel?", opts: ["match", "mach", "matsh", "mash"], a: 0 },
+              { q: "How do you spell 'chop'?", opts: ["chop", "shop", "cop", "whop"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["rich", "ritch", "rish", "ric"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["witch", "wich", "wish", "witsh"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: The Consonant Digraph th (Voiced and Unvoiced)",
+            videoUrl: "",
+            guide: [
+              "The letters t and h join together to make the /th/ sound! Put the tip of your tongue gently between your teeth to feel how /th/ is made.",
+              "Sometimes th is soft and unvoiced, as in thin, thank, thick, bath, and path. Other times th is buzzy and voiced, as in this, that, and them.",
+              "Even though one is soft and one is buzzy, both sounds are spelled with the exact same digraph: th!"
+            ],
+            quiz: [
+              { q: "Which digraph starts the word 'thank'?", opts: ["th", "sh", "ch", "ph"], a: 0 },
+              { q: "Choose the correct spelling for taking a warm bath:", opts: ["bath", "baf", "bat", "bash"], a: 0 },
+              { q: "Which word starts with a buzzy 'th' sound?", opts: ["this", "thin", "thick", "thumb"], a: 0 },
+              { q: "Choose the correct spelling for a walking path:", opts: ["path", "paf", "pat", "pash"], a: 0 },
+              { q: "How do you spell the opposite of thick?", opts: ["thin", "tin", "fin", "shin"], a: 0 },
+              { q: "Which word is spelled with 'th'?", opts: ["that", "dat", "tat", "fat"], a: 0 },
+              { q: "Choose the correct spelling:", opts: ["thick", "tick", "fick", "shick"], a: 0 },
+              { q: "Select the correctly spelled word:", opts: ["them", "dem", "tem", "fem"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: The Consonant Digraphs wh and ph",
+            videoUrl: "",
+            guide: [
+              "Two more helpful consonant digraphs are wh and ph! The digraph wh appears at the beginning of words like when, where, what, white, and whale.",
+              "The digraph ph is special because p and h team up to make the /f/ sound—just like the letter f!",
+              "You can spot ph in words like phone, photo, and graph. Whenever you hear /f/ in a science or technology word, check if it uses ph."
+            ],
+            quiz: [
+              { q: "What sound does the digraph 'ph' make in 'phone'?", opts: ["/f/", "/p/", "/h/", "/th/"], a: 0 },
+              { q: "Choose the correct spelling for a giant ocean whale:", opts: ["whale", "wale", "fale", "phale"], a: 0 },
+              { q: "Which digraph starts the question words 'when', 'where', and 'what'?", opts: ["wh", "w", "ph", "th"], a: 0 },
+              { q: "Choose the correct spelling for a picture taken with a camera:", opts: ["photo", "foto", "poto", "whoto"], a: 0 },
+              { q: "How do you spell the color white?", opts: ["white", "wite", "whyte", "phite"], a: 0 },
+              { q: "Choose the correct spelling for a cell phone:", opts: ["phone", "fone", "pone", "whone"], a: 0 },
+              { q: "Which word is spelled with 'ph'?", opts: ["graph", "graf", "grap", "wharf"], a: 0 },
+              { q: "Select the correctly spelled question word:", opts: ["when", "wen", "phen", "then"], a: 0 }
+            ]
+          }
+        ]
+      },
+       {
+        topic: "5. High-frequency sight words",
+        lessons: [
+          {
+            title: "Lesson 1: Core Sight Words Set 1 (the, and, you, that, was)",
+            videoUrl: "",
+            guide: [
+              "High-frequency sight words are the glue words that appear in almost every single sentence you read and write! Knowing how to spell them fast makes writing effortless.",
+              "Some sight words follow regular phonics rules, like and and that. Others are 'heart words' with a tricky part to remember by heart—like the e in the, the ou in you, and the a in was.",
+              "Look closely at was: even though it sounds like /wuz/, it is spelled w-a-s."
+            ],
+            quiz: [
+              { q: "Choose the correct spelling for the word 'was':", opts: ["was", "wuz", "waz", "wos"], a: 0 },
+              { q: "Choose the correct spelling for the word 'you':", opts: ["you", "yoo", "yu", "yow"], a: 0 },
+              { q: "Which sight word is spelled t-h-e?", opts: ["the", "thuh", "tha", "thee"], a: 0 },
+              { q: "Choose the correct spelling for the word 'that':", opts: ["that", "thad", "tat", "thatt"], a: 0 },
+              { q: "How do you spell 'and'?", opts: ["and", "an", "end", "andd"], a: 0 },
+              { q: "Choose the correct spelling for the word 'are':", opts: ["are", "ar", "air", "arr"], a: 0 },
+              { q: "How do you spell 'with'?", opts: ["with", "wif", "wit", "whith"], a: 0 },
+              { q: "Select the correctly spelled sight word:", opts: ["for", "fer", "fur", "fore"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Core Sight Words Set 2 (they, have, from, one, what)",
+            videoUrl: "",
+            guide: [
+              "Let's master five more super-common sight words: they, have, from, one, and what! Each one has a special spelling detail to notice.",
+              "In they, the ey makes a long /a/ sound. In have, the silent e at the end keeps the word from ending in a bare v, while the a stays short!",
+              "Notice that from is spelled with an o (not u), and said uses ai in the middle."
+            ],
+            quiz: [
+              { q: "Choose the correct spelling for 'they':", opts: ["they", "thay", "thei", "the"], a: 0 },
+              { q: "Choose the correct spelling for 'have':", opts: ["have", "hav", "haive", "havv"], a: 0 },
+              { q: "How do you spell 'from'?", opts: ["from", "frum", "frome", "frm"], a: 0 },
+              { q: "Choose the correct spelling for 'said':", opts: ["said", "sed", "siad", "sayd"], a: 0 },
+              { q: "How do you spell the number 1 as a word?", opts: ["one", "wun", "won", "on"], a: 0 },
+              { q: "Choose the correct spelling for 'were':", opts: ["were", "wer", "werr", "wure"], a: 0 },
+              { q: "How do you spell 'your' (as in your book)?", opts: ["your", "yor", "yoor", "yore"], a: 0 },
+              { q: "Select the correctly spelled sight word:", opts: ["what", "wut", "wat", "whot"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Question Words (who, what, where, when, why, which)",
+            videoUrl: "",
+            guide: [
+              "Almost every question word in English begins with the two letters w-h! Remembering that wh starts all six main question words prevents missing the silent h.",
+              "Here is a great spelling secret: the word where has the word here hiding inside it (w + here = where), because both words talk about a place!",
+              "Also watch out for who (spelled w-h-o) and why (ending in y)."
+            ],
+            quiz: [
+              { q: "Which two letters begin all six main question words?", opts: ["wh", "w", "th", "h"], a: 0 },
+              { q: "Choose the correct spelling for asking about a place:", opts: ["where", "were", "wher", "wear"], a: 0 },
+              { q: "Choose the correct spelling for asking about a person:", opts: ["who", "hoo", "whoo", "wo"], a: 0 },
+              { q: "How do you spell the question word 'why'?", opts: ["why", "wy", "whigh", "whie"], a: 0 },
+              { q: "Choose the correct spelling for 'which' (as in which one?):", opts: ["which", "wich", "whitch", "wish"], a: 0 },
+              { q: "How do you spell 'when'?", opts: ["when", "wen", "whin", "then"], a: 0 },
+              { q: "Choose the correct spelling for 'what':", opts: ["what", "wat", "wut", "whot"], a: 0 },
+              { q: "Which word is hidden inside 'where' to help you spell it?", opts: ["here", "her", "he", "ere"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Number Words One to Ten",
+            videoUrl: "",
+            guide: [
+              "Being able to spell number words from one to ten is an essential everyday writing skill! Some follow simple phonics, like six, seven, and ten.",
+              "Other number words have special spellings to watch for: two has a silent w in the middle, three starts with thr and ends with ee, and four has ou.",
+              "Look at eight: it uses the four-letter pattern eigh to make the long /a/ sound!"
+            ],
+            quiz: [
+              { q: "Choose the correct spelling for the number 2:", opts: ["two", "to", "too", "tow"], a: 0 },
+              { q: "Choose the correct spelling for the number 8:", opts: ["eight", "ate", "eigt", "aight"], a: 0 },
+              { q: "How do you spell the number 4?", opts: ["four", "for", "foor", "fore"], a: 0 },
+              { q: "Choose the correct spelling for the number 3:", opts: ["three", "tree", "thre", "threa"], a: 0 },
+              { q: "How do you spell the number 5?", opts: ["five", "fiv", "fyve", "fivee"], a: 0 },
+              { q: "Choose the correct spelling for the number 7:", opts: ["seven", "sevin", "sevan", "sevven"], a: 0 },
+              { q: "How do you spell the number 1?", opts: ["one", "wun", "won", "on"], a: 0 },
+              { q: "Select the correctly spelled number word for 6:", opts: ["six", "siks", "sics", "sixx"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Color Words (red, blue, green, yellow, orange, purple)",
+            videoUrl: "",
+            guide: [
+              "Color words are fun to spell because they use several phonics patterns you already know! Short words like red and black use short vowels.",
+              "Words like blue (ue) and green (ee) use long vowel teams, while brown uses the ow sound.",
+              "For two-syllable color words, break them into chunks: yel-low (with double l and ow), pur-ple, and or-ange."
+            ],
+            quiz: [
+              { q: "Choose the correct spelling for the color of a banana:", opts: ["yellow", "yelow", "yello", "yelloe"], a: 0 },
+              { q: "Choose the correct spelling for the color of grapes:", opts: ["purple", "purpel", "perple", "purpl"], a: 0 },
+              { q: "How do you spell the color of an orange?", opts: ["orange", "oranje", "ornge", "oringe"], a: 0 },
+              { q: "Choose the correct spelling for the color of grass:", opts: ["green", "grean", "gren", "grene"], a: 0 },
+              { q: "How do you spell the color of the ocean?", opts: ["blue", "bloo", "blu", "bluw"], a: 0 },
+              { q: "Choose the correct spelling for the color of a stop sign:", opts: ["red", "redd", "read", "rad"], a: 0 },
+              { q: "How do you spell the color of chocolate?", opts: ["brown", "broun", "brone", "bron"], a: 0 },
+              { q: "Select the correctly spelled color word:", opts: ["black", "blak", "blac", "blakk"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Position and Direction Words (here, there, under, over, into)",
+            videoUrl: "",
+            guide: [
+              "Position and direction words tell where something is! Notice the spelling connection between here and there—both end with the exact same -ere pattern.",
+              "Two-syllable direction words can be broken into smaller parts: un-der, o-ver, and in-to (which joins in + to into one solid word).",
+              "Practicing these words helps make your sentences clear when describing where people and objects are."
+            ],
+            quiz: [
+              { q: "Choose the correct spelling for 'over there':", opts: ["there", "their", "ther", "thare"], a: 0 },
+              { q: "Choose the correct spelling for 'right here':", opts: ["here", "heer", "hear", "her"], a: 0 },
+              { q: "How do you spell 'under' (as in under the bed)?", opts: ["under", "undr", "undar", "undur"], a: 0 },
+              { q: "Choose the correct spelling for 'over':", opts: ["over", "ovr", "ovar", "ovur"], a: 0 },
+              { q: "How do you spell 'into' (joining in + to)?", opts: ["into", "intoo", "innto", "intoe"], a: 0 },
+              { q: "Choose the correct spelling for 'around':", opts: ["around", "arownd", "arund", "eround"], a: 0 },
+              { q: "How do you spell 'before'?", opts: ["before", "befor", "bfore", "befoar"], a: 0 },
+              { q: "Which ending do 'here', 'there', and 'where' all share?", opts: ["-ere", "-ear", "-air", "-are"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Action Sight Words (come, said, look, make, could, would)",
+            videoUrl: "",
+            guide: [
+              "Action sight words are verbs we use in almost every story! Look closely at the trio could, would, and should—all three rhyme and share the exact same -ould ending.",
+              "In could, would, and should, the letter l is completely silent! Remember the phrase 'O U Lucky Duck' for o-u-l-d.",
+              "Also notice that come has a silent e at the end even though the o makes a short /u/ sound."
+            ],
+            quiz: [
+              { q: "Choose the correct spelling for 'could':", opts: ["could", "cud", "cood", "coulde"], a: 0 },
+              { q: "Choose the correct spelling for 'would':", opts: ["would", "wud", "wood", "woulde"], a: 0 },
+              { q: "Which letter is silent in 'could', 'would', and 'should'?", opts: ["l", "d", "u", "o"], a: 0 },
+              { q: "Choose the correct spelling for 'come':", opts: ["come", "cum", "com", "comme"], a: 0 },
+              { q: "How do you spell 'look'?", opts: ["look", "luk", "louk", "loock"], a: 0 },
+              { q: "Choose the correct spelling for 'make':", opts: ["make", "mak", "maik", "makke"], a: 0 },
+              { q: "How do you spell 'should'?", opts: ["should", "shud", "shood", "shuld"], a: 0 },
+              { q: "Select the correctly spelled sight word:", opts: ["give", "giv", "gyve", "givv"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 8: Time and Sequence Words (first, next, then, again, always)",
+            videoUrl: "",
+            guide: [
+              "Time and sequence words help put events in order when you tell a story! Words like first, next, and then show what happens step by step.",
+              "Watch out for two tricky spellings in this group: always is spelled with only ONE l (a-l-w-a-y-s, never all-ways), and again ends with -ain.",
+              "Breaking today into to + day makes it super easy to spell every single time."
+            ],
+            quiz: [
+              { q: "Choose the correct spelling for 'always' (notice the single l):", opts: ["always", "allways", "alwayz", "alwaze"], a: 0 },
+              { q: "Choose the correct spelling for 'again':", opts: ["again", "agen", "agin", "agane"], a: 0 },
+              { q: "How do you spell 'first' (1st)?", opts: ["first", "ferst", "furst", "frist"], a: 0 },
+              { q: "Choose the correct spelling for 'next':", opts: ["next", "nekst", "nex", "nexte"], a: 0 },
+              { q: "How do you spell 'then' (as in first this, then that)?", opts: ["then", "than", "thn", "thenn"], a: 0 },
+              { q: "Choose the correct spelling for 'today':", opts: ["today", "tday", "todai", "tooday"], a: 0 },
+              { q: "How do you spell 'after'?", opts: ["after", "aftr", "aftar", "affter"], a: 0 },
+              { q: "Select the correctly spelled time word:", opts: ["now", "nou", "nowe", "no"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "6. Simple plural endings",
+        lessons: [
+          {
+            title: "Lesson 1: Adding -s to Make Plurals (cat -> cats)",
+            videoUrl: "",
+            guide: [
+              "A singular noun names just one person, place, or thing, while a plural noun names more than one! For most English nouns, making a plural is super simple: just add the letter -s to the end.",
+              "For example, one cat becomes two cats, one dog becomes three dogs, and one book becomes many books.",
+              "You do not change any of the letters in the base word—just attach -s right onto the end!"
+            ],
+            quiz: [
+              { q: "What does the word 'plural' mean?", opts: ["More than one", "Only one", "A describing word", "An action word"], a: 0 },
+              { q: "What is the plural of 'cat'?", opts: ["cats", "cates", "catz", "catss"], a: 0 },
+              { q: "Choose the correct plural spelling for more than one book:", opts: ["books", "bookes", "bookz", "boox"], a: 0 },
+              { q: "What is the plural of 'dog'?", opts: ["dogs", "doges", "dogz", "dogg"], a: 0 },
+              { q: "Choose the correct plural spelling for more than one tree:", opts: ["trees", "treees", "treis", "treez"], a: 0 },
+              { q: "What is the plural of 'star'?", opts: ["stars", "stares", "starz", "starrs"], a: 0 },
+              { q: "Choose the correct plural spelling for more than one cup:", opts: ["cups", "cupes", "cupz", "cupps"], a: 0 },
+              { q: "Select the correctly spelled plural noun:", opts: ["hats", "hates", "hatz", "hatss"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Adding -es After s, x, z, ch, and sh (box -> boxes)",
+            videoUrl: "",
+            guide: [
+              "Try saying 'boxs' or 'dishs' out loud—it is almost impossible to hear the extra s! Whenever a word ends in s, x, z, ch, or sh, you add -es instead of just -s.",
+              "Adding -es creates a brand-new syllable at the end of the word, turning box into boxes, bus into buses, dish into dishes, and bench into benches.",
+              "Check the last one or two letters of the base word: if you see s, x, z, ch, or sh, always add -es!"
+            ],
+            quiz: [
+              { q: "What is the plural of 'box'?", opts: ["boxes", "boxs", "boxxes", "boxis"], a: 0 },
+              { q: "Which ending letters tell you to add '-es' to make a plural?", opts: ["s, x, z, ch, sh", "b, d, g, p, t", "l, m, n, r", "a, e, i, o, u"], a: 0 },
+              { q: "What is the plural of 'dish'?", opts: ["dishes", "dishs", "dishis", "dishez"], a: 0 },
+              { q: "Choose the correct plural spelling for more than one bus:", opts: ["buses", "buss", "busis", "busez"], a: 0 },
+              { q: "What is the plural of 'lunch'?", opts: ["lunches", "lunchs", "lunchis", "lunshes"], a: 0 },
+              { q: "Choose the correct plural spelling for more than one fox:", opts: ["foxes", "foxs", "foxxes", "foxis"], a: 0 },
+              { q: "What is the plural of 'wish'?", opts: ["wishes", "wishs", "wishis", "wishez"], a: 0 },
+              { q: "Select the correctly spelled plural noun:", opts: ["benches", "benchs", "benchis", "benshes"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Changing y to i and Adding -es (baby -> babies)",
+            videoUrl: "",
+            guide: [
+              "When a singular noun ends with the letter y, look at the letter right before the y to decide how to make it plural!",
+              "If a consonant comes right before the y (as in baby, puppy, and city), change the y to an i and add -es—giving you babies, puppies, and cities.",
+              "However, if a vowel comes right before the y (as in boy or day), keep the y and just add -s (boys, days)."
+            ],
+            quiz: [
+              { q: "What is the plural of 'baby'?", opts: ["babies", "babys", "babyes", "babeis"], a: 0 },
+              { q: "How do you make a noun ending in consonant + y plural?", opts: ["Change y to i and add -es", "Just add -s", "Drop the y completely", "Add -ys"], a: 0 },
+              { q: "What is the plural of 'puppy'?", opts: ["puppies", "puppys", "puppyes", "puppeis"], a: 0 },
+              { q: "Choose the correct plural spelling for more than one city:", opts: ["cities", "citys", "cityes", "citeis"], a: 0 },
+              { q: "What is the plural of 'story'?", opts: ["stories", "storys", "storyes", "storeis"], a: 0 },
+              { q: "Choose the correct plural spelling for more than one penny:", opts: ["pennies", "pennys", "pennyes", "penneis"], a: 0 },
+              { q: "Why does 'boy' become 'boys' instead of 'boies'?", opts: ["A vowel (o) comes right before the y", "It has 3 letters", "It starts with b", "It is an exception"], a: 0 },
+              { q: "Select the correctly spelled plural noun:", opts: ["parties", "partys", "partyes", "parteis"], a: 0 }
+            ]
+          }
+        ]
+      }
+    ];
+        let activeUnit = 0;
+    let activeLesson = 0;
+    let selectedAnswers = {};
+    let totalGems = Number(localStorage.getItem("sai_gems")) || 0;
+    let completedQuizzes = JSON.parse(localStorage.getItem("sai_spelling_done") || "[]");
+
+    document.getElementById("nav-gems").textContent = totalGems;
+
+    function renderUnits() {
+      const grid = document.getElementById("units-grid");
+      grid.innerHTML = unitsData.map((u, idx) => `
+        <button class="unit-card ${idx === activeUnit ? "active" : ""}" onclick="selectUnit(${idx})">
+          <div class="unit-meta">Unit ${idx + 1} &bull; ${u.lessons.length} Lessons</div>
+          <div class="unit-title">${u.topic}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderSidebar() {
+      const unit = unitsData[activeUnit];
+      document.getElementById("sidebar-topic").textContent = unit.topic.toUpperCase();
+      const list = document.getElementById("lesson-list");
+      list.innerHTML = unit.lessons.map((l, idx) => `
+        <button class="lesson-btn ${idx === activeLesson ? "active" : ""}" onclick="selectLesson(${idx})">
+          ${l.title}
+        </button>
+      `).join("");
+    }
+
+    function renderLesson() {
+      const unit = unitsData[activeUnit];
+      const lesson = unit.lessons[activeLesson];
+
+      document.getElementById("unit-pill").textContent = unit.topic;
+      document.getElementById("lesson-heading").textContent = lesson.title;
+
+      const videoBox = document.getElementById("video-box");
+      if (lesson.videoUrl) {
+        videoBox.innerHTML = `<iframe src="${lesson.videoUrl}" allowfullscreen></iframe>`;
+      } else {
+        videoBox.innerHTML = `
+          <div class="video-header-row">
+            <div class="video-avatar">S</div>
+            <div>
+              <div class="video-title">Basic Spelling Video Lecture</div>
+              <div class="video-author">CyberSai24</div>
+            </div>
+          </div>
+          <div class="yt-play-center">
+            <div class="yt-play-btn"><div class="yt-triangle"></div></div>
+          </div>
+        `;
+      }
+
+      document.getElementById("guide-content").innerHTML = lesson.guide
+        .map(p => `<p>${p}</p>`)
+        .join("");
+
+      selectedAnswers = {};
+      document.getElementById("score-msg").textContent = "";
+      renderQuiz(false);
+    }
+
+    function renderQuiz(submitted) {
+      const lesson = unitsData[activeUnit].lessons[activeLesson];
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = lesson.quiz.map((item, qIdx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = "opt-btn";
+          if (!submitted && selectedAnswers[qIdx] === oIdx) {
+            cls += " selected";
+          } else if (submitted) {
+            if (oIdx === item.a) cls += " correct";
+            else if (selectedAnswers[qIdx] === oIdx) cls += " wrong";
+          }
+          return `<button class="${cls}" onclick="pickOption(${qIdx}, ${oIdx}, ${submitted})">${opt}</button>`;
+        }).join("");
+
+        return `
+          <div class="q-card">
+            <div class="q-title">${qIdx + 1}. ${item.q}</div>
+            <div class="opt-list">${optsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pickOption(qIdx, oIdx, submitted) {
+      if (submitted) return;
+      selectedAnswers[qIdx] = oIdx;
+      renderQuiz(false);
+    }
+
+    function submitQuiz() {
+      const lesson = unitsData[activeUnit].lessons[activeLesson];
+      let right = 0;
+      lesson.quiz.forEach((item, idx) => {
+        if (selectedAnswers[idx] === item.a) right++;
+      });
+
+      const gems = right * 7;
+      const quizId = `${activeUnit}-${activeLesson}`;
+      if (!completedQuizzes.includes(quizId)) {
+        totalGems += gems;
+        completedQuizzes.push(quizId);
+        localStorage.setItem("sai_gems", totalGems);
+        localStorage.setItem("sai_spelling_done", JSON.stringify(completedQuizzes));
+        document.getElementById("nav-gems").textContent = totalGems;
+      }
+
+      document.getElementById("score-msg").textContent =
+        `You got ${right} / ${lesson.quiz.length} right (+${gems} Gems)!`;
+      renderQuiz(true);
+    }
+
+    function selectUnit(idx) {
+      activeUnit = idx;
+      activeLesson = 0;
+      renderUnits();
+      renderSidebar();
+      renderLesson();
+    }
+
+    function selectLesson(idx) {
+      activeLesson = idx;
+      renderSidebar();
+      renderLesson();
+    }
+
+    renderUnits();
+    renderSidebar();
+    renderLesson();
+  </script>
+</body>
+</html>
