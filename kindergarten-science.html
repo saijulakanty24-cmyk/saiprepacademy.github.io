@@ -783,8 +783,31 @@
       }
     ];
 
-    let currentTopicIdx = 0;
+let currentTopicIdx = 0;
     let currentLessonIdx = 0;
+    const shuffledOptionsMap = {};
+    const selectedChoices = {};
+    const submittedLessons = {};
+
+    function getShuffledQuizItem(qKey, item) {
+      if (!shuffledOptionsMap[qKey]) {
+        const paired = item.opts.map((text, idx) => ({
+          text: text,
+          isCorrect: idx === item.a
+        }));
+        for (let i = paired.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = paired[i];
+          paired[i] = paired[j];
+          paired[j] = temp;
+        }
+        shuffledOptionsMap[qKey] = {
+          opts: paired.map(p => p.text),
+          a: paired.findIndex(p => p.isCorrect)
+        };
+      }
+      return shuffledOptionsMap[qKey];
+    }
 
     function renderTopicTabs() {
       const container = document.getElementById("topicTabs");
@@ -827,6 +850,8 @@
       const unit = CURRICULUM[currentTopicIdx];
       const lesson = unit.lessons[currentLessonIdx];
       const viewer = document.getElementById("lessonViewer");
+      const lessonKey = currentTopicIdx + "-" + currentLessonIdx;
+      const isSubmitted = !!submittedLessons[lessonKey];
 
       const videoHTML = lesson.videoUrl
         ? '<iframe src="' + lesson.videoUrl + '" allowfullscreen></iframe>'
@@ -836,34 +861,67 @@
 
       const guideHTML = lesson.guide.map(p => "<p>" + p + "</p>").join("");
 
-      const quizHTML = lesson.quiz.map((item, qIdx) => {
-        const qKey = currentTopicIdx + "-" + currentLessonIdx + "-" + qIdx;
-        const savedChoice = answeredQuestions[qKey];
+      let correctCount = 0;
+      const quizHTML = lesson.quiz.map((rawItem, qIdx) => {
+        const qKey = lessonKey + "-" + qIdx;
+        const item = getShuffledQuizItem(qKey, rawItem);
+        const chosen = selectedChoices[qKey];
+        if (isSubmitted && chosen === item.a) correctCount++;
+
         const optsHTML = item.opts.map((optText, oIdx) => {
           let cls = "option-btn";
-          let disabled = "";
-          if (savedChoice !== undefined) {
-            disabled = "disabled";
+          let styleExtra = "";
+          let disabled = isSubmitted ? "disabled" : "";
+
+          if (!isSubmitted && chosen === oIdx) {
+            styleExtra = ' style="background-color:#1e3a8a;border-color:#3b82f6;color:#ffffff;"';
+          } else if (isSubmitted) {
             if (oIdx === item.a) cls += " correct";
-            else if (oIdx === savedChoice) cls += " wrong";
+            else if (oIdx === chosen) cls += " wrong";
           }
-          return '<button class="' + cls + '" ' + disabled + ' onclick="handleAnswer(' + qIdx + ', ' + oIdx + ')">' + optText + '</button>';
+
+          return '<button class="' + cls + '"' + styleExtra + ' ' + disabled + ' onclick="selectAnswer(' + qIdx + ', ' + oIdx + ')">' + optText + '</button>';
         }).join("");
 
         let feedbackHTML = "";
-        if (savedChoice !== undefined) {
-          feedbackHTML = savedChoice === item.a
-            ? '<div class="q-feedback" style="color:#34d399;">&#9989; Correct! +7 Gems earned!</div>'
-            : '<div class="q-feedback" style="color:#f87171;">&#10060; Not quite — the correct answer is highlighted in green.</div>';
+        if (isSubmitted) {
+          feedbackHTML = chosen === item.a
+            ? '<div class="q-feedback" style="color:#34d399;">&#9989; Correct! +7 Gems</div>'
+            : '<div class="q-feedback" style="color:#f87171;">&#10060; Incorrect — the correct answer is highlighted in green.</div>';
         }
 
         return '<div class="question-card">' +
-          '<p>' + (qIdx + 1) + '. ' + item.q + '</p>' +
+          '<p>' + (qIdx + 1) + '. ' + rawItem.q + '</p>' +
           '<div class="options-list">' + optsHTML + '</div>' +
           feedbackHTML +
           '</div>';
       }).join("");
-       viewer.innerHTML =
+
+      const isLastLessonInUnit = currentLessonIdx === unit.lessons.length - 1;
+      const isLastUnit = currentTopicIdx === CURRICULUM.length - 1;
+      const nextBtnLabel = isLastLessonInUnit && isLastUnit
+        ? "Course Complete! Back to Unit 1 &rarr;"
+        : isLastLessonInUnit
+          ? "Next Unit: " + CURRICULUM[currentTopicIdx + 1].topic + " &rarr;"
+          : "Next Lesson &rarr;";
+
+      const actionBarHTML = !isSubmitted
+        ? '<div style="margin-top:24px;display:flex;justify-content:flex-end;">' +
+            '<button onclick="submitQuiz()" style="background:#10b981;color:#ffffff;border:none;border-radius:10px;padding:14px 28px;font-size:1rem;font-weight:700;cursor:pointer;">' +
+              'Submit Quiz' +
+            '</button>' +
+          '</div>'
+        : '<div style="margin-top:24px;padding:18px;background:#141414;border:1px solid #2a2a2a;border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">' +
+            '<div>' +
+              '<strong style="font-size:1.05rem;">Score: ' + correctCount + ' / ' + lesson.quiz.length + '</strong>' +
+              '<span style="color:#60a5fa;margin-left:12px;font-weight:700;">+' + (correctCount * 7) + ' Gems Earned!</span>' +
+            '</div>' +
+            '<button onclick="goToNextLesson()" style="background:#2563eb;color:#ffffff;border:none;border-radius:10px;padding:12px 22px;font-size:0.98rem;font-weight:700;cursor:pointer;">' +
+              nextBtnLabel +
+            '</button>' +
+          '</div>';
+
+      viewer.innerHTML =
         '<span class="lesson-badge">' + unit.topic + '</span>' +
         '<h2>' + lesson.title + '</h2>' +
         '<div class="video-box">' + videoHTML + '</div>' +
@@ -874,21 +932,76 @@
             '<span class="gem-reward-tag">&#128142; +7 Gems per correct answer</span>' +
           '</div>' +
           quizHTML +
+          actionBarHTML +
         '</div>';
     }
 
-    function handleAnswer(qIdx, chosenIdx) {
-      const qKey = currentTopicIdx + "-" + currentLessonIdx + "-" + qIdx;
-      if (answeredQuestions[qKey] !== undefined) return;
-      answeredQuestions[qKey] = chosenIdx;
-      const correctIdx = CURRICULUM[currentTopicIdx].lessons[currentLessonIdx].quiz[qIdx].a;
-      if (chosenIdx === correctIdx) {
-        totalGems += 7;
-        localStorage.setItem("saiPrepGems", totalGems);
-        document.getElementById("gemTotal").textContent = totalGems;
-      }
+    function selectAnswer(qIdx, chosenIdx) {
+      const lessonKey = currentTopicIdx + "-" + currentLessonIdx;
+      if (submittedLessons[lessonKey]) return;
+      selectedChoices[lessonKey + "-" + qIdx] = chosenIdx;
       renderLessonContent();
     }
+
+    function submitQuiz() {
+      const lesson = CURRICULUM[currentTopicIdx].lessons[currentLessonIdx];
+      const lessonKey = currentTopicIdx + "-" + currentLessonIdx;
+      if (submittedLessons[lessonKey]) return;
+
+      for (let i = 0; i < lesson.quiz.length; i++) {
+        if (selectedChoices[lessonKey + "-" + i] === undefined) {
+          alert("Please answer all " + lesson.quiz.length + " questions before submitting!");
+          return;
+        }
+      }
+
+      submittedLessons[lessonKey] = true;
+      let earned = 0;
+      lesson.quiz.forEach((rawItem, qIdx) => {
+        const qKey = lessonKey + "-" + qIdx;
+        const item = getShuffledQuizItem(qKey, rawItem);
+        if (selectedChoices[qKey] === item.a) earned += 7;
+      });
+
+      totalGems += earned;
+      syncGems(totalGems);
+      renderLessonContent();
+    }
+
+    function goToNextLesson() {
+      const unit = CURRICULUM[currentTopicIdx];
+      if (currentLessonIdx < unit.lessons.length - 1) {
+        currentLessonIdx++;
+      } else if (currentTopicIdx < CURRICULUM.length - 1) {
+        currentTopicIdx++;
+        currentLessonIdx = 0;
+      } else {
+        currentTopicIdx = 0;
+        currentLessonIdx = 0;
+      }
+      renderTopicTabs();
+      renderLessonList();
+      renderLessonContent();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function syncGems(amount) {
+      localStorage.setItem("saiPrepGems", amount);
+      localStorage.setItem("gems", amount);
+      localStorage.setItem("userGems", amount);
+      localStorage.setItem("totalGems", amount);
+      document.getElementById("gemTotal").textContent = amount;
+    }
+
+    totalGems = parseInt(
+      localStorage.getItem("gems") ||
+      localStorage.getItem("userGems") ||
+      localStorage.getItem("totalGems") ||
+      localStorage.getItem("saiPrepGems") ||
+      "0",
+      10
+    );
+    syncGems(totalGems);
 
     renderTopicTabs();
     renderLessonList();
