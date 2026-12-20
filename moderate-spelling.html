@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Moderate Spelling - SAI Education</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #181818; color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 0 24px 80px; line-height: 1.6; }
+    .navbar { max-width: 1180px; margin: 0 auto 24px; padding: 16px 0; border-bottom: 1px solid #2e2e2e; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .nav-brand { font-size: 1.25rem; font-weight: 800; color: #ffffff; text-decoration: none; letter-spacing: -0.02em; }
+    .nav-brand span { color: #3b82f6; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { color: #a1a1aa; text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: color 0.15s ease; }
+    .nav-links a:hover { color: #ffffff; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 8px; }
+    header p { color: #a1a1aa; font-size: 0.95rem; }
+    .units-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; }
+    @media (max-width: 900px) { .units-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .units-grid { grid-template-columns: 1fr; } }
+    .unit-card { background-color: #212121; border: 1.5px solid #303030; border-radius: 10px; padding: 16px 20px; text-align: left; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .unit-card:hover { border-color: #52525b; }
+    .unit-card.active { border-color: #3b82f6; background-color: #23272f; }
+    .unit-meta { font-size: 0.78rem; font-weight: 600; color: #60a5fa; margin-bottom: 4px; }
+    .unit-title { font-size: 1rem; font-weight: 700; color: #ffffff; }
+    .workspace { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 850px) { .workspace { grid-template-columns: 1fr; } }
+    .sidebar { background-color: #212121; border: 1px solid #303030; border-radius: 10px; padding: 18px 14px; }
+    .sidebar-header { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #a1a1aa; margin-bottom: 12px; padding-left: 8px; }
+    .lesson-list { display: flex; flex-direction: column; gap: 6px; }
+    .lesson-btn { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 10px 12px; color: #d4d4d8; font-size: 0.86rem; text-align: left; cursor: pointer; line-height: 1.4; }
+    .lesson-btn:hover { background-color: #2a2a2a; }
+      .lesson-pane { background-color: #212121; border: 1px solid #303030; border-radius: 10px; padding: 26px 30px; }
+    .unit-pill { display: inline-block; background-color: #232d3f; color: #60a5fa; font-size: 0.76rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .lesson-heading { font-size: 1.65rem; font-weight: 800; color: #ffffff; margin-bottom: 18px; }
+    .video-box { width: 100%; aspect-ratio: 16 / 9; background-color: #111111; border: 1px solid #303030; border-radius: 8px; margin-bottom: 28px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
+    .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .video-header-row { display: flex; align-items: center; gap: 10px; z-index: 2; }
+    .video-avatar { width: 34px; height: 34px; border-radius: 50%; background-color: #27272a; border: 1px solid #3f3f46; display: flex; align-items: center; justify-content: center; color: #ef4444; font-weight: 800; font-size: 0.9rem; }
+    .video-title { font-size: 0.95rem; font-weight: 600; color: #ffffff; }
+    .video-author { font-size: 0.75rem; color: #a1a1aa; }
+    .yt-play-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .yt-play-btn { width: 64px; height: 44px; background-color: #ff0000; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .yt-triangle { width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 16px solid #ffffff; margin-left: 3px; }
+    .guide-section { margin-bottom: 32px; padding-bottom: 26px; border-bottom: 1px solid #303030; }
+    .guide-section h3 { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin-bottom: 14px; }
+    .guide-section p { color: #d4d4d8; font-size: 0.95rem; margin-bottom: 14px; }
+    .guide-section p:last-child { margin-bottom: 0; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .quiz-top h3 { font-size: 1.2rem; font-weight: 700; color: #ffffff; }
+    .gems-pill { display: inline-flex; align-items: center; gap: 6px; background-color: #1e293b; border: 1px solid #3b82f6; color: #93c5fd; font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+    .q-card { background-color: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+    .q-title { font-size: 0.96rem; font-weight: 700; color: #ffffff; margin-bottom: 14px; }
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn { background-color: #262626; border: 1px solid #363636; border-radius: 8px; padding: 12px 16px; color: #e4e4e7; font-size: 0.92rem; text-align: left; cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; }
+    .opt-btn:hover { background-color: #2f2f2f; }
+    .opt-btn.selected { background-color: #232d3f; border-color: #3b82f6; color: #ffffff; font-weight: 600; }
+    .opt-btn.correct { background-color: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; font-weight: 600; }
+    .opt-btn.wrong { background-color: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5; }
+    .quiz-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; gap: 12px; }
+    .score-msg { font-size: 0.95rem; font-weight: 600; color: #60a5fa; }
+    .submit-btn { background-color: #10b981; color: #ffffff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-left: auto; }
+    .submit-btn:hover { background-color: #059669; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand"><span>SAI</span> Education</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="course.html">Courses</a>
+      <a href="spelling.html">&larr; Back to Spelling</a>
+      <span class="gems-pill">&#128142; <span id="nav-gems">0</span> Gems</span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Moderate Spelling</h1>
+      <p>Choose a unit below, watch the video lesson, read the detailed study guide, and earn 7 gems for every quiz question you answer right.</p>
+    </header>
+
+    <div class="units-grid" id="units-grid"></div>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-header" id="sidebar-topic">1. MULTISYLLABLE WORDS</div>
+        <div class="lesson-list" id="lesson-list"></div>
+      </aside>
+
+      <main class="lesson-pane">
+        <div class="unit-pill" id="unit-pill">1. Multisyllable Words</div>
+        <h2 class="lesson-heading" id="lesson-heading">Lesson 1: Breaking Longer Words into Syllables</h2>
+        <div class="video-box" id="video-box"></div>
+        <div class="guide-section">
+          <h3>Detailed Lesson Overview</h3>
+          <div id="guide-content"></div>
+        </div>
+        <div>
+          <div class="quiz-top">
+            <h3>Practice Quiz (8 Questions)</h3>
+            <div class="gems-pill">&#128142; +7 Gems per correct answer</div>
+          </div>
+          <div id="quiz-container"></div>
+          <div class="quiz-bottom">
+            <div class="score-msg" id="score-msg"></div>
+            <button class="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+   <script>
+    const unitsData = [
+      {
+        topic: "1. Multisyllable Words",
+        lessons: [
+          {
+            title: "Lesson 1: Breaking Longer Words into Syllables",
+            videoUrl: "",
+            guide: [
+              "Longer words become much easier to spell when you break them into smaller beats called syllables! Every syllable must contain at least one spoken vowel sound.",
+              "You can find the number of syllables in any word by clapping each beat or placing your hand under your chin and counting how many times your jaw drops.",
+              "Spelling one syllable at a time—like 'fan-tas-tic' or 'im-por-tant'—prevents you from skipping letters in the middle of big words."
+            ],
+            quiz: [
+              { q: "What must every spoken syllable contain?", opts: ["At least one vowel sound", "At least three consonants", "A silent letter", "A capital letter"], a: 0 },
+              { q: "How many syllables are in the word 'fantastic'?", opts: ["3 (fan-tas-tic)", "2 (fan-tastic)", "4 (fan-ta-st-ic)", "1 (fantastic)"], a: 0 },
+              { q: "Which spelling of 'important' is correct?", opts: ["important", "importent", "inportant", "improtant"], a: 0 },
+              { q: "How many syllables are in 'remember'?", opts: ["3 (re-mem-ber)", "2 (remem-ber)", "4 (re-mem-b-er)", "1 (remember)"], a: 0 },
+              { q: "Which spelling of 'together' is correct?", opts: ["together", "togeather", "togethor", "togther"], a: 0 },
+              { q: "Why does breaking a long word into syllables help you spell it?", opts: ["You can spell small, manageable chunks one beat at a time", "It changes the word's meaning", "It removes all vowels", "It turns nouns into verbs"], a: 0 },
+              { q: "Which spelling of 'tomorrow' is correct?", opts: ["tomorrow", "tommorow", "tomorow", "tommorrow"], a: 0 },
+              { q: "How many syllables are in the word 'celebrate'?", opts: ["3 (cel-e-brate)", "2 (cel-ebrate)", "4 (ce-le-br-ate)", "5 (c-e-l-e-brate)"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: VCCV Syllable Division (Rabbit Rule)",
+            videoUrl: "",
+            guide: [
+              "When a two-syllable word has two consonants sitting between two vowels (a VCCV pattern), you almost always split the word right between the two consonants!",
+              "Think of the word 'rab-bit': the two 'b's sit between the vowels 'a' and 'i,' so the split happens between them (rab / bit). Because the first syllable ends in a consonant, the first vowel stays short!",
+              "This same VCCV split works for words with different middle consonants too, such as 'bas-ket,' 'nap-kin,' 'den-tist,' and 'num-ber.'"
+            ],
+            quiz: [
+              { q: "Where do you usually divide a VCCV word like 'rabbit' or 'basket'?", opts: ["Between the two middle consonants (rab-bit, bas-ket)", "Before the first vowel", "After the last letter", "Between two vowels"], a: 0 },
+              { q: "How is 'napkin' properly divided into syllables?", opts: ["nap-kin", "na-pkin", "napk-in", "n-apkin"], a: 0 },
+              { q: "Which spelling of 'dentist' is correct?", opts: ["dentist", "dentest", "dintist", "dentisst"], a: 0 },
+              { q: "How is 'contest' properly divided into syllables?", opts: ["con-test", "co-ntest", "cont-est", "conte-st"], a: 0 },
+              { q: "Why is the first vowel short in 'pic-nic' and 'cac-tus'?", opts: ["Because the first syllable is closed by a consonant", "Because there is a silent e", "Because of a vowel team", "Because it is at the end"], a: 0 },
+              { q: "Which spelling of 'traffic' is correct?", opts: ["traffic", "trafic", "traffick", "traffec"], a: 0 },
+              { q: "How is 'magnet' divided into syllables?", opts: ["mag-net", "ma-gnet", "magn-et", "magne-t"], a: 0 },
+              { q: "Which spelling of 'problem' is correct?", opts: ["problem", "problum", "problim", "probelm"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: VCV Syllable Division (Open vs. Closed First Syllables)",
+            videoUrl: "",
+            guide: [
+              "When a single consonant sits between two vowels (a VCV pattern), you have two ways to split the word! Most of the time (about 75%), you divide BEFORE the consonant (V / CV), making the first syllable open with a long vowel sound.",
+              "Look at 'ti-ger,' 'pa-per,' 'mu-sic,' and 'ro-bot': splitting before the single consonant keeps the first vowel long.",
+              "If the long vowel does not sound like a real word, divide AFTER the consonant (VC / V) so the first vowel stays short, as in 'cam-el,' 'riv-er,' 'lem-on,' and 'wag-on.'"
+            ],
+            quiz: [
+              { q: "Where do you divide a V/CV word like 'tiger' or 'paper'?", opts: ["Before the single middle consonant (ti-ger, pa-per)", "After the single consonant", "After the second vowel", "Before the first letter"], a: 0 },
+              { q: "What vowel sound does an open first syllable (like 'mu-' in 'mu-sic') usually make?", opts: ["A long vowel sound", "A short vowel sound", "A silent vowel", "An r-controlled sound"], a: 0 },
+              { q: "How is 'camel' divided so the first vowel stays short?", opts: ["cam-el (VC/V)", "ca-mel (V/CV)", "came-l", "c-amel"], a: 0 },
+              { q: "Which spelling of 'planet' is correct?", opts: ["planet", "plannet", "planit", "planett"], a: 0 },
+              { q: "How is 'robot' divided into syllables?", opts: ["ro-bot", "rob-ot", "robo-t", "r-obot"], a: 0 },
+              { q: "Which spelling of 'lemon' is correct?", opts: ["lemon", "lemmon", "lemen", "lemin"], a: 0 },
+              { q: "How is 'silent' divided into syllables?", opts: ["si-lent", "sil-ent", "sile-nt", "s-ilent"], a: 0 },
+              { q: "Which spelling of 'river' is correct?", opts: ["river", "rivver", "rivor", "rivar"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 4: Consonant + le Syllables (-ble, -dle, -ple, -tle)",
+            videoUrl: "",
+            guide: [
+              "When a multisyllable word ends with a consonant followed by '-le,' those last three letters always stick together to form the final syllable! Remember the rule: 'Count back three from the end!'",
+              "For example, in 'ta-ble,' you count back three letters (-ble) and split right before them. The first syllable 'ta-' is open, so the 'a' is long.",
+              "In 'ap-ple' or 'lit-tle,' counting back three leaves a closed first syllable ('ap-' or 'lit-'), keeping the first vowel short!"
+            ],
+            quiz: [
+              { q: "How do you divide a word ending in Consonant + le, such as 'table' or 'purple'?", opts: ["Count back three letters from the end (ta-ble, pur-ple)", "Split right before the 'e'", "Keep the whole word as one syllable", "Split after the 'l'"], a: 0 },
+              { q: "How is 'candle' divided into syllables?", opts: ["can-dle", "cand-le", "ca-ndle", "candl-e"], a: 0 },
+              { q: "Which spelling of 'purple' is correct?", opts: ["purple", "purpel", "perple", "purpl"], a: 0 },
+              { q: "Why does 'apple' have two 'p's while 'maple' has only one 'p'?", opts: ["'ap-' needs a closed syllable for short 'a', while 'ma-' is open for long 'a'", "Apples are bigger than maples", "It is completely random", "'maple' has a silent k"], a: 0 },
+              { q: "Which spelling of 'turtle' is correct?", opts: ["turtle", "turtel", "tertle", "turtal"], a: 0 },
+              { q: "How is 'jungle' divided into syllables?", opts: ["jun-gle", "jung-le", "ju-ngle", "jungl-e"], a: 0 },
+              { q: "Which spelling of 'simple' is correct?", opts: ["simple", "simpel", "symple", "simpal"], a: 0 },
+              { q: "Which letter must always appear at the end of a Consonant + le syllable?", opts: ["Silent e (because every syllable needs a written vowel)", "Silent k", "Double l", "Letter y"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Unstressed Schwa Vowels in Multisyllable Words",
+            videoUrl: "",
+            guide: [
+              "In many multisyllable words, one syllable is unstressed and its vowel makes a soft, lazy 'uh' sound called the schwa (/ə/). Because 'a,' 'e,' 'i,' 'o,' and 'u' can all sound like 'uh,' schwa vowels are the #1 cause of spelling mix-ups!",
+              "For example, in 'a-bout,' 'ba-na-na,' 'fam-i-ly,' and 'cam-er-a,' the unstressed vowel sounds like 'uh' even though it is spelled with a specific vowel.",
+              "A smart spelling trick is to over-pronounce the word in your head ('cam-ER-a,' 'choc-O-late,' 'sep-A-rate') so you remember which vowel belongs in the unstressed spot!"
+            ],
+            quiz: [
+              { q: "What is the 'schwa' sound in multisyllable words?", opts: ["A soft, unstressed 'uh' vowel sound", "A loud, stressed long vowel", "A silent consonant at the start", "Two vowels blended together"], a: 0 },
+              { q: "Which spelling of 'banana' is correct?", opts: ["banana", "bannana", "bananna", "banena"], a: 0 },
+              { q: "Which spelling of 'camera' is correct?", opts: ["camera", "camra", "camara", "camira"], a: 0 },
+              { q: "Which spelling of 'family' is correct?", opts: ["family", "famly", "famely", "fammily"], a: 0 },
+              { q: "Which spelling of 'animal' is correct?", opts: ["animal", "animel", "animul", "anamal"], a: 0 },
+              { q: "What is a helpful memory trick for spelling unstressed schwa vowels?", opts: ["Pronounce the hidden vowel clearly in your head (like 'sep-A-rate')", "Replace every unstressed vowel with 'u'", "Leave out the middle vowel", "Double the consonant after it"], a: 0 },
+              { q: "Which spelling of 'separate' is correct?", opts: ["separate", "seperate", "seprate", "separat"], a: 0 },
+              { q: "Which spelling of 'chocolate' is correct?", opts: ["chocolate", "choclate", "chocolat", "chocalate"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: R-Controlled Syllables in Longer Words (-ar, -er, -ir, -or, -ur)",
+            videoUrl: "",
+            guide: [
+              "When a vowel is followed by the letter 'r' in a syllable, the 'r' changes the vowel's sound! In multisyllable words, '-er,' '-ir,' and '-ur' often sound identical at the end or middle of a word.",
+              "At the end of words that name people or jobs, '-er' is the most common spelling ('teach-er,' 'bak-er,' 'farm-er'), while '-or' is used in many Latin-based words ('doc-tor,' 'ac-tor,' 'vis-i-tor,' 'au-thor').",
+              "Words ending in '-ar' like 'dol-lar,' 'sug-ar,' and 'cal-en-dar' also sound like '-er,' so grouping them together helps you lock in their exact endings."
+            ],
+            quiz: [
+              { q: "Which spelling of 'doctor' is correct?", opts: ["doctor", "docter", "doctar", "doctur"], a: 0 },
+              { q: "Which spelling of 'calendar' is correct?", opts: ["calendar", "calender", "calandar", "calinder"], a: 0 },
+              { q: "Which spelling of 'visitor' is correct?", opts: ["visitor", "visiter", "visitar", "visator"], a: 0 },
+              { q: "Which spelling of 'dollar' is correct?", opts: ["dollar", "doller", "dolar", "dollor"], a: 0 },
+              { q: "Which spelling of 'surprise' is correct?", opts: ["surprise", "suprise", "serprise", "surprize"], a: 0 },
+              { q: "Which spelling of 'library' is correct?", opts: ["library", "libary", "librery", "liberry"], a: 0 },
+              { q: "Which spelling of 'February' is correct?", opts: ["February", "Febuary", "Febrary", "Februery"], a: 0 },
+              { q: "Which spelling of 'history' is correct?", opts: ["history", "histery", "histry", "histary"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Compound Words and Multi-Part Words",
+            videoUrl: "",
+            guide: [
+              "Compound words are multisyllable words formed by joining two complete smaller words together—without dropping any letters! Even if joining them puts two identical letters side by side, keep both letters.",
+              "For example, 'book' + 'keeper' = 'bookkeeper,' 'room' + 'mate' = 'roommate,' and 'ear' + 'ring' = 'earring.'",
+              "Always check both base words separately ('every' + 'body' = 'everybody,' 'some' + 'times' = 'sometimes') to make sure neither part lost a letter."
+            ],
+            quiz: [
+              { q: "What happens to the letters when two words join to form a closed compound word?", opts: ["All letters from both base words are kept", "One letter is always deleted", "A hyphen is always required", "The first vowel is dropped"], a: 0 },
+              { q: "Which spelling of 'roommate' is correct?", opts: ["roommate", "roomate", "rommate", "roomatte"], a: 0 },
+              { q: "Which spelling of 'everybody' is correct?", opts: ["everybody", "evrybody", "everybdy", "everbody"], a: 0 },
+              { q: "Which spelling of 'earring' is correct?", opts: ["earring", "earing", "earin", "eerring"], a: 0 },
+              { q: "Which spelling of 'afternoon' is correct?", opts: ["afternoon", "afternon", "afternoone", "aftrenoon"], a: 0 },
+              { q: "Which spelling of 'basketball' is correct?", opts: ["basketball", "basketbal", "baskitball", "bascketball"], a: 0 },
+              { q: "Which spelling of 'everything' is correct?", opts: ["everything", "evrything", "everthing", "everythin"], a: 0 },
+              { q: "Which spelling of 'bookkeeper' is correct?", opts: ["bookkeeper", "bookeeper", "bokkeeper", "bookkepper"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 8: Three- and Four-Syllable Everyday Words",
+            videoUrl: "",
+            guide: [
+              "Longer three- and four-syllable words look intimidating only until you spot their familiar prefixes, roots, and suffixes!",
+              "Break words into clear syllable chunks: 'dis-cov-er-y,' 'en-vi-ron-ment,' 'in-ter-est-ing,' and 'tem-per-a-ture.'",
+              "Notice silent or lightly pronounced syllables—like the 'e' in 'in-ter-est-ing' and 'dif-fer-ent,' or the 'n' in 'en-vi-ron-ment'—so every syllable is accounted for."
+            ],
+            quiz: [
+              { q: "Which spelling of 'different' is correct?", opts: ["different", "diffrent", "differant", "diferent"], a: 0 },
+              { q: "Which spelling of 'interesting' is correct?", opts: ["interesting", "intresting", "interestin", "intersting"], a: 0 },
+              { q: "Which spelling of 'environment' is correct?", opts: ["environment", "enviroment", "enviornment", "envirament"], a: 0 },
+              { q: "Which spelling of 'temperature' is correct?", opts: ["temperature", "temprature", "temperture", "tempereture"], a: 0 },
+              { q: "Which spelling of 'favorite' is correct?", opts: ["favorite", "favrite", "favarite", "favorit"], a: 0 },
+              { q: "Which spelling of 'remember' is correct?", opts: ["remember", "rember", "remembor", "rimember"], a: 0 },
+              { q: "Which spelling of 'vegetable' is correct?", opts: ["vegetable", "vegtable", "vegetabel", "vegatable"], a: 0 },
+              { q: "Which spelling of 'probably' is correct?", opts: ["probably", "probly", "probabaly", "probaly"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "2. Silent Letters",
+        lessons: [
+          {
+            title: "Lesson 1: Silent 'k' in 'kn-' Words (knee, knife, knock, know)",
+            videoUrl: "",
+            guide: [
+              "Hundreds of years ago in Old English, people actually pronounced the 'k' at the beginning of words like 'knee' and 'knight'! Over time, speakers stopped saying the /k/ sound because /kn/ was tricky to pronounce, but the silent 'k' stayed in our spelling.",
+              "Whenever a word starts with the /n/ sound and is followed by 'n,' check if it belongs to the 'kn-' family: 'know,' 'knew,' 'knee,' 'knife,' 'knock,' 'knot,' and 'knight.'",
+              "Remembering the 'kn-' pattern also helps you tell apart homophones like 'know' vs. 'no,' 'knew' vs. 'new,' and 'knot' vs. 'not'!"
+            ],
+            quiz: [
+              { q: "Why do words like 'knee' and 'knock' have a silent 'k'?", opts: ["The 'k' used to be pronounced in Old English and stayed in the spelling", "It is a modern printing mistake", "Every word starting with 'n' has a silent 'k'", "It makes the vowel short"], a: 0 },
+              { q: "Which spelling of the sharp cutting tool is correct?", opts: ["knife", "nife", "knive", "knyfe"], a: 0 },
+              { q: "Which word means a medieval warrior in armor?", opts: ["knight", "night", "nite", "knyght"], a: 0 },
+              { q: "Which spelling of 'knock' (to tap on a door) is correct?", opts: ["knock", "nock", "knok", "knoc"], a: 0 },
+              { q: "Which word completes the sentence: 'I ___ how to tie my shoes'?", opts: ["know", "no", "now", "kno"], a: 0 },
+              { q: "Which spelling of the joint in the middle of your leg is correct?", opts: ["knee", "nee", "knea", "kne"], a: 0 },
+              { q: "Which word means a tied loop in a rope or shoelace?", opts: ["knot", "not", "knott", "nott"], a: 0 },
+              { q: "Which spelling of 'knuckle' is correct?", opts: ["knuckle", "nuckle", "knuckel", "nukle"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Silent 'w' in 'wr-' Words (write, wrong, wrap, wrist)",
+            videoUrl: "",
+            guide: [
+              "Just like 'kn-,' words starting with 'wr-' used to pronounce both letters! Today, the 'w' is completely silent and only the /r/ sound is heard.",
+              "Notice a cool meaning clue: many 'wr-' words involve twisting, bending, or turning! Think of 'wrap,' 'wring,' 'wrist,' 'wrinkle,' 'wrestle,' and 'wrench.'",
+              "Other essential 'wr-' words include 'write,' 'wrote,' 'written,' 'wrong,' and 'wreck.'"
+            ],
+            quiz: [
+              { q: "Which letter is silent in 'write', 'wrong', and 'wrist'?", opts: ["w", "r", "t", "i"], a: 0 },
+              { q: "What meaning theme do many 'wr-' words (like wrap, wring, wrist, wrench) share?", opts: ["Twisting, bending, or turning", "Water and swimming", "Loud noises", "Cold weather"], a: 0 },
+              { q: "Which spelling of the joint between your hand and arm is correct?", opts: ["wrist", "rist", "wrest", "wrisst"], a: 0 },
+              { q: "Which word completes the sentence: 'Please ___ a gift in colorful paper'?", opts: ["wrap", "rap", "wrapp", "rapp"], a: 0 },
+              { q: "Which spelling of 'wrinkle' is correct?", opts: ["wrinkle", "rinkle", "wrinkel", "wrenkle"], a: 0 },
+              { q: "Which word means the opposite of right or correct?", opts: ["wrong", "rong", "wronge", "wrung"], a: 0 },
+              { q: "Which spelling of 'wrench' (a tool) is correct?", opts: ["wrench", "rench", "wrensh", "wrinch"], a: 0 },
+              { q: "Which word completes: 'She ___ a story in her notebook'?", opts: ["wrote", "rote", "wroat", "wrot"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Silent 'b' in '-mb' and '-bt' Words (comb, lamb, thumb, doubt)",
+            videoUrl: "",
+            guide: [
+              "When the letter 'b' comes right after 'm' at the end of a word (or before 't'), the 'b' goes completely silent! Your lips stay closed on the /m/ sound without popping a /b/.",
+              "Common '-mb' words include 'comb,' 'lamb,' 'thumb,' 'climb,' 'crumb,' 'limb,' and 'numb.' Even when you add '-ing' or '-ed' ('climbing,' 'combed'), the silent 'b' stays right where it is!",
+              "Silent 'b' also appears before 't' in words from Latin, such as 'doubt' and 'debt.'"
+            ],
+            quiz: [
+              { q: "Which letter is silent at the end of 'comb', 'lamb', and 'thumb'?", opts: ["b", "m", "o", "u"], a: 0 },
+              { q: "Which spelling of the tool used to tidy your hair is correct?", opts: ["comb", "com", "combe", "coam"], a: 0 },
+              { q: "Which spelling of a baby sheep is correct?", opts: ["lamb", "lam", "lambe", "lamm"], a: 0 },
+              { q: "What happens to the silent 'b' when you add '-ing' to 'climb'?", opts: ["It stays in the word ('climbing')", "It is dropped ('climing')", "It turns into a 'p'", "It moves to the end"], a: 0 },
+              { q: "Which spelling of a tiny piece of bread or cookie is correct?", opts: ["crumb", "crum", "crumbe", "crumm"], a: 0 },
+              { q: "Which word means 'to feel unsure about something' and has a silent 'b' before 't'?", opts: ["doubt", "dout", "dowbt", "doubte"], a: 0 },
+              { q: "Which spelling of the short, thick finger on your hand is correct?", opts: ["thumb", "thum", "thumbe", "thumm"], a: 0 },
+              { q: "Which spelling of a large tree branch is correct?", opts: ["limb", "lim", "limbe", "limm"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Silent 'g' in 'gn-' and '-gn' Words (gnome, gnaw, sign, design)",
+            videoUrl: "",
+            guide: [
+              "Similar to 'kn-,' the combination 'gn' has a silent 'g' whether it sits at the beginning of a word or near the end!",
+              "At the start of a word, we see 'gn-' in 'gnome,' 'gnat,' and 'gnaw' (to chew). At the end of a word, we see '-gn' in 'sign,' 'design,' 'assign,' and 'foreign.'",
+              "Here is a neat secret: if you add a suffix to a '-gn' word, the silent 'g' often wakes up and gets pronounced! Think of 'sign' -> 'signal' and 'design' -> 'designate.'"
+            ],
+            quiz: [
+              { q: "Which letter is silent in 'gnome', 'gnaw', and 'sign'?", opts: ["g", "n", "s", "o"], a: 0 },
+              { q: "Which spelling of a tiny biting fly is correct?", opts: ["gnat", "nat", "gnatt", "knat"], a: 0 },
+              { q: "How can you remember that 'sign' has a silent 'g'?", opts: ["Think of its related word 'signal', where the 'g' is pronounced", "Every word ending in 'n' has a 'g'", "It rhymes with 'sing'", "It starts with 's'"], a: 0 },
+              { q: "Which spelling of 'design' is correct?", opts: ["design", "desine", "dezign", "desin"], a: 0 },
+              { q: "Which word means 'to chew or nibble steadily'?", opts: ["gnaw", "naw", "knaw", "gnaugh"], a: 0 },
+              { q: "Which spelling of 'foreign' (from another country) is correct?", opts: ["foreign", "foriegn", "forein", "forign"], a: 0 },
+              { q: "Which spelling of a small garden statue with a pointed hat is correct?", opts: ["gnome", "nome", "knoam", "gnom"], a: 0 },
+              { q: "Which spelling of 'assign' (to give out a task) is correct?", opts: ["assign", "asine", "assigne", "assine"], a: 0 }
+            ]
+          },
+            {
+            title: "Lesson 5: Silent 'h' in 'wh-', 'gh-', and French Words (hour, honest, ghost, what)",
+            videoUrl: "",
+            guide: [
+              "The letter 'h' goes silent in three main patterns! First, at the very start of four key words from French: 'hour,' 'honest,' 'honor,' and 'heir.' Because the 'h' is silent, we say 'an hour' and 'an honest answer.'",
+              "Second, 'h' is silent after 'g' at the beginning of words like 'ghost' and 'ghastly,' and after 'r' in words like 'rhyme' and 'rhythm.'",
+              "Third, in question words starting with 'wh-' ('what,' 'when,' 'where,' 'why,' 'which,' 'wheel,' 'whale'), the 'h' is silent in most modern accents."
+            ],
+            quiz: [
+              { q: "Why do we say 'an hour' instead of 'a hour'?", opts: ["Because the 'h' in 'hour' is silent, so the word starts with a vowel sound", "Because 'hour' is plural", "Because 'h' is a vowel", "Because 'hour' has four letters"], a: 0 },
+              { q: "Which spelling of 'honest' (telling the truth) is correct?", opts: ["honest", "onest", "honist", "honnist"], a: 0 },
+              { q: "Which spelling of a spooky spirit is correct?", opts: ["ghost", "gost", "ghoast", "goast"], a: 0 },
+              { q: "Which spelling of 'rhyme' (words with the same ending sound) is correct?", opts: ["rhyme", "ryme", "rhime", "rime"], a: 0 },
+              { q: "Which question word is spelled with a silent 'h' after 'w'?", opts: ["where", "were", "wear", "we're"], a: 0 },
+              { q: "Which spelling of 'honor' is correct?", opts: ["honor", "onor", "honer", "honnor"], a: 0 },
+              { q: "Which spelling of the giant ocean mammal is correct?", opts: ["whale", "wale", "whail", "wail"], a: 0 },
+              { q: "Which spelling of 'rhythm' (musical beat) is correct?", opts: ["rhythm", "rythm", "rhythym", "rhythem"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Silent 'l' in '-alk', '-olk', '-alm', and '-ould' (walk, talk, half, could)",
+            videoUrl: "",
+            guide: [
+              "In several common English word families, the letter 'l' sits quietly before 'k,' 'm,' 'f,' or 'd'!",
+              "You hear no /l/ sound in '-alk' and '-olk' words like 'walk,' 'talk,' 'chalk,' 'folk,' and 'yolk.'",
+              "The 'l' is also silent in 'half,' 'calf,' 'palm,' 'calm,' and the three famous helper verbs: 'could,' 'would,' and 'should'!"
+            ],
+            quiz: [
+              { q: "Which letter is silent in 'walk', 'talk', and 'chalk'?", opts: ["l", "k", "a", "w"], a: 0 },
+              { q: "Which spelling of the yellow center of an egg is correct?", opts: ["yolk", "yoke", "yok", "yoalk"], a: 0 },
+              { q: "Which three helper verbs all share the silent '-ould' pattern?", opts: ["could, would, should", "coud, woud, shoud", "cold, wold, shold", "culd, wuld, shuld"], a: 0 },
+              { q: "Which spelling of 'half' (one of two equal parts) is correct?", opts: ["half", "haf", "halve", "haff"], a: 0 },
+              { q: "Which spelling of 'calm' (peaceful and quiet) is correct?", opts: ["calm", "cam", "calme", "carm"], a: 0 },
+              { q: "Which spelling of 'chalk' (used on a sidewalk or board) is correct?", opts: ["chalk", "chawk", "chak", "cholk"], a: 0 },
+              { q: "Which spelling of a baby cow is correct?", opts: ["calf", "caf", "calfe", "caff"], a: 0 },
+              { q: "Which spelling of 'palm' (the inside of your hand or a tropical tree) is correct?", opts: ["palm", "pam", "palme", "pamm"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Silent 't' in '-sten' and '-stle' Words (listen, castle, whistle, often)",
+            videoUrl: "",
+            guide: [
+              "When the letters 'st' are followed by '-en' or '-le,' the 't' disappears from our pronunciation! Saying /st-l/ or /st-n/ quickly is hard on the tongue, so speakers drop the /t/ sound.",
+              "Look at '-sten' words: 'listen,' 'fasten,' 'glisten,' and 'moisten.'",
+              "Look at '-stle' words: 'castle,' 'whistle,' 'wrestle,' 'bristle,' and 'bustle.' Keep that silent 't' right after the 's' when you write them!"
+            ],
+            quiz: [
+              { q: "Which letter is silent in 'listen', 'castle', and 'whistle'?", opts: ["t", "s", "l", "n"], a: 0 },
+              { q: "Which spelling of 'listen' (to pay attention with your ears) is correct?", opts: ["listen", "lisen", "liston", "lissin"], a: 0 },
+              { q: "Which spelling of a royal stone fortress is correct?", opts: ["castle", "casle", "castel", "cassle"], a: 0 },
+              { q: "Which spelling of 'whistle' is correct?", opts: ["whistle", "whisle", "wistle", "whistel"], a: 0 },
+              { q: "Which spelling of 'fasten' (to buckle a seatbelt) is correct?", opts: ["fasten", "fasen", "faston", "fassin"], a: 0 },
+              { q: "Which spelling of 'wrestle' is correct?", opts: ["wrestle", "restle", "wresle", "wrestel"], a: 0 },
+              { q: "Which word means 'to sparkle or shine with moisture'?", opts: ["glisten", "glisen", "gliston", "glissin"], a: 0 },
+              { q: "Which spelling of 'often' (frequently) is correct?", opts: ["often", "offen", "ofton", "offten"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 8: Silent 'c' in 'sc-' Words (science, scissors, scene, muscle)",
+            videoUrl: "",
+            guide: [
+              "When 's' is followed by 'c' before the vowels 'e' or 'i,' the 'c' is silent and the pair makes a single /s/ sound! Many of these words come straight from Latin.",
+              "Common 'sc-' words with a silent 'c' include 'science,' 'scientist,' 'scissors,' 'scene,' 'scent,' 'crescent,' and 'fascinate.'",
+              "A silent 'c' also hides inside 'muscle'—and just like 'sign/signal,' you can hear that hidden 'c' when you say 'muscular'!"
+            ],
+            quiz: [
+              { q: "Which letter is silent in 'science', 'scissors', and 'scene'?", opts: ["c", "s", "i", "e"], a: 0 },
+              { q: "Which spelling of 'science' is correct?", opts: ["science", "sience", "sciance", "sceince"], a: 0 },
+              { q: "Which spelling of the cutting tool with two blades is correct?", opts: ["scissors", "sissors", "scisors", "scissers"], a: 0 },
+              { q: "How can you remember that 'muscle' has a silent 'c'?", opts: ["Think of its related word 'muscular', where the 'c' is pronounced", "It starts with 'm'", "It rhymes with 'hustle'", "Every '-le' word has a 'c'"], a: 0 },
+              { q: "Which spelling of 'scent' (a smell or fragrance) is correct?", opts: ["scent", "sent", "scente", "shent"], a: 0 },
+              { q: "Which spelling of a part of a movie or play is correct?", opts: ["scene", "sene", "sceen", "seene"], a: 0 },
+              { q: "Which spelling of 'crescent' (shaped like a curved moon) is correct?", opts: ["crescent", "cresent", "crescant", "crecent"], a: 0 },
+              { q: "Which spelling of 'muscle' is correct?", opts: ["muscle", "mussel", "muscel", "musle"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 9: Silent 'gh' and '-igh' Patterns (night, high, caught, through)",
+            videoUrl: "",
+            guide: [
+              "The two-letter team 'gh' is one of English's most famous silent pairs! In '-igh' words, the 'gh' is completely silent and signals that the 'i' makes its long /ī/ sound.",
+              "Examples of '-igh' words include 'high,' 'night,' 'light,' 'right,' 'sight,' 'flight,' and 'bright.'",
+              "Silent 'gh' also appears in '-augh' and '-ough' words like 'caught,' 'taught,' 'daughter,' 'thought,' 'bought,' 'through,' and 'though.'"
+            ],
+            quiz: [
+              { q: "What job does silent 'gh' do in 'night', 'high', and 'light'?", opts: ["It stays silent and signals a long 'i' sound", "It makes a hard /g/ sound", "It makes a /f/ sound", "It makes the 'i' short"], a: 0 },
+              { q: "Which spelling of 'caught' (past tense of catch) is correct?", opts: ["caught", "caut", "cought", "caugth"], a: 0 },
+              { q: "Which spelling of 'daughter' is correct?", opts: ["daughter", "dauter", "doughter", "daughtor"], a: 0 },
+              { q: "Which spelling of 'thought' (past tense of think) is correct?", opts: ["thought", "thout", "thaught", "thoght"], a: 0 },
+              { q: "Which spelling of 'through' (moving from one side to the other) is correct?", opts: ["through", "thru", "threw", "throgh"], a: 0 },
+              { q: "Which spelling of 'bright' (shining strongly) is correct?", opts: ["bright", "brite", "brigt", "bryght"], a: 0 },
+              { q: "Which spelling of 'neighbor' (which also contains silent 'gh') is correct?", opts: ["neighbor", "neibor", "nieghbor", "neighber"], a: 0 },
+              { q: "Which spelling of 'taught' (past tense of teach) is correct?", opts: ["taught", "taut", "tought", "taugt"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 10: Silent 'u' after 'g' and Other Tricky Silent Letters (guess, guard, island, answer)",
+            videoUrl: "",
+            guide: [
+              "When 'g' comes before 'e' or 'i,' it normally makes a soft /j/ sound (as in 'gem' or 'giant'). To keep the 'g' hard (/g/), English inserts a silent 'u' right after it!",
+              "You see this protective silent 'u' in 'guess,' 'guest,' 'guide,' 'guitar,' and 'guard.'",
+              "Finally, watch out for famous solo silent letters in everyday words: silent 's' in 'island,' silent 'w' in 'answer' and 'sword,' and silent 'p' in 'receipt' and 'cupboard.'"
+            ],
+            quiz: [
+              { q: "Why is there a silent 'u' in 'guess', 'guest', and 'guide'?", opts: ["To keep the 'g' making a hard /g/ sound before 'e' or 'i'", "To make the 'e' silent", "To turn the word into a plural", "Because 'u' is always silent after 'g'"], a: 0 },
+              { q: "Which letter is silent in the word 'island'?", opts: ["s", "l", "d", "n"], a: 0 },
+              { q: "Which letter is silent in the word 'answer'?", opts: ["w", "s", "r", "n"], a: 0 },
+              { q: "Which spelling of a six-stringed musical instrument is correct?", opts: ["guitar", "gitar", "guittar", "gutar"], a: 0 },
+              { q: "Which spelling of someone invited to visit your home is correct?", opts: ["guest", "gest", "guesst", "guist"], a: 0 },
+              { q: "Which spelling of 'guard' (to protect or watch over) is correct?", opts: ["guard", "gard", "gaurd", "guarde"], a: 0 },
+              { q: "Which letter is silent in 'sword'?", opts: ["w", "s", "r", "d"], a: 0 },
+              { q: "Which spelling of 'island' (land surrounded by water) is correct?", opts: ["island", "iland", "islend", "eysland"], a: 0 }
+            ]
+          }
+        ]
+      },
+      {
+        topic: "3. Vowel Teams",
+        lessons: [
+          {
+            title: "Lesson 1: Long 'a' Vowel Teams ('ai' vs. 'ay' and 'ea'/'ei')",
+            videoUrl: "",
+            guide: [
+              "When two vowels work together to make one vowel sound, they form a vowel team! For the long /ā/ sound, position in the word gives you a reliable spelling rule.",
+              "Use 'ai' in the BEGINNING or MIDDLE of a base word ('rain,' 'train,' 'paint,' 'snail,' 'afraid'). Because English words almost never end in the letter 'i,' switch to 'ay' at the END of a base word ('play,' 'stay,' 'today,' 'holiday')!",
+              "A few common words also spell long /ā/ with 'ea' ('great,' 'break,' 'steak') or 'ei' ('eight,' 'weight,' 'vein')."
+            ],
+            quiz: [
+              { q: "Where does the 'ai' vowel team usually appear in a base word?", opts: ["In the beginning or middle (like 'rain' and 'train')", "At the very end of the word", "Only after 'q'", "Only in one-letter words"], a: 0 },
+              { q: "Where does the 'ay' vowel team usually appear in a base word?", opts: ["At the end of a base word (like 'play' and 'stay')", "At the very start", "Before 'ck'", "Never in two-syllable words"], a: 0 },
+              { q: "Which spelling of 'afraid' (scared) is correct?", opts: ["afraid", "afrayd", "afrade", "affraid"], a: 0 },
+              { q: "Which spelling of 'holiday' is correct?", opts: ["holiday", "holidai", "holliday", "holaday"], a: 0 },
+              { q: "Which spelling of 'explain' is correct?", opts: ["explain", "explayn", "explaine", "explane"], a: 0 },
+              { q: "Which group of words spells the long /ā/ sound with 'ea'?", opts: ["great, break, steak", "rain, train, paint", "play, day, stay", "eight, weight, sleigh"], a: 0 },
+              { q: "Which spelling of 'eight' (the number 8) is correct?", opts: ["eight", "aight", "eigt", "ate"], a: 0 },
+              { q: "Which spelling of 'straight' (not curved) is correct?", opts: ["straight", "strait", "strayt", "straigt"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Long 'e' Vowel Teams ('ee', 'ea', 'ie', 'ey')",
+            videoUrl: "",
+            guide: [
+              "The long /ē/ sound is most commonly spelled with 'ee' ('green,' 'sleep,' 'street,' 'between') or 'ea' ('team,' 'dream,' 'clean,' 'season').",
+              "At the end of multisyllable nouns, '-ey' is used in words like 'monkey,' 'turkey,' 'valley,' 'honey,' and 'journey.'",
+              "Inside words, 'ie' spells long /ē/ in 'field,' 'piece,' 'chief,' and 'believe'—remember the classic rhyme: 'i before e, except after c' (as in 'receive' and 'ceiling')!"
+            ],
+            quiz: [
+              { q: "Which spelling of 'between' is correct?", opts: ["between", "betwean", "betwene", "beetween"], a: 0 },
+              { q: "Which spelling of 'season' (spring, summer, fall, winter) is correct?", opts: ["season", "seeson", "seazon", "seson"], a: 0 },
+              { q: "Which spelling of 'piece' (a slice or part of something) is correct?", opts: ["piece", "peice", "peece", "pease"], a: 0 },
+              { q: "Why is 'receive' spelled 'ei' instead of 'ie'?", opts: ["Because the sound comes right after the letter 'c'", "Because it ends in 'e'", "Because it is a verb", "Because it has two syllables"], a: 0 },
+              { q: "Which spelling of 'journey' (a long trip) is correct?", opts: ["journey", "journie", "journy", "jurney"], a: 0 },
+              { q: "Which spelling of 'believe' is correct?", opts: ["believe", "beleive", "beleeve", "belive"], a: 0 },
+              { q: "Which spelling of 'ceiling' (the top inside surface of a room) is correct?", opts: ["ceiling", "cieling", "ceeling", "seiling"], a: 0 },
+              { q: "Which spelling of 'valley' (low land between hills) is correct?", opts: ["valley", "vallie", "vally", "valey"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Long 'o' and Long 'u' Vowel Teams ('oa', 'ow', 'oe', 'ue', 'ui', 'ew')",
+            videoUrl: "",
+            guide: [
+              "Just like 'ai/ay,' long /ō/ follows a position pattern! Use 'oa' in the middle of a word ('boat,' 'coat,' 'road,' 'float,' 'toast'), and use 'ow' at the end of a word ('snow,' 'grow,' 'window,' 'yellow,' 'follow').",
+              "For long /ū/ or /oo/, 'ue' and 'ew' usually appear at the end of words ('blue,' 'true,' 'rescue,' 'grew,' 'threw,' 'nephew').",
+              "Inside the middle of a word, 'ui' spells the /oo/ sound in 'fruit,' 'juice,' 'suit,' and 'cruise.'"
+            ],
+            quiz: [
+              { q: "Where does the 'oa' vowel team usually appear in a word?", opts: ["In the middle of a syllable (like 'boat' and 'float')", "At the very end of a word", "Only after 'w'", "At the end of multisyllable adjectives"], a: 0 },
+              { q: "Where does the 'ow' vowel team usually spell long /ō/?", opts: ["At the end of a word (like 'window' and 'yellow')", "Before 'ck'", "Only at the start of a word", "Never in two-syllable words"], a: 0 },
+              { q: "Which spelling of 'rescue' (to save from danger) is correct?", opts: ["rescue", "rescu", "rescew", "reskue"], a: 0 },
+              { q: "Which spelling of 'juice' is correct?", opts: ["juice", "jiuce", "juse", "juise"], a: 0 },
+              { q: "Which spelling of 'window' is correct?", opts: ["window", "windoa", "windoe", "windo"], a: 0 },
+              { q: "Which spelling of 'throat' is correct?", opts: ["throat", "throte", "throwt", "throate"], a: 0 },
+              { q: "Which spelling of 'nephew' (your brother's or sister's son) is correct?", opts: ["nephew", "nephue", "nefhew", "nefew"], a: 0 },
+              { q: "Which spelling of 'fruit' is correct?", opts: ["fruit", "friut", "frute", "froot"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Diphthongs and Variant Vowel Teams ('oi/oy', 'ou/ow', 'au/aw', 'ea' as short e)",
+            videoUrl: "",
+            guide: [
+              "Some vowel teams glide smoothly between two vowel sounds (called diphthongs) or make special sounds! Notice the same middle-vs.-end rule at work:",
+              "For the /oi/ sound, use 'oi' in the middle ('coin,' 'voice,' 'choice,' 'noise') and 'oy' at the end ('boy,' 'joy,' 'enjoy,' 'destroy'). For /ou/, use 'ou' in the middle ('cloud,' 'sound,' 'mountain') and 'ow' at the end or before 'n/l' ('cow,' 'brown,' 'towel').",
+              "Finally, 'au' ('because,' 'August,' 'author') and 'aw' ('draw,' 'hawk,' 'straw') make the /aw/ sound, while 'ea' makes a short /ĕ/ sound in 'bread,' 'head,' 'weather,' and 'heavy'!"
+            ],
+            quiz: [
+              { q: "Which vowel team spells /oi/ in the middle of words like 'voice' and 'choice'?", opts: ["oi", "oy", "ou", "au"], a: 0 },
+              { q: "Which vowel team spells /oi/ at the end of words like 'enjoy' and 'destroy'?", opts: ["oy", "oi", "ow", "aw"], a: 0 },
+              { q: "Which spelling of 'mountain' is correct?", opts: ["mountain", "mowntain", "mountan", "mountin"], a: 0 },
+              { q: "Which spelling of 'because' is correct?", opts: ["because", "becawse", "becuase", "becouse"], a: 0 },
+              { q: "What vowel sound does 'ea' make in 'bread', 'weather', and 'heavy'?", opts: ["Short /ĕ/ sound", "Long /ē/ sound", "Long /ā/ sound", "Long /ō/ sound"], a: 0 },
+              { q: "Which spelling of 'weather' (rain, snow, sun) is correct?", opts: ["weather", "wether", "weathar", "waether"], a: 0 },
+              { q: "Which spelling of 'author' (someone who writes a book) is correct?", opts: ["author", "awthor", "auther", "outhor"], a: 0 },
+              { q: "Which spelling of 'noise' is correct?", opts: ["noise", "noyse", "noize", "noice"], a: 0 }
+            ]
+          }
+        ]
+      },
+       {
+            title: "Lesson 5: Diphthong Vowel Teams (oi/oy and ou/ow)",
+            videoUrl: "",
+            guide: [
+              "Some vowel teams glide smoothly from one vowel sound into another inside a single syllable! These gliding vowel teams are called diphthongs, such as oi/oy and ou/ow.",
+              "Use oi in the middle of a word or syllable (coin, boil, point) and oy at the end of a word or syllable (boy, enjoy, royal).",
+              "Similarly, ou usually appears in the middle of a word (cloud, house, shout), while ow often appears at the end of a word or before final n or l (cow, town, owl)."
+            ],
+            quiz: [
+              { q: "Which spelling correctly completes the word: c _ _ n (money)?", opts: ["coin", "coyn", "coen", "coun"], a: 0 },
+              { q: "Where does the vowel team 'oy' usually appear in a word?", opts: ["At the end of a word or syllable", "At the very beginning", "Only before double t", "Only in silent-e words"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["enjoy", "enjoi", "enjoe", "enjou"], a: 0 },
+              { q: "Which spelling correctly names a fluffy white shape in the sky?", opts: ["cloud", "clowd", "cloid", "cloyd"], a: 0 },
+              { q: "Which word uses 'ow' correctly before a final 'n'?", opts: ["town", "toun", "toin", "toyn"], a: 0 },
+              { q: "Which spelling is correct?", opts: ["point", "poynt", "pount", "pownt"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["royal", "roial", "roual", "rowal"], a: 0 },
+              { q: "Which spelling correctly completes: sh _ _ t (yell loudly)?", opts: ["shout", "showt", "shoit", "shoyt"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Tricky Vowel Teams (ie vs. ei and ea Sounds)",
+            videoUrl: "",
+            guide: [
+              "A few vowel teams can make more than one sound or swap letter order! Knowing the patterns for ie, ei, and ea keeps your spelling sharp.",
+              "The classic rule 'i before e except after c' helps with words like piece, field, and believe (ie), versus receive and ceiling (ei after c).",
+              "Meanwhile, the vowel team ea can make a long e sound (read, team), a short e sound (bread, head), or a long a sound (great, break)."
+            ],
+            quiz: [
+              { q: "Which word follows 'i before e' for a long e sound?", opts: ["field", "feild", "fild", "feeld"], a: 0 },
+              { q: "Which word correctly puts 'e' before 'i' after the letter c?", opts: ["receive", "recieve", "receeve", "recive"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["believe", "beleive", "beleeve", "belive"], a: 0 },
+              { q: "Which spelling correctly names the top inside surface of a room?", opts: ["ceiling", "cieling", "ceeling", "celing"], a: 0 },
+              { q: "In which word does 'ea' make a short e sound?", opts: ["bread", "team", "clean", "dream"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["piece", "peice", "peece", "pice"], a: 0 },
+              { q: "In which word does 'ea' make a long a sound?", opts: ["great", "leaf", "seat", "peach"], a: 0 },
+              { q: "Which spelling correctly names a close companion?", opts: ["friend", "freind", "frend", "freend"], a: 0 }
+            ]
+          }
+        ]
+      },
+          {
+        topic: "4. Homophones",
+        lessons: [
+          {
+            title: "Lesson 1: Location and Possession (there, their, they're)",
+            videoUrl: "",
+            guide: [
+              "Homophones are words that sound identical when spoken aloud but have completely different spellings and meanings!",
+              "There points to a place or introduces a sentence ('Put the book over there'). Notice the word 'here' hiding inside 'there'!",
+              "Their shows ownership by more than one person ('Their dog is friendly'), and they're is a contraction for 'they are' ('They're coming to dinner')."
+            ],
+            quiz: [
+              { q: "Which word correctly completes: 'Please set your backpack over ___.'?", opts: ["there", "their", "they're", "thier"], a: 0 },
+              { q: "Which word shows ownership: 'The students opened ___ notebooks.'?", opts: ["their", "there", "they're", "there's"], a: 0 },
+              { q: "Which word is a contraction for 'they are'?", opts: ["they're", "their", "there", "theyre"], a: 0 },
+              { q: "Which sentence uses 'there' correctly?", opts: ["There are four apples in the bowl.", "There shoes are muddy.", "There going to the park.", "Look at there new car."], a: 0 },
+              { q: "What quick trick helps you remember 'there' refers to a place?", opts: ["It contains the word 'here'", "It has an apostrophe", "It starts with 'th'", "It ends with 'r'"], a: 0 },
+              { q: "Which word completes: '___ excited for the field trip tomorrow!'?", opts: ["They're", "Their", "There", "Thier"], a: 0 },
+              { q: "Which word completes: 'The twins forgot ___ lunches at home.'?", opts: ["their", "there", "they're", "thare"], a: 0 },
+              { q: "How can you test if 'they're' fits in a sentence?", opts: ["Replace it with 'they are' to see if it makes sense", "Replace it with 'here'", "Replace it with 'his'", "Count the letters"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Direction, Number, and Excess (to, too, two)",
+            videoUrl: "",
+            guide: [
+              "The trio to, too, and two are among the most common homophones in everyday writing!",
+              "Two is always the number 2 ('I ate two pancakes').",
+              "Too has an extra 'o' because it means 'also' or 'more than enough / excessively' ('Can I come too?' or 'This soup is too hot'). To is used for everything else, including direction ('walk to school')."
+            ],
+            quiz: [
+              { q: "Which word means 'also' or 'excessively'?", opts: ["too", "to", "two", "tow"], a: 0 },
+              { q: "Which word correctly completes: 'We bought ___ tickets for the movie.'?", opts: ["two", "to", "too", "tu"], a: 0 },
+              { q: "Which word completes: 'Are you coming to the library ___?'", opts: ["too", "to", "two", "tow"], a: 0 },
+              { q: "Which word completes: 'Maya walked ___ the bus stop.'?", opts: ["to", "too", "two", "tue"], a: 0 },
+              { q: "Which sentence uses 'too' correctly?", opts: ["This backpack is too heavy to lift.", "Let's go too the store.", "I have too pencils.", "Give the ball too Sam."], a: 0 },
+              { q: "What memory trick helps you remember 'too' means 'extra' or 'also'?", opts: ["It has an extra 'o' at the end", "It starts with 'w'", "It is a number", "It is always capitalized"], a: 0 },
+              { q: "Which word completes: 'There are ___ puppies sleeping in the basket.'?", opts: ["two", "to", "too", "toe"], a: 0 },
+              { q: "Which word completes: 'It is never ___ late ___ learn something new.'?", opts: ["too / to", "to / too", "two / to", "to / two"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Contractions vs. Possessives (its/it's, your/you're, whose/who's)",
+            videoUrl: "",
+            guide: [
+              "Normally we use apostrophes to show ownership, EXCEPT with possessive pronouns! Words like its, your, and whose never take an apostrophe when showing ownership.",
+              "It's means 'it is' ('It's raining'), while its means belonging to it ('The cat licked its paw').",
+              "You're means 'you are' ('You're a great friend'), while your shows ownership ('Grab your coat'). Who's means 'who is,' while whose asks who owns something."
+            ],
+            quiz: [
+              { q: "Which word is a contraction for 'it is'?", opts: ["it's", "its", "its'", "it"], a: 0 },
+              { q: "Which word completes: 'The dog wagged ___ tail happily.'?", opts: ["its", "it's", "its'", "is"], a: 0 },
+              { q: "Which word completes: '___ going to love this new book!'?", opts: ["You're", "Your", "Yours", "Yore"], a: 0 },
+              { q: "Which word completes: 'Don't forget to brush ___ teeth.'?", opts: ["your", "you're", "yore", "you"], a: 0 },
+              { q: "Which word completes: '___ jacket is hanging on the hook?'?", opts: ["Whose", "Who's", "Whos", "Who"], a: 0 },
+              { q: "Which word is a contraction for 'who is'?", opts: ["who's", "whose", "whos", "whom"], a: 0 },
+              { q: "Which sentence is punctuated and spelled correctly?", opts: ["It's time to put the toy back in its box.", "Its time to put the toy back in it's box.", "Your welcome to visit anytime.", "Whose knocking at the door?"], a: 0 },
+              { q: "How do you check whether to use 'you're' or 'your'?", opts: ["Try saying 'you are' in the sentence—if it fits, use 'you're'", "Always use 'you're' at the start of a sentence", "Never use an apostrophe", "Check if the next word is a verb"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Everyday Action & Place Homophones (hear/here, see/sea, wear/where)",
+            videoUrl: "",
+            guide: [
+              "Many everyday verbs and place words form homophone pairs! Looking at the smaller words inside them helps you tell them apart.",
+              "Hear has the word 'ear' inside it because you listen with your ear ('Did you hear that bell?'). Here means in this place ('Come sit right here').",
+              "See means to look with your eyes, while sea is the salty ocean. Wear means to put on clothes, while where asks about a location."
+            ],
+            quiz: [
+              { q: "Which word means 'to listen with your ears'?", opts: ["hear", "here", "hare", "hair"], a: 0 },
+              { q: "Which word completes: 'Please bring the groceries over ___.'?", opts: ["here", "hear", "hare", "her"], a: 0 },
+              { q: "Which word names a large body of salt water?", opts: ["sea", "see", "sew", "saw"], a: 0 },
+              { q: "Which word completes: 'What jacket will you ___ in the snow?'?", opts: ["wear", "where", "ware", "were"], a: 0 },
+              { q: "Which word asks a question about a place or location?", opts: ["where", "wear", "ware", "were"], a: 0 },
+              { q: "What clue inside the word 'hear' reminds you of its meaning?", opts: ["It has the word 'ear' inside it", "It ends with 'e'", "It starts with 'h'", "It rhymes with 'there'"], a: 0 },
+              { q: "Which word completes: 'Can you ___ the stars through the telescope?'", opts: ["see", "sea", "si", "sew"], a: 0 },
+              { q: "Which sentence uses both words correctly?", opts: ["Where did you buy the shoes you wear?", "Wear did you buy the shoes you where?", "I can here the waves from hear.", "We sailed across the blue see."], a: 0 }
+            ]
+          },
+             {
+            title: "Lesson 5: Time and Weather Homophones (weather/whether, hour/our, sun/son)",
+            videoUrl: "",
+            guide: [
+              "Homophones also pop up when we talk about time, family, and the forecast!",
+              "Weather refers to rain, sunshine, or snow outside, while whether introduces a choice ('I don't know whether to read or draw').",
+              "Hour is 60 minutes of time, while our means belonging to us. Sun is the bright star in the sky, while son is a male child."
+            ],
+            quiz: [
+              { q: "Which word refers to rain, wind, and temperature outside?", opts: ["weather", "whether", "wether", "wherever"], a: 0 },
+              { q: "Which word completes: 'Ask Leo ___ he wants pizza or pasta.'?", opts: ["whether", "weather", "wether", "where"], a: 0 },
+              { q: "Which word equals 60 minutes?", opts: ["hour", "our", "are", "oar"], a: 0 },
+              { q: "Which word completes: 'We painted ___ classroom door blue.'?", opts: ["our", "hour", "are", "or"], a: 0 },
+              { q: "Which word names the star at the center of our solar system?", opts: ["sun", "son", "sum", "some"], a: 0 },
+              { q: "Which word completes: 'Mr. Davis taught his ___ how to ride a bike.'?", opts: ["son", "sun", "sum", "soon"], a: 0 },
+              { q: "Which sentence uses 'hour' correctly?", opts: ["The movie lasts for one hour.", "Hour dog loves to fetch.", "Put hour coats in the closet.", "That is hour favorite game."], a: 0 },
+              { q: "Which word completes: 'Check the ___ report before packing for camp.'?", opts: ["weather", "whether", "wether", "whither"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Past-Tense Action Homophones (ate/eight, blew/blue, threw/through)",
+            videoUrl: "",
+            guide: [
+              "Several common past-tense verbs sound identical to number, color, or direction words!",
+              "Ate is the past tense of eat ('She ate a crisp apple'), while eight is the number 8.",
+              "Blew is the past tense of blow ('The wind blew the leaves'), while blue is a color. Threw is the past tense of throw ('He threw the ball'), while through means moving from one side to the other."
+            ],
+            quiz: [
+              { q: "Which word is the past tense of 'eat'?", opts: ["ate", "eight", "ait", "eat"], a: 0 },
+              { q: "Which word completes: 'A spider has ___ legs.'?", opts: ["eight", "ate", "ait", "eigt"], a: 0 },
+              { q: "Which word is the past tense of 'blow'?", opts: ["blew", "blue", "blowed", "bloo"], a: 0 },
+              { q: "Which word completes: 'The pitcher ___ a fastball across home plate.'?", opts: ["threw", "through", "thru", "throwed"], a: 0 },
+              { q: "Which word completes: 'The train zoomed ___ the dark tunnel.'?", opts: ["through", "threw", "though", "thorough"], a: 0 },
+              { q: "Which word names the color of a clear daytime sky?", opts: ["blue", "blew", "bloo", "bluw"], a: 0 },
+              { q: "Which sentence uses 'ate' correctly?", opts: ["We ate breakfast before school.", "There are ate crayons in the box.", "I am ate years old.", "Chapter ate is my favorite."], a: 0 },
+              { q: "Which sentence uses 'blew' and 'blue' correctly?", opts: ["The wind blew my blue hat off.", "The wind blue my blew hat off.", "She blew a picture with blue.", "He wears a blew shirt."], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Silent-Letter Homophones (know/no, knew/new, write/right)",
+            videoUrl: "",
+            guide: [
+              "Many homophone pairs exist because one word keeps an older silent letter like kn- or wr-!",
+              "Know (with a silent k) means to understand or have facts in your mind, while no is the opposite of yes. Knew is the past tense of know, while new means brand-new.",
+              "Write (with a silent w) means to put words on paper, while right means correct or the opposite of left."
+            ],
+            quiz: [
+              { q: "Which word means 'to understand or have information in your mind'?", opts: ["know", "no", "now", "knew"], a: 0 },
+              { q: "Which word is the past tense of 'know'?", opts: ["knew", "new", "knowed", "no"], a: 0 },
+              { q: "Which word completes: 'Please ___ your name at the top of the test.'?", opts: ["write", "right", "rite", "wright"], a: 0 },
+              { q: "Which word completes: 'Turn ___ at the stop sign.'?", opts: ["right", "write", "rite", "wright"], a: 0 },
+              { q: "Which word completes: 'Sofia got a ___ bicycle for her birthday.'?", opts: ["new", "knew", "no", "know"], a: 0 },
+              { q: "Which word completes: 'I ___ the answer as soon as I read the question!'?", opts: ["knew", "new", "no", "know"], a: 0 },
+              { q: "Which word is the opposite of 'yes'?", opts: ["no", "know", "knew", "new"], a: 0 },
+              { q: "Which sentence uses 'write' and 'right' correctly?", opts: ["Write the right answer on the line.", "Right the write answer on the line.", "Use your write hand to right.", "I know the write way."], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 8: Mastering Tricky Homophones (peace/piece, principal/principle, stationary/stationery)",
+            videoUrl: "",
+            guide: [
+              "Advanced writers master tricky multisyllable homophones by linking spelling clues to meanings!",
+              "Piece has 'pie' inside it—think of a piece of pie! Peace means calm and quiet without fighting.",
+              "Principal ends in 'pal' because the school principal is your pal (or means main/most important), while principle is a rule or belief. Stationery with an 'e' is paper and envelopes, while stationary with an 'a' means standing still."
+            ],
+            quiz: [
+              { q: "Which word completes: 'May I have a ___ of chocolate cake?'?", opts: ["piece", "peace", "peice", "pease"], a: 0 },
+              { q: "What trick helps you remember how to spell 'piece'?", opts: ["It starts with the word 'pie' (a piece of pie)", "It ends with 'ce'", "It means quiet", "It rhymes with 'niece'"], a: 0 },
+              { q: "Which word names the leader of a school?", opts: ["principal", "principle", "principel", "princapal"], a: 0 },
+              { q: "Which word means 'a basic rule, law, or moral truth'?", opts: ["principle", "principal", "principel", "princaple"], a: 0 },
+              { q: "Which word means 'writing paper and matching envelopes'?", opts: ["stationery", "stationary", "stationry", "stasionery"], a: 0 },
+              { q: "Which word means 'not moving; standing still'?", opts: ["stationary", "stationery", "stationry", "stasionary"], a: 0 },
+              { q: "Which word means 'calm, harmony, and freedom from war'?", opts: ["peace", "piece", "peece", "pease"], a: 0 },
+              { q: "What clue connects 'stationery' to paper?", opts: ["The 'e' in stationery matches the 'e' in paper and envelopes", "It ends in 'ary'", "It starts with 'st'", "It is a verb"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "5. Doubling Consonants",
+        lessons: [
+          {
+            title: "Lesson 1: The 1-1-1 Doubling Rule (1 Syllable, 1 Vowel, 1 Consonant)",
+            videoUrl: "",
+            guide: [
+              "Why does 'hop' become 'hopping' with two p's, while 'hope' becomes 'hoping' with one p? The secret is the 1-1-1 Doubling Rule!",
+              "Before adding a suffix that starts with a vowel (-ing, -ed, -er, -est), check three things: Does the base word have 1 syllable, 1 short vowel, and 1 final consonant?",
+              "If the answer is YES to all three (like h-o-p: 1 syllable, 1 short vowel o, 1 final consonant p), double that final consonant before adding the vowel suffix!"
+            ],
+            quiz: [
+              { q: "What are the three '1s' in the 1-1-1 Doubling Rule?", opts: ["1 syllable, 1 short vowel, 1 final consonant", "1 prefix, 1 root, 1 suffix", "1 letter, 1 word, 1 sentence", "1 noun, 1 verb, 1 adjective"], a: 0 },
+              { q: "Why do we double the final consonant in 1-1-1 words before adding -ing?", opts: ["To protect the short vowel sound from turning long", "To make the word look longer", "Because all verbs end in double letters", "To change the word's meaning"], a: 0 },
+              { q: "Which word follows the 1-1-1 Doubling Rule?", opts: ["sit", "seat", "fast", "jump"], a: 0 },
+              { q: "How do you spell 'run' + '-ing'?", opts: ["running", "runing", "runneng", "runnin"], a: 0 },
+              { q: "Why does 'jump' NOT double its final consonant in 'jumping'?", opts: ["It ends with two consonants (m and p), not one", "It has two syllables", "It has a long vowel", "It ends in a vowel"], a: 0 },
+              { q: "How do you spell 'clap' + '-ed'?", opts: ["clapped", "claped", "clappd", "clapet"], a: 0 },
+              { q: "Which word is a 1-1-1 word?", opts: ["plan", "plain", "plant", "play"], a: 0 },
+              { q: "When does the 1-1-1 Doubling Rule apply?", opts: ["When adding a suffix that begins with a vowel (-ing, -ed, -er, -est)", "When adding a consonant suffix like -ly or -ful", "When making a word plural with -s", "Always at the end of every word"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Doubling Before -ing and -ed (hopped, running, stopped)",
+            videoUrl: "",
+            guide: [
+              "Action verbs are the most common words that use the 1-1-1 Doubling Rule when we add -ing (happening now) or -ed (happened in the past)!",
+              "Look at stop: 1 syllable, 1 short vowel o, 1 final consonant p -> stopped and stopping.",
+              "Without doubling the p, 'stoped' would look like it rhymes with 'hoped'! Doubling keeps the short vowel sound locked in."
+            ],
+            quiz: [
+              { q: "What is the correct spelling of 'stop' + '-ed'?", opts: ["stopped", "stoped", "stoppd", "stopt"], a: 0 },
+              { q: "What is the correct spelling of 'swim' + '-ing'?", opts: ["swimming", "swiming", "swimmeng", "swimin"], a: 0 },
+              { q: "What is the correct spelling of 'grab' + '-ed'?", opts: ["grabbed", "grabed", "grabbd", "grabt"], a: 0 },
+              { q: "What is the correct spelling of 'drop' + '-ing'?", opts: ["dropping", "droping", "droppin", "dropeing"], a: 0 },
+              { q: "What is the correct spelling of 'chat' + '-ed'?", opts: ["chatted", "chated", "chattd", "chattet"], a: 0 },
+              { q: "What is the correct spelling of 'hug' + '-ing'?", opts: ["hugging", "huging", "huggeng", "hugin"], a: 0 },
+              { q: "Which spelling is correct for the past tense of 'slip'?", opts: ["slipped", "sliped", "slipt", "slippd"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["planned", "planed", "plannd", "plannet"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Doubling Before -er and -est (bigger, hottest, swimmer)",
+            videoUrl: "",
+            guide: [
+              "The 1-1-1 Doubling Rule also works when comparing describing words with -er and -est, or when adding -er to name a person who does an action!",
+              "Big has 1 syllable, 1 short vowel i, and 1 final consonant g -> bigger and biggest.",
+              "Hot becomes hotter and hottest, sad becomes sadder and saddest, and run becomes runner!"
+            ],
+            quiz: [
+              { q: "What is the correct spelling of 'big' + '-er'?", opts: ["bigger", "biger", "biggr", "bigar"], a: 0 },
+              { q: "What is the correct spelling of 'hot' + '-est'?", opts: ["hottest", "hotest", "hottst", "hotist"], a: 0 },
+              { q: "What is the correct spelling of 'sad' + '-er'?", opts: ["sadder", "sader", "saddr", "saddar"], a: 0 },
+              { q: "What is the correct spelling of 'thin' + '-est'?", opts: ["thinnest", "thinest", "thinnst", "thinist"], a: 0 },
+              { q: "What is the correct spelling of 'win' + '-er' (someone who wins)?", opts: ["winner", "winer", "winnr", "winar"], a: 0 },
+              { q: "What is the correct spelling of 'wet' + '-er'?", opts: ["wetter", "weter", "wettr", "wetar"], a: 0 },
+              { q: "What is the correct spelling of 'flat' + '-est'?", opts: ["flattest", "flatest", "flattst", "flatist"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["swimmer", "swimer", "swimmr", "swimar"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: When NOT to Double (Two Vowels or Two Final Consonants)",
+            videoUrl: "",
+            guide: [
+              "Knowing when NOT to double is just as important as knowing when to double! If any part of the 1-1-1 rule is missing, do NOT double the final consonant.",
+              "First, if a word has two vowels (a vowel team like rain, clean, or read), keep just one final consonant: raining, cleaner, reading.",
+              "Second, if a word ends with two consonants (like help, fast, or cold), keep the spelling simple: helped, faster, coldest."
+            ],
+            quiz: [
+              { q: "Why do we NOT double the 'n' in 'raining'?", opts: ["The base word 'rain' has two vowels (ai), not one", "It has two syllables", "It ends in a vowel", "The suffix starts with a consonant"], a: 0 },
+              { q: "What is the correct spelling of 'clean' + '-er'?", opts: ["cleaner", "cleanner", "clener", "cleanr"], a: 0 },
+              { q: "What is the correct spelling of 'fast' + '-est'?", opts: ["fastest", "fasttest", "fastst", "fastist"], a: 0 },
+              { q: "What is the correct spelling of 'help' + '-ed'?", opts: ["helped", "helpped", "helpt", "helpd"], a: 0 },
+              { q: "What is the correct spelling of 'read' + '-ing'?", opts: ["reading", "readding", "reding", "readin"], a: 0 },
+              { q: "Which word should NOT have a doubled consonant before '-ing'?", opts: ["boating", "hopping", "sitting", "running"], a: 0 },
+              { q: "What is the correct spelling of 'cold' + '-er'?", opts: ["colder", "coldder", "coldr", "coldar"], a: 0 },
+              { q: "What is the correct spelling of 'shout' + '-ed'?", opts: ["shouted", "shoutted", "shoutd", "showted"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Never Doubling w, x, or y (snowing, boxed, playing)",
+            videoUrl: "",
+            guide: [
+              "Even when a short word looks like a 1-1-1 word, English has a golden rule: NEVER double the letters w, x, or y at the end of a word!",
+              "Why? Because w and y act like vowel helpers at the end of words, and x already represents two consonant sounds (/k/ + /s/).",
+              "So 'snow' becomes 'snowing,' 'box' becomes 'boxed,' and 'play' becomes 'playing'—never with double w, x, or y!"
+            ],
+            quiz: [
+              { q: "Which three final letters are NEVER doubled in English spelling?", opts: ["w, x, and y", "b, d, and g", "p, t, and n", "m, r, and l"], a: 0 },
+              { q: "What is the correct spelling of 'box' + '-ed'?", opts: ["boxed", "boxxed", "boxd", "boxt"], a: 0 },
+              { q: "What is the correct spelling of 'snow' + '-ing'?", opts: ["snowing", "snowwing", "snoing", "snowin"], a: 0 },
+              { q: "What is the correct spelling of 'play' + '-er'?", opts: ["player", "playyer", "plaier", "playr"], a: 0 },
+              { q: "Why is 'x' never doubled in words like 'fixing' or 'taxed'?", opts: ["The letter x already makes two sounds (/ks/)", "It is a silent letter", "It is always a vowel", "It only appears in prefixes"], a: 0 },
+              { q: "What is the correct spelling of 'mix' + '-ing'?", opts: ["mixing", "mixxing", "miksing", "mixin"], a: 0 },
+              { q: "What is the correct spelling of 'chew' + '-ed'?", opts: ["chewed", "chewwed", "chued", "chewd"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["staying", "stayying", "staing", "stayin"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Multisyllable Doubling and Stressed Syllables (beginning vs. visiting)",
+            videoUrl: "",
+            guide: [
+              "What happens when a base word has two syllables, like 'begin' or 'visit'? Look at which syllable gets the strong voice stress!",
+              "If the final syllable is stressed AND ends in one vowel + one consonant (be-GIN, for-GET, ad-MIT), double the final consonant: beginning, forgetting, admitted!",
+              "If the first syllable is stressed instead (VIS-it, O-pen, HAP-pen), do NOT double the final consonant: visiting, opened, happened."
+            ],
+            quiz: [
+              { q: "In a two-syllable word ending in 1 vowel + 1 consonant, when do you double the final consonant?", opts: ["When the stress is on the LAST syllable", "When the stress is on the FIRST syllable", "Never in two-syllable words", "Only when the word starts with a vowel"], a: 0 },
+              { q: "What is the correct spelling of 'begin' + '-ing'?", opts: ["beginning", "begining", "beginneng", "beginin"], a: 0 },
+              { q: "What is the correct spelling of 'visit' + '-ed'?", opts: ["visited", "visitted", "visitd", "visitet"], a: 0 },
+              { q: "Why does 'visited' NOT double the 't'?", opts: ["The stress is on the first syllable (VIS-it)", "It ends in a vowel", "It has two vowels together", "It is a noun"], a: 0 },
+              { q: "What is the correct spelling of 'forget' + '-ing'?", opts: ["forgetting", "forgeting", "forgettin", "forgeteng"], a: 0 },
+              { q: "What is the correct spelling of 'open' + '-ed'?", opts: ["opened", "openned", "opend", "openet"], a: 0 },
+              { q: "What is the correct spelling of 'admit' + '-ed'?", opts: ["admitted", "admited", "admitd", "admittet"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["happened", "happenned", "hapened", "happend"], a: 0 }
+            ]
+          }
+        ]
+      },
+           {
+        topic: "6. Common Suffix Transformations",
+        lessons: [
+          {
+            title: "Lesson 1: Dropping the Silent e Before Vowel Suffixes (hope -> hoping)",
+            videoUrl: "",
+            guide: [
+              "When a base word ends in a silent e (like hope, make, or smile), adding a suffix can change its spelling!",
+              "The Drop-e Rule says: Drop the silent final e before adding a suffix that starts with a vowel (-ing, -ed, -er, -able, -y).",
+              "For example: hope + ing = hoping, bake + ed = baked, drive + er = driver, and shine + y = shiny!"
+            ],
+            quiz: [
+              { q: "What should you do to a silent final 'e' before adding a vowel suffix like '-ing'?", opts: ["Drop the silent e", "Double the silent e", "Change the e to y", "Add an apostrophe"], a: 0 },
+              { q: "What is the correct spelling of 'hope' + '-ing'?", opts: ["hoping", "hopeing", "hopping", "hopeng"], a: 0 },
+              { q: "What is the correct spelling of 'smile' + '-ed'?", opts: ["smiled", "smileed", "smilled", "smild"], a: 0 },
+              { q: "What is the correct spelling of 'drive' + '-er'?", opts: ["driver", "driveer", "drivver", "drivr"], a: 0 },
+              { q: "What is the correct spelling of 'shine' + '-y'?", opts: ["shiny", "shiney", "shinny", "shiy"], a: 0 },
+              { q: "What is the correct spelling of 'use' + '-able'?", opts: ["usable", "useable", "ussable", "usible"], a: 0 },
+              { q: "Which word correctly uses the Drop-e Rule?", opts: ["making", "makeing", "makking", "maken"], a: 0 },
+              { q: "What is the correct spelling of 'cute' + '-est'?", opts: ["cutest", "cuteest", "cuttest", "cutist"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Keeping the Silent e Before Consonant Suffixes (careful, safely, movement)",
+            videoUrl: "",
+            guide: [
+              "What if a base word ends in a silent e, and the suffix starts with a CONSONANT (like -ful, -less, -ly, -ment, or -ness)?",
+              "The Keep-e Rule says: Keep the silent e when adding a suffix that begins with a consonant! The silent e stays right in place to keep the vowel before it long.",
+              "For example: care + ful = careful, safe + ly = safely, move + ment = movement, and hope + less = hopeless."
+            ],
+            quiz: [
+              { q: "When adding a suffix that starts with a CONSONANT (-ful, -ly, -ment), what happens to a silent final 'e'?", opts: ["Keep the silent e", "Drop the silent e", "Change the e to i", "Double the consonant"], a: 0 },
+              { q: "What is the correct spelling of 'care' + '-ful'?", opts: ["careful", "carful", "carefull", "carfull"], a: 0 },
+              { q: "What is the correct spelling of 'safe' + '-ly'?", opts: ["safely", "safly", "safeley", "saffely"], a: 0 },
+              { q: "What is the correct spelling of 'move' + '-ment'?", opts: ["movement", "movment", "movemant", "movemint"], a: 0 },
+              { q: "What is the correct spelling of 'hope' + '-less'?", opts: ["hopeless", "hopless", "hopeles", "hoppeless"], a: 0 },
+              { q: "What is the correct spelling of 'late' + '-ly'?", opts: ["lately", "latly", "lateley", "lattely"], a: 0 },
+              { q: "Why does 'careful' keep the 'e' while 'caring' drops the 'e'?", opts: ["-ful starts with a consonant, while -ing starts with a vowel", "careful is a noun", "caring is past tense", "They follow different vowels"], a: 0 },
+              { q: "What is the correct spelling of 'grace' + '-ful'?", opts: ["graceful", "gracful", "gracefull", "gracfull"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Changing y to i Before Suffixes (happy -> happiest, carry -> carried)",
+            videoUrl: "",
+            guide: [
+              "Words ending in a consonant + y have a special transformation! When a base word ends in a consonant + y, change the y to i before adding almost any suffix.",
+              "For example: happy + est = happiest, carry + ed = carried, easy + ly = easily, and beauty + ful = beautiful!",
+              "Always check the letter right before the y: if it is a consonant (like p in happy or r in carry), change y to i."
+            ],
+            quiz: [
+              { q: "When a word ends in a consonant + 'y', what do you change 'y' to before adding '-ed' or '-est'?", opts: ["i", "e", "a", "u"], a: 0 },
+              { q: "What is the correct spelling of 'happy' + '-est'?", opts: ["happiest", "happyest", "happyst", "hapiest"], a: 0 },
+              { q: "What is the correct spelling of 'carry' + '-ed'?", opts: ["carried", "carryed", "carryd", "caried"], a: 0 },
+              { q: "What is the correct spelling of 'easy' + '-ly'?", opts: ["easily", "easyly", "easly", "easiley"], a: 0 },
+              { q: "What is the correct spelling of 'funny' + '-er'?", opts: ["funnier", "funnyer", "funier", "funnyr"], a: 0 },
+              { q: "What is the correct spelling of 'beauty' + '-ful'?", opts: ["beautiful", "beautyful", "beautifull", "beutiful"], a: 0 },
+              { q: "What is the correct spelling of 'try' + '-ed'?", opts: ["tried", "tryed", "tryd", "tride"], a: 0 },
+              { q: "What letter must come right before 'y' to trigger the y-to-i rule?", opts: ["A consonant", "A vowel", "A silent e", "A double vowel"], a: 0 }
+            ]
+          },
+            {
+            title: "Lesson 4: Keeping y Before -ing or After a Vowel (crying, played, enjoying)",
+            videoUrl: "",
+            guide: [
+              "There are two smart exceptions where you KEEP the y instead of changing it to i!",
+              "First, never change y to i before adding -ing—otherwise you would end up with two i's in a row! So cry + ing = crying, and study + ing = studying.",
+              "Second, if a VOWEL comes right before the y (like ay, ey, or oy), keep the y for all suffixes: play + ed = played, enjoy + ing = enjoying, and joy + ful = joyful."
+            ],
+            quiz: [
+              { q: "Why do we keep the 'y' when adding '-ing' to 'cry' (crying)?", opts: ["To avoid having two i's in a row ('criing')", "Because cry starts with c", "Because -ing is a consonant suffix", "Because y is silent"], a: 0 },
+              { q: "What is the correct spelling of 'study' + '-ing'?", opts: ["studying", "studiing", "studing", "studyng"], a: 0 },
+              { q: "What is the correct spelling of 'play' + '-ed'?", opts: ["played", "plaied", "playd", "plaid"], a: 0 },
+              { q: "Why does 'played' keep the 'y' instead of changing to 'i'?", opts: ["A vowel ('a') comes right before the 'y'", "It has only one syllable", "It is an irregular verb", "It ends in -ed"], a: 0 },
+              { q: "What is the correct spelling of 'enjoy' + '-ed'?", opts: ["enjoyed", "enjoied", "enjoyd", "enjoed"], a: 0 },
+              { q: "What is the correct spelling of 'joy' + '-ful'?", opts: ["joyful", "joiful", "joyfull", "joifull"], a: 0 },
+              { q: "What is the correct spelling of 'try' + '-ing'?", opts: ["trying", "triing", "tring", "tryng"], a: 0 },
+              { q: "Which word is spelled correctly?", opts: ["stayed", "staied", "stayd", "staid"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Plural Transformations (-es, -ies, and -ves)",
+            videoUrl: "",
+            guide: [
+              "Turning singular nouns into plurals (more than one) uses three important suffix transformations!",
+              "Add -es to nouns ending in s, x, z, ch, or sh (boxes, dishes, watches). For nouns ending in a consonant + y, change y to i and add -es (baby -> babies, city -> cities).",
+              "Finally, for many nouns ending in f or fe, change the f/fe to v and add -es (leaf -> leaves, wolf -> wolves, knife -> knives)!"
+            ],
+            quiz: [
+              { q: "What is the plural of 'baby'?", opts: ["babies", "babys", "babyes", "babes"], a: 0 },
+              { q: "What is the plural of 'leaf'?", opts: ["leaves", "leafs", "leafes", "leavs"], a: 0 },
+              { q: "Which suffix is added to 'box' and 'dish' to make them plural?", opts: ["-es (boxes, dishes)", "-s (boxs, dishs)", "-ies (boxies, dishies)", "-ves (boves, disves)"], a: 0 },
+              { q: "What is the plural of 'city'?", opts: ["cities", "citys", "cityes", "cites"], a: 0 },
+              { q: "What is the plural of 'wolf'?", opts: ["wolves", "wolfs", "wolfes", "wolvs"], a: 0 },
+              { q: "What is the plural of 'toy' (vowel + y)?", opts: ["toys", "toies", "toyes", "toiz"], a: 0 },
+              { q: "What is the plural of 'watch'?", opts: ["watches", "watchs", "watchies", "watchves"], a: 0 },
+              { q: "What is the plural of 'knife'?", opts: ["knives", "knifes", "knifees", "knifs"], a: 0 }
+            ]
+          }
+        ]
+      }
+    ];
+      let activeUnit = 0;
+    let activeLesson = 0;
+    let selectedAnswers = {};
+    let totalGems = Number(localStorage.getItem("sai_gems")) || 0;
+    let completedQuizzes = JSON.parse(localStorage.getItem("sai_mod_spelling_done") || "[]");
+
+    document.getElementById("nav-gems").textContent = totalGems;
+
+    function renderUnits() {
+      const grid = document.getElementById("units-grid");
+      grid.innerHTML = unitsData.map((u, idx) => `
+        <button class="unit-card ${idx === activeUnit ? "active" : ""}" onclick="selectUnit(${idx})">
+          <div class="unit-meta">Unit ${idx + 1} &bull; ${u.lessons.length} Lessons</div>
+          <div class="unit-title">${u.topic}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderSidebar() {
+      const unit = unitsData[activeUnit];
+      document.getElementById("sidebar-topic").textContent = unit.topic.toUpperCase();
+      const list = document.getElementById("lesson-list");
+      list.innerHTML = unit.lessons.map((l, idx) => `
+        <button class="lesson-btn ${idx === activeLesson ? "active" : ""}" onclick="selectLesson(${idx})">
+          ${l.title}
+        </button>
+      `).join("");
+    }
+
+    function renderLesson() {
+      const unit = unitsData[activeUnit];
+      const lesson = unit.lessons[activeLesson];
+
+      document.getElementById("unit-pill").textContent = unit.topic;
+      document.getElementById("lesson-heading").textContent = lesson.title;
+
+      const videoBox = document.getElementById("video-box");
+      if (lesson.videoUrl) {
+        videoBox.innerHTML = `<iframe src="${lesson.videoUrl}" allowfullscreen></iframe>`;
+      } else {
+        videoBox.innerHTML = `
+          <div class="video-header-row">
+            <div class="video-avatar">S</div>
+            <div>
+              <div class="video-title">Moderate Spelling Video Lecture</div>
+              <div class="video-author">CyberSai24</div>
+            </div>
+          </div>
+          <div class="yt-play-center">
+            <div class="yt-play-btn"><div class="yt-triangle"></div></div>
+          </div>
+        `;
+      }
+
+      document.getElementById("guide-content").innerHTML = lesson.guide
+        .map(p => `<p>${p}</p>`)
+        .join("");
+
+      selectedAnswers = {};
+      document.getElementById("score-msg").textContent = "";
+      renderQuiz(false);
+    }
+
+    function renderQuiz(submitted) {
+      const lesson = unitsData[activeUnit].lessons[activeLesson];
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = lesson.quiz.map((item, qIdx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = "opt-btn";
+          if (!submitted && selectedAnswers[qIdx] === oIdx) {
+            cls += " selected";
+          } else if (submitted) {
+            if (oIdx === item.a) cls += " correct";
+            else if (selectedAnswers[qIdx] === oIdx) cls += " wrong";
+          }
+          return `<button class="${cls}" onclick="pickOption(${qIdx}, ${oIdx}, ${submitted})">${opt}</button>`;
+        }).join("");
+
+        return `
+          <div class="q-card">
+            <div class="q-title">${qIdx + 1}. ${item.q}</div>
+            <div class="opt-list">${optsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pickOption(qIdx, oIdx, submitted) {
+      if (submitted) return;
+      selectedAnswers[qIdx] = oIdx;
+      renderQuiz(false);
+    }
+
+    function submitQuiz() {
+      const lesson = unitsData[activeUnit].lessons[activeLesson];
+      let right = 0;
+      lesson.quiz.forEach((item, idx) => {
+        if (selectedAnswers[idx] === item.a) right++;
+      });
+
+      const gems = right * 7;
+      const quizId = `${activeUnit}-${activeLesson}`;
+      if (!completedQuizzes.includes(quizId)) {
+        totalGems += gems;
+        completedQuizzes.push(quizId);
+        localStorage.setItem("sai_gems", totalGems);
+        localStorage.setItem("sai_mod_spelling_done", JSON.stringify(completedQuizzes));
+        document.getElementById("nav-gems").textContent = totalGems;
+      }
+
+      document.getElementById("score-msg").textContent =
+        `You got ${right} / ${lesson.quiz.length} right (+${gems} Gems)!`;
+      renderQuiz(true);
+    }
+
+    function selectUnit(idx) {
+      activeUnit = idx;
+      activeLesson = 0;
+      renderUnits();
+      renderSidebar();
+      renderLesson();
+    }
+
+    function selectLesson(idx) {
+      activeLesson = idx;
+      renderSidebar();
+      renderLesson();
+    }
+
+    renderUnits();
+    renderSidebar();
+    renderLesson();
+  </script>
+</body>
+</html>
+    .lesson-btn.active { background-color: #232a36; border-color: #3b82f6; color: #ffffff; font-weight: 600; }
