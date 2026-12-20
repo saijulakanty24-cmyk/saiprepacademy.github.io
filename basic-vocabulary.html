@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Basic Vocabulary - SAI Education</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background-color: #181818; color: #f3f4f6; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; padding: 0 24px 80px; line-height: 1.6; }
+    .navbar { max-width: 1180px; margin: 0 auto 24px; padding: 16px 0; border-bottom: 1px solid #2e2e2e; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+    .nav-brand { font-size: 1.25rem; font-weight: 800; color: #ffffff; text-decoration: none; letter-spacing: -0.02em; }
+    .nav-brand span { color: #3b82f6; }
+    .nav-links { display: flex; align-items: center; gap: 20px; }
+    .nav-links a { color: #a1a1aa; text-decoration: none; font-size: 0.92rem; font-weight: 600; transition: color 0.15s ease; }
+    .nav-links a:hover { color: #ffffff; }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 2.2rem; font-weight: 800; color: #ffffff; margin-bottom: 8px; }
+    header p { color: #a1a1aa; font-size: 0.95rem; }
+    .units-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 26px; }
+    @media (max-width: 900px) { .units-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 600px) { .units-grid { grid-template-columns: 1fr; } }
+    .unit-card { background-color: #212121; border: 1.5px solid #303030; border-radius: 10px; padding: 16px 20px; text-align: left; cursor: pointer; transition: border-color 0.15s ease, background-color 0.15s ease; }
+    .unit-card:hover { border-color: #52525b; }
+    .unit-card.active { border-color: #3b82f6; background-color: #23272f; }
+    .unit-meta { font-size: 0.78rem; font-weight: 600; color: #60a5fa; margin-bottom: 4px; }
+    .unit-title { font-size: 1rem; font-weight: 700; color: #ffffff; }
+    .workspace { display: grid; grid-template-columns: 270px 1fr; gap: 22px; align-items: start; }
+    @media (max-width: 850px) { .workspace { grid-template-columns: 1fr; } }
+    .sidebar { background-color: #212121; border: 1px solid #303030; border-radius: 10px; padding: 18px 14px; }
+    .sidebar-header { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #a1a1aa; margin-bottom: 12px; padding-left: 8px; }
+    .lesson-list { display: flex; flex-direction: column; gap: 6px; }
+    .lesson-btn { background: transparent; border: 1px solid transparent; border-radius: 8px; padding: 10px 12px; color: #d4d4d8; font-size: 0.86rem; text-align: left; cursor: pointer; line-height: 1.4; }
+    .lesson-btn:hover { background-color: #2a2a2a; }
+    .lesson-btn.active { background-color: #232a36; border-color: #3b82f6; color: #ffffff; font-weight: 600; }
+      .lesson-pane { background-color: #212121; border: 1px solid #303030; border-radius: 10px; padding: 26px 30px; }
+    .unit-pill { display: inline-block; background-color: #232d3f; color: #60a5fa; font-size: 0.76rem; font-weight: 600; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
+    .lesson-heading { font-size: 1.65rem; font-weight: 800; color: #ffffff; margin-bottom: 18px; }
+    .video-box { width: 100%; aspect-ratio: 16 / 9; background-color: #111111; border: 1px solid #303030; border-radius: 8px; margin-bottom: 28px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: 16px; }
+    .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: none; }
+    .video-header-row { display: flex; align-items: center; gap: 10px; z-index: 2; }
+    .video-avatar { width: 34px; height: 34px; border-radius: 50%; background-color: #27272a; border: 1px solid #3f3f46; display: flex; align-items: center; justify-content: center; color: #ef4444; font-weight: 800; font-size: 0.9rem; }
+    .video-title { font-size: 0.95rem; font-weight: 600; color: #ffffff; }
+    .video-author { font-size: 0.75rem; color: #a1a1aa; }
+    .yt-play-center { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+    .yt-play-btn { width: 64px; height: 44px; background-color: #ff0000; border-radius: 12px; display: flex; align-items: center; justify-content: center; }
+    .yt-triangle { width: 0; height: 0; border-top: 9px solid transparent; border-bottom: 9px solid transparent; border-left: 16px solid #ffffff; margin-left: 3px; }
+    .guide-section { margin-bottom: 32px; padding-bottom: 26px; border-bottom: 1px solid #303030; }
+    .guide-section h3 { font-size: 1.2rem; font-weight: 700; color: #ffffff; margin-bottom: 14px; }
+    .guide-section p { color: #d4d4d8; font-size: 0.95rem; margin-bottom: 14px; }
+    .guide-section p:last-child { margin-bottom: 0; }
+    .quiz-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .quiz-top h3 { font-size: 1.2rem; font-weight: 700; color: #ffffff; }
+    .gems-pill { display: inline-flex; align-items: center; gap: 6px; background-color: #1e293b; border: 1px solid #3b82f6; color: #93c5fd; font-size: 0.8rem; font-weight: 600; padding: 5px 12px; border-radius: 999px; }
+    .q-card { background-color: #1a1a1a; border: 1px solid #2e2e2e; border-radius: 10px; padding: 18px 20px; margin-bottom: 16px; }
+    .q-title { font-size: 0.96rem; font-weight: 700; color: #ffffff; margin-bottom: 14px; }
+    .opt-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn { background-color: #262626; border: 1px solid #363636; border-radius: 8px; padding: 12px 16px; color: #e4e4e7; font-size: 0.92rem; text-align: left; cursor: pointer; transition: background-color 0.12s ease, border-color 0.12s ease; }
+    .opt-btn:hover { background-color: #2f2f2f; }
+    .opt-btn.selected { background-color: #232d3f; border-color: #3b82f6; color: #ffffff; font-weight: 600; }
+    .opt-btn.correct { background-color: rgba(16, 185, 129, 0.2); border-color: #10b981; color: #6ee7b7; font-weight: 600; }
+    .opt-btn.wrong { background-color: rgba(239, 68, 68, 0.2); border-color: #ef4444; color: #fca5a5; }
+    .quiz-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 20px; gap: 12px; }
+    .score-msg { font-size: 0.95rem; font-weight: 600; color: #60a5fa; }
+    .submit-btn { background-color: #10b981; color: #ffffff; border: none; border-radius: 8px; padding: 12px 24px; font-size: 0.95rem; font-weight: 700; cursor: pointer; margin-left: auto; }
+    .submit-btn:hover { background-color: #059669; }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <a href="index.html" class="nav-brand"><span>SAI</span> Education</a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="course.html">Courses</a>
+      <a href="vocabulary.html">&larr; Back to Vocabulary</a>
+      <span class="gems-pill">&#128142; <span id="nav-gems">0</span> Gems</span>
+    </div>
+  </nav>
+
+  <div class="container">
+    <header>
+      <h1>Basic Vocabulary</h1>
+      <p>Choose a unit below, watch the video lesson, read the detailed study guide, and earn 7 gems for every quiz question you answer right.</p>
+    </header>
+
+    <div class="units-grid" id="units-grid"></div>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-header" id="sidebar-topic">1. TIER 1 FOUNDATIONAL WORDS</div>
+        <div class="lesson-list" id="lesson-list"></div>
+      </aside>
+
+      <main class="lesson-pane">
+        <div class="unit-pill" id="unit-pill">1. Tier 1 Foundational Words</div>
+        <h2 class="lesson-heading" id="lesson-heading">Lesson 1: Everyday Action Words</h2>
+        <div class="video-box" id="video-box"></div>
+        <div class="guide-section">
+          <h3>Detailed Lesson Overview</h3>
+          <div id="guide-content"></div>
+        </div>
+        <div>
+          <div class="quiz-top">
+            <h3>Practice Quiz (8 Questions)</h3>
+            <div class="gems-pill">&#128142; +7 Gems per correct answer</div>
+          </div>
+          <div id="quiz-container"></div>
+          <div class="quiz-bottom">
+            <div class="score-msg" id="score-msg"></div>
+            <button class="submit-btn" onclick="submitQuiz()">Submit Quiz</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script>
+    const unitsData = [
+      {
+        topic: "1. Tier 1 Foundational Words",
+        lessons: [
+          {
+            title: "Lesson 1: Everyday Action Words",
+            videoUrl: "",
+            guide: [
+              "Tier 1 words are the basic, everyday words we hear and use in normal conversations! Learning to recognize and understand action words helps you follow directions and tell clear stories.",
+              "Words like carry, build, share, and climb name things people and animals do every day. When you carry a backpack, you hold and move it from one place to another.",
+              "When you share toys or snacks with a friend, you divide what you have so everyone gets a turn."
+            ],
+            quiz: [
+              { q: "What does the word 'carry' mean?", opts: ["To hold and move something", "To drop something on the floor", "To sleep quietly", "To hide under a bed"], a: 0 },
+              { q: "If you 'build' a tower with blocks, what are you doing?", opts: ["Putting pieces together to make something", "Knocking everything down", "Painting a picture", "Counting numbers"], a: 0 },
+              { q: "What does it mean to 'share' your crayons?", opts: ["Letting others use them with you", "Keeping them all to yourself", "Throwing them away", "Breaking them in half"], a: 0 },
+              { q: "Which word means moving upward using your hands and feet?", opts: ["Climb", "Crawl", "Float", "Slide"], a: 0 },
+              { q: "When you 'listen' to your teacher, what are you doing?", opts: ["Paying attention to sounds and words", "Talking loudly", "Closing your eyes", "Running outside"], a: 0 },
+              { q: "What does the action word 'gather' mean?", opts: ["To bring things together in one place", "To scatter things everywhere", "To erase a board", "To jump over a puddle"], a: 0 },
+              { q: "Which word means helping someone do a job?", opts: ["Assist", "Ignore", "Forget", "Delay"], a: 0 },
+              { q: "If you 'fold' a piece of paper, what do you do?", opts: ["Bend one part over another", "Tear it into tiny pieces", "Color it blue", "Tape it to the wall"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Everyday Describing Words",
+            videoUrl: "",
+            guide: [
+              "Describing words (called adjectives) tell us how something looks, feels, sounds, or tastes! Using clear describing words paints a picture in the reader's mind.",
+              "Words like smooth, rough, heavy, and empty tell us about objects around us. A glass marble feels smooth, while tree bark feels rough.",
+              "A box filled with bricks is heavy, while a box with nothing inside at all is empty!"
+            ],
+            quiz: [
+              { q: "How does a polished glass marble feel?", opts: ["Smooth", "Rough", "Sticky", "Sharp"], a: 0 },
+              { q: "What word describes a box with nothing inside?", opts: ["Empty", "Full", "Crowded", "Heavy"], a: 0 },
+              { q: "Which word describes a rock that is very hard to lift?", opts: ["Heavy", "Light", "Soft", "Tiny"], a: 0 },
+              { q: "What does the word 'bright' describe?", opts: ["Something giving off lots of light", "A very dark room", "A quiet whisper", "Cold ice"], a: 0 },
+              { q: "Which word describes a library where nobody is talking?", opts: ["Quiet", "Noisy", "Loud", "Wild"], a: 0 },
+              { q: "How does sandpaper or tree bark feel?", opts: ["Rough", "Silky", "Slippery", "Wet"], a: 0 },
+              { q: "What word describes cocoa that has just been warmed up?", opts: ["Warm", "Frozen", "Icy", "Chilly"], a: 0 },
+              { q: "Which word describes a towel right after it falls in a pool?", opts: ["Wet", "Dry", "Dusty", "Crisp"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Family and Community Words",
+            videoUrl: "",
+            guide: [
+              "Community words name the people who live, work, and help in our neighborhoods and schools! Knowing these words helps you talk about the people around you.",
+              "A neighbor is someone who lives near your home, while a teammate is someone who plays on the same sports team with you.",
+              "Community helpers—like firefighters, librarians, and nurses—work together to keep everyone safe, healthy, and learning."
+            ],
+            quiz: [
+              { q: "Who is a 'neighbor'?", opts: ["Someone who lives near your home", "Someone who lives across the ocean", "A wild animal in the forest", "A cartoon character"], a: 0 },
+              { q: "What is a 'community'?", opts: ["A group of people living and working in the same area", "A single empty house", "A type of weather", "A playground slide"], a: 0 },
+              { q: "Who is a 'teammate'?", opts: ["Someone who plays on the same team as you", "A person you have never met", "The referee of a game", "A bus driver"], a: 0 },
+              { q: "What does a 'librarian' do?", opts: ["Helps people find and borrow books", "Flies airplanes", "Bakes wedding cakes", "Fixes broken cars"], a: 0 },
+              { q: "Which word means a person who shows the way or guides a group?", opts: ["Leader", "Stranger", "Passenger", "Visitor"], a: 0 },
+              { q: "Who is a 'guest'?", opts: ["Someone invited to visit your home or event", "The owner of the house", "A mail carrier", "A grocery store clerk"], a: 0 },
+              { q: "What does the word 'relative' mean?", opts: ["A member of your family, like an aunt or cousin", "A brand-new toy", "A school bus", "A rainy afternoon"], a: 0 },
+              { q: "Which word names a person who helps others without being paid?", opts: ["Volunteer", "Customer", "Tourist", "Driver"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Home and School Object Words",
+            videoUrl: "",
+            guide: [
+              "Every day at home and in the classroom, you use dozens of everyday objects! Naming these items accurately makes your speaking and writing clear.",
+              "In your bedroom, a pillow rests under your head and a blanket keeps you warm. In your kitchen, a drawer holds spoons and forks.",
+              "At school, a shelf holds books, a backpack carries your folders, and a sharpener keeps your pencil point ready for writing."
+            ],
+            quiz: [
+              { q: "What is a 'shelf' used for?", opts: ["Holding books or objects on a wall or bookcase", "Sweeping the floor", "Cooking soup", "Watering plants"], a: 0 },
+              { q: "What do you rest your head on when you sleep?", opts: ["Pillow", "Blanket", "Rug", "Curtain"], a: 0 },
+              { q: "Where do you keep spoons, forks, or socks inside furniture?", opts: ["Drawer", "Ceiling", "Window", "Doorbell"], a: 0 },
+              { q: "Which school item holds loose papers together?", opts: ["Folder", "Eraser", "Ruler", "Crayon"], a: 0 },
+              { q: "What is a 'blanket' used for?", opts: ["Keeping warm while resting or sleeping", "Writing on a chalkboard", "Cutting paper", "Opening a locked door"], a: 0 },
+              { q: "Which object hangs over a window to block sunlight?", opts: ["Curtain", "Carpet", "Cushion", "Towel"], a: 0 },
+              { q: "What do you use to carry your lunch and books on your shoulders?", opts: ["Backpack", "Lunchbox", "Pencil case", "Bookmark"], a: 0 },
+              { q: "Which item keeps your place in a chapter book?", opts: ["Bookmark", "Stapler", "Glue stick", "Scissors"], a: 0 }
+            ]
+          },
+           {
+            title: "Lesson 5: Nature and Weather Words",
+            videoUrl: "",
+            guide: [
+              "Nature and weather words describe the outdoors, the sky, and the changing seasons! Noticing these words helps you talk about the world outside your window.",
+              "A gentle wind is called a breeze, while a small pool of rainwater on the sidewalk is a puddle. When sunlight is blocked by an object, it creates a dark shadow on the ground.",
+              "A forest is a large area covered with many trees, and a stream is a small, narrow river of flowing water."
+            ],
+            quiz: [
+              { q: "What is a 'breeze'?", opts: ["A light, gentle wind", "A heavy snowstorm", "A loud clap of thunder", "A hot desert"], a: 0 },
+              { q: "What is a 'puddle'?", opts: ["A small pool of water on the ground after rain", "A giant ocean wave", "A mountain peak", "A fluffy white cloud"], a: 0 },
+              { q: "How is a 'shadow' made?", opts: ["When an object blocks light", "When rain freezes into ice", "When leaves fall in autumn", "When wind blows sand"], a: 0 },
+              { q: "What is a 'forest'?", opts: ["A large area thick with trees and plants", "A sandy beach by the sea", "A busy city street", "An indoor swimming pool"], a: 0 },
+              { q: "What is a 'stream'?", opts: ["A small, narrow flowing body of water", "A tall brick building", "A frozen ice cube", "A dry rock"], a: 0 },
+              { q: "Which word names the four parts of the year (spring, summer, fall, winter)?", opts: ["Seasons", "Months", "Hours", "Weekends"], a: 0 },
+              { q: "What is 'soil'?", opts: ["The top layer of earth where plants grow", "Clean drinking water", "Freshly fallen snow", "A metal fence"], a: 0 },
+              { q: "Which word describes thick mist low to the ground that makes it hard to see?", opts: ["Fog", "Sunshine", "Rainbow", "Hail"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Food and Kitchen Words",
+            videoUrl: "",
+            guide: [
+              "Food and kitchen words help us talk about meals, cooking, and how our bodies feel before and after eating!",
+              "When your stomach growls for food, you feel hungry. When your mouth feels dry and you need water, you feel thirsty.",
+              "A recipe is a set of step-by-step instructions that tells you which ingredients to mix together to bake or cook a dish."
+            ],
+            quiz: [
+              { q: "What does the word 'thirsty' mean?", opts: ["Needing something to drink", "Needing to take a nap", "Feeling very cold", "Wanting to run outside"], a: 0 },
+              { q: "What is a 'recipe'?", opts: ["Instructions for cooking or baking a food", "A list of library books", "A map of a zoo", "A song on the radio"], a: 0 },
+              { q: "What are 'ingredients'?", opts: ["The separate foods mixed together to make a dish", "Plates and cups on a table", "Toys in a playroom", "Clothes in a closet"], a: 0 },
+              { q: "Which word means a small amount of food eaten between meals?", opts: ["Snack", "Feast", "Banquet", "Grocery"], a: 0 },
+              { q: "How do you feel when your stomach is empty and wants food?", opts: ["Hungry", "Sleepy", "Bored", "Dizzy"], a: 0 },
+              { q: "What does it mean to 'stir' soup in a pot?", opts: ["Move a spoon around in circles to mix it", "Pour it down the sink", "Freeze it into ice", "Cut it with scissors"], a: 0 },
+              { q: "Which food group includes apples, bananas, and berries?", opts: ["Fruit", "Grains", "Dairy", "Spices"], a: 0 },
+              { q: "What word describes food that tastes sweet like honey or sugar?", opts: ["Sweet", "Sour", "Salty", "Bitter"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Time and Calendar Words",
+            videoUrl: "",
+            guide: [
+              "Time and calendar words help us organize our days, weeks, and memories! They tell us whether something happened in the past, is happening now, or will happen later.",
+              "Yesterday means the day right before today, while tomorrow means the day right after today.",
+              "The five days you go to school are weekdays, and Saturday and Sunday together are called the weekend."
+            ],
+            quiz: [
+              { q: "What does 'yesterday' mean?", opts: ["The day right before today", "The day right after today", "Next month", "Early this morning"], a: 0 },
+              { q: "What does 'tomorrow' mean?", opts: ["The day right after today", "The day before today", "Last year", "Lunchtime"], a: 0 },
+              { q: "Which two days make up the 'weekend'?", opts: ["Saturday and Sunday", "Monday and Tuesday", "Wednesday and Thursday", "Thursday and Friday"], a: 0 },
+              { q: "Which part of the day comes right after noon?", opts: ["Afternoon", "Midnight", "Dawn", "Sunrise"], a: 0 },
+              { q: "What does the word 'midnight' mean?", opts: ["12:00 at night", "12:00 during the day", "Time for breakfast", "Right after school"], a: 0 },
+              { q: "How many days are in one 'week'?", opts: ["7 days", "5 days", "10 days", "30 days"], a: 0 },
+              { q: "What word means 'at the present time' or 'right this second'?", opts: ["Now", "Later", "Soon", "Once"], a: 0 },
+              { q: "Which time of day is when the sun first comes up?", opts: ["Morning", "Evening", "Night", "Midnight"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "2. Tier 2 Foundational Words",
+        lessons: [
+          {
+            title: "Lesson 1: Words for Describing Feelings",
+            videoUrl: "",
+            guide: [
+              "Tier 2 words are rich, grown-up vocabulary words that appear in storybooks and school lessons! Instead of only saying 'happy' or 'mad,' Tier 2 words describe exact feelings.",
+              "When you are eager to learn or find out about something new, you feel curious. When you feel thankful for someone's kindness, you feel grateful.",
+              "When something is hard and makes you feel annoyed, you feel frustrated—and when a worry finally goes away, you feel relieved!"
+            ],
+            quiz: [
+              { q: "What does it mean to feel 'curious'?", opts: ["Eager to learn or find out about something", "Very sleepy and tired", "Angry about losing a game", "Scared of the dark"], a: 0 },
+              { q: "If you feel 'grateful' when a friend shares with you, how do you feel?", opts: ["Thankful", "Jealous", "Confused", "Bored"], a: 0 },
+              { q: "When a puzzle is hard and keeps going wrong, you might feel:", opts: ["Frustrated", "Relieved", "Sleepy", "Proud"], a: 0 },
+              { q: "How do you feel when a big worry finally goes away?", opts: ["Relieved", "Nervous", "Furious", "Lonely"], a: 0 },
+              { q: "What does it mean to feel 'proud'?", opts: ["Pleased with something good you or someone else did", "Worried about a test", "Sick with a cold", "Hungry for dinner"], a: 0 },
+              { q: "If you have butterflies in your stomach before a play, you feel:", opts: ["Nervous", "Relaxed", "Bored", "Grateful"], a: 0 },
+              { q: "Which word means feeling cheerful and full of joy?", opts: ["Delighted", "Gloomy", "Anxious", "Weary"], a: 0 },
+              { q: "What does 'calm' mean?", opts: ["Peaceful and not upset or excited", "Loud and wild", "Rushing in a hurry", "Very angry"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Words for Looking and Noticing",
+            videoUrl: "",
+            guide: [
+              "Authors use specific Tier 2 words to show how a character looks at something! Each word tells us whether someone looked quickly or studied something carefully.",
+              "To glance means to take a very quick look. To observe or inspect means to look closely and carefully at every detail.",
+              "When you find something for the very first time, you discover it!"
+            ],
+            quiz: [
+              { q: "What does it mean to 'glance' at the clock?", opts: ["To take a very quick look", "To stare at it for an hour", "To break it open", "To hide it in a bag"], a: 0 },
+              { q: "What does a scientist do when they 'observe' a butterfly?", opts: ["Watch it closely and carefully", "Chase it away", "Ignore it completely", "Draw on it"], a: 0 },
+              { q: "To 'inspect' your bicycle tires means to:", opts: ["Check them carefully for problems", "Paint them purple", "Ride down a hill fast", "Leave them in the rain"], a: 0 },
+              { q: "What does it mean to 'discover' a hidden trail?", opts: ["To find something for the first time", "To get lost in the woods", "To close a gate", "To forget a map"], a: 0 },
+              { q: "Which word means 'to spot or become aware of something'?", opts: ["Notice", "Forget", "Erase", "Avoid"], a: 0 },
+              { q: "If you 'search' for your missing shoe, what are you doing?", opts: ["Looking carefully everywhere to find it", "Buying new shoes", "Sitting still on a chair", "Tying your laces"], a: 0 },
+              { q: "What does 'gaze' mean?", opts: ["To look steadily at something for a long time", "To blink really fast", "To close both eyes", "To peek through a keyhole"], a: 0 },
+              { q: "Which word means 'to look briefly through a small opening'?", opts: ["Peek", "Stare", "Inspect", "Examine"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Words for Talking and Explaining",
+            videoUrl: "",
+            guide: [
+              "Instead of repeating the word 'said' over and over, great writers use Tier 2 speaking words that show how someone spoke!",
+              "To whisper means to speak very softly using your breath. To announce means to share important news out loud to a group.",
+              "When you explain something, you make it clear and easy for someone else to understand."
+            ],
+            quiz: [
+              { q: "What does it mean to 'announce' the winner of a contest?", opts: ["To tell everyone out loud", "To keep it a secret forever", "To whisper to one person", "To write it in invisible ink"], a: 0 },
+              { q: "When you 'explain' a game to a friend, what do you do?", opts: ["Make the rules clear so they understand", "Walk away without talking", "Change all the rules", "Hide the game pieces"], a: 0 },
+              { q: "What does it mean to 'reply' to a question?", opts: ["To answer back", "To ask another question", "To stay silent", "To walk out the door"], a: 0 },
+              { q: "Which word means 'to tell what something looks, sounds, or feels like'?", opts: ["Describe", "Interrupt", "Mumble", "Forget"], a: 0 },
+              { q: "How do you speak when you 'whisper' in a quiet room?", opts: ["Very softly without using your loud voice", "Shouting across the street", "Singing a loud song", "Laughing out loud"], a: 0 },
+              { q: "What does it mean to 'exclaim' something?", opts: ["To say it suddenly with strong feeling or excitement", "To yawn while talking", "To mumble quietly", "To write a letter"], a: 0 },
+              { q: "When two people 'discuss' an idea, what are they doing?", opts: ["Talking about it together", "Shouting angrily", "Ignoring each other", "Taking a nap"], a: 0 },
+              { q: "Which word means 'to speak in a low, unclear voice'?", opts: ["Mumble", "Announce", "Shout", "Cheer"], a: 0 }
+            ]
+          },
+            {
+            title: "Lesson 4: Words for Size and Amount",
+            videoUrl: "",
+            guide: [
+              "Tier 2 words for size and amount help us describe things much more clearly than just saying 'big' or 'little'!",
+              "Something enormous or gigantic is huge in size. Something microscopic or tiny is super small.",
+              "When there is plenty of something, it is abundant. When there is very little of something left, it is scarce."
+            ],
+            quiz: [
+              { q: "What does the word 'enormous' mean?", opts: ["Extremely large or huge", "As small as an ant", "Light as a feather", "Completely empty"], a: 0 },
+              { q: "If water is 'scarce' in a dry desert, what does that mean?", opts: ["There is very little of it available", "It is flooding everywhere", "It is falling from the sky", "It is frozen into icebergs"], a: 0 },
+              { q: "What does 'abundant' mean?", opts: ["More than enough; plentiful", "Hardly any left", "Broken into pieces", "Hidden underground"], a: 0 },
+              { q: "If you eat the 'entire' pizza, how much did you eat?", opts: ["All of it; the whole thing", "Just one tiny crumb", "Half of one slice", "None at all"], a: 0 },
+              { q: "What does 'equal' mean?", opts: ["The exact same amount or value", "One side much bigger", "Completely different", "Missing a piece"], a: 0 },
+              { q: "Which word means 'extremely small'?", opts: ["Tiny", "Massive", "Giant", "Immense"], a: 0 },
+              { q: "What is a 'portion' of food?", opts: ["A part or serving of a larger amount", "An empty plate", "A grocery store", "A dirty fork"], a: 0 },
+              { q: "Which word means 'to grow larger in size or number'?", opts: ["Expand", "Shrink", "Vanish", "Divide"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Words for Effort and Action",
+            videoUrl: "",
+            guide: [
+              "Stories and school projects are full of words that describe working hard, trying new things, and teaming up with others!",
+              "To attempt means to try to do something. When you finish a goal you worked hard for, you accomplish it.",
+              "When classmates cooperate, they work together peacefully toward the same goal."
+            ],
+            quiz: [
+              { q: "What does it mean to 'attempt' a tricky jump?", opts: ["To try to do it", "To give up before starting", "To watch someone else", "To walk backwards"], a: 0 },
+              { q: "When you 'accomplish' a goal, what have you done?", opts: ["Finished it successfully", "Forgotten all about it", "Made a big mess", "Started over from zero"], a: 0 },
+              { q: "What does it mean when teammates 'cooperate'?", opts: ["They work together nicely to get a job done", "They argue over who goes first", "They quit the game", "They work completely alone"], a: 0 },
+              { q: "If you 'improve' your handwriting, what happens?", opts: ["It gets better than before", "It becomes messy", "You stop writing", "You lose your pencil"], a: 0 },
+              { q: "What does it mean to 'struggle' with a heavy box?", opts: ["To have a hard time and work with great effort", "To lift it with one finger", "To toss it easily", "To leave it untouched"], a: 0 },
+              { q: "Why do musicians 'practice' every day?", opts: ["To do an activity repeatedly to get better at it", "To break their instruments", "To forget the notes", "To avoid playing"], a: 0 },
+              { q: "Which word means 'to keep trying even when something is hard'?", opts: ["Persevere", "Quit", "Hesitate", "Surrender"], a: 0 },
+              { q: "What does 'prepare' mean?", opts: ["To get ready ahead of time", "To clean up afterward", "To arrive late", "To sleep through an alarm"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Words for Thinking and Choosing",
+            videoUrl: "",
+            guide: [
+              "Every day your brain uses important thinking skills! Tier 2 thinking words describe how we make choices, solve puzzles, and plan ahead.",
+              "To compare two things means to look at how they are alike and how they are different. To predict means to make a smart guess about what will happen next.",
+              "When you finally make up your mind between two choices, you decide!"
+            ],
+            quiz: [
+              { q: "What does it mean to 'predict' what will happen next in a story?", opts: ["To make a smart guess using clues", "To read the last page first", "To close the book", "To forget the characters"], a: 0 },
+              { q: "When you 'compare' an apple and an orange, what do you do?", opts: ["Look at how they are alike and different", "Eat them both in one bite", "Throw them away", "Plant their seeds"], a: 0 },
+              { q: "What does it mean to 'decide'?", opts: ["To make up your mind and choose", "To stay confused forever", "To ask someone else to pick", "To forget the question"], a: 0 },
+              { q: "When you 'solve' a riddle, what have you done?", opts: ["Found the right answer", "Made up a new riddle", "Given up", "Lost the clue"], a: 0 },
+              { q: "What does it mean to 'wonder' about the stars?", opts: ["To feel curious and think about how or why something works", "To fall fast asleep", "To look at your shoes", "To count to ten"], a: 0 },
+              { q: "Which word means 'to keep something in your mind from the past'?", opts: ["Remember", "Forget", "Ignore", "Erase"], a: 0 },
+              { q: "What does it mean to 'select' a book at the library?", opts: ["To pick or choose one", "To rip the cover", "To return all books", "To hide behind a shelf"], a: 0 },
+              { q: "If you 'imagine' a flying castle, what are you doing?", opts: ["Forming a picture of it in your mind", "Building it out of bricks", "Taking a photo of it", "Measuring it with a ruler"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "3. Using Context Clues",
+        lessons: [
+          {
+            title: "Lesson 1: Definition Clues Right in the Sentence",
+            videoUrl: "",
+            guide: [
+              "When you bump into a brand-new word while reading, you do not always need a dictionary! Authors often hide 'context clues' right inside the same sentence to help you figure out the meaning.",
+              "With a definition clue, the author explains the new word right after it using words like 'is,' 'means,' or commas.",
+              "For example: 'An arachnid, a eight-legged creature like a spider, spun a web.' The words between the commas tell you right away what an arachnid is!"
+            ],
+            quiz: [
+              { q: "What are 'context clues'?", opts: ["Hints in surrounding words that help explain a new word", "Pictures on the back cover", "Page numbers at the bottom", "The author's name"], a: 0 },
+              { q: "In 'A herbivore, an animal that eats only plants, munched on leaves,' what is a herbivore?", opts: ["An animal that eats only plants", "A meat-eating dinosaur", "A tall green tree", "A type of rock"], a: 0 },
+              { q: "In 'The summit, or top of the mountain, was covered in snow,' what does 'summit' mean?", opts: ["The top of the mountain", "The bottom valley", "A snowy sled", "A hiking boot"], a: 0 },
+              { q: "In 'Nocturnal animals are creatures that stay awake at night,' what does 'nocturnal' mean?", opts: ["Awake and active at night", "Sleeping all winter", "Living underwater", "Flying south"], a: 0 },
+              { q: "In 'The fragile glass vase—easily broken if dropped—sat on the table,' what does 'fragile' mean?", opts: ["Easily broken", "Heavy and strong", "Made of rubber", "Filled with water"], a: 0 },
+              { q: "In 'A biography is the true story of a real person's life,' what is a biography?", opts: ["The true story of a real person's life", "A book of fairy tales", "A science experiment", "A comic strip"], a: 0 },
+              { q: "Which punctuation mark often sets off a definition clue inside a sentence?", opts: ["Commas", "Question marks", "Exclamation points", "Periods"], a: 0 },
+              { q: "In 'The arid desert was dry and had almost no rain,' what does 'arid' mean?", opts: ["Very dry", "Muddy and wet", "Freezing cold", "Full of lakes"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Example Clues (such as, like, for instance)",
+            videoUrl: "",
+            guide: [
+              "Sometimes an author teaches you a new word by giving familiar examples right next to it! Look for signal words like 'such as,' 'like,' 'including,' and 'for instance.'",
+              "Read this sentence: 'Citrus fruits, such as oranges, lemons, and limes, taste tangy.' Even if you didn't know the word citrus, the examples tell you it means juicy, tangy fruits like oranges and lemons!",
+              "Whenever you spot 'such as' or 'for instance,' look at the examples listed to unlock the big word's meaning."
+            ],
+            quiz: [
+              { q: "Which signal phrase introduces an example clue?", opts: ["Such as", "However", "On the other hand", "Instead of"], a: 0 },
+              { q: "In 'Precipitation, such as rain, snow, and sleet, falls from clouds,' what is precipitation?", opts: ["Water falling from clouds in different forms", "Bright sunshine", "Strong wind", "Warm summer air"], a: 0 },
+              { q: "In 'Utensils, like forks, spoons, and knives, were set on the table,' what are utensils?", opts: ["Tools used for eating or cooking", "Cloth napkins", "Glass cups", "Wooden chairs"], a: 0 },
+              { q: "In 'The aquarium held marine animals, including sharks, dolphins, and sea turtles,' what does 'marine' mean?", opts: ["Living in the ocean or sea", "Living in trees", "Flying in the sky", "Living in caves"], a: 0 },
+              { q: "In 'Poultry, for instance chicken and turkey, is often served for dinner,' what is poultry?", opts: ["Birds raised for food", "Green vegetables", "Sweet desserts", "Cold drinks"], a: 0 },
+              { q: "In 'Beverages, such as milk, juice, and water, were in the cooler,' what are beverages?", opts: ["Drinks", "Sandwiches", "Fruits", "Plates"], a: 0 },
+              { q: "In 'Celestial bodies, like the sun, moon, and stars, shine above us,' what does 'celestial' relate to?", opts: ["The sky and outer space", "Deep underground caves", "The bottom of the ocean", "City sidewalks"], a: 0 },
+              { q: "How do examples help you learn an unfamiliar word?", opts: ["They show familiar items that belong to that word's group", "They give the opposite meaning", "They tell you how to spell it", "They rhyme with the word"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Contrast and Opposite Clues (but, however, unlike)",
+            videoUrl: "",
+            guide: [
+              "A contrast clue shows how a new word is the exact opposite of another word you already know! Look for signal words like 'but,' 'however,' 'unlike,' and 'instead.'",
+              "Read this sentence: 'Unlike his timid brother who hid behind the sofa, Leo was brave and greeted everyone.' Because Leo was brave and 'unlike' his brother, timid must mean shy or fearful!",
+              "Spotting opposite words around 'but' or 'unlike' is one of the fastest ways to solve tricky vocabulary."
+            ],
+            quiz: [
+              { q: "Which word often signals a contrast or opposite clue?", opts: ["Unlike", "Such as", "For example", "Also"], a: 0 },
+              { q: "In 'My dog is usually energetic, but today he felt sluggish and slept all day,' what does 'sluggish' mean?", opts: ["Slow and lacking energy", "Fast and playful", "Loud and barking", "Hungry for treats"], a: 0 },
+              { q: "In 'Unlike the turbulent waves during the storm, the lake was calm this morning,' what does 'turbulent' mean?", opts: ["Rough and violently moving", "Smooth and still", "Warm and shallow", "Frozen solid"], a: 0 },
+              { q: "In 'Sarah was ecstatic about winning, however Mia felt disappointed,' what does 'ecstatic' mean?", opts: ["Overjoyed and thrilled", "Sad and upset", "Tired and bored", "Angry and mad"], a: 0 },
+              { q: "In 'The outside of the coconut is hard, whereas the inside is soft,' which word helps you understand 'whereas'?", opts: ["Contrast between hard and soft", "Both sides are hard", "It is a fruit", "It grows on trees"], a: 0 },
+              { q: "In 'Instead of being generous with his candy, Tom was stingy,' what does 'stingy' mean?", opts: ["Unwilling to share", "Happy to give everything", "Sweet and kind", "Full of energy"], a: 0 },
+              { q: "In 'The path was narrow, not wide enough for two bikes,' what does 'narrow' mean?", opts: ["Thin with little space side to side", "Huge and open", "Paved with bricks", "Going uphill"], a: 0 },
+              { q: "In 'Although the outer shell looked dull, the gemstone inside was brilliant,' what does 'brilliant' mean?", opts: ["Bright and sparkling", "Dark and muddy", "Broken in half", "Heavy as lead"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Putting All Context Clues Together",
+            videoUrl: "",
+            guide: [
+              "Now you have three detective tools for unlocking new words: definition clues, example clues, and opposite clues! You can also use the overall mood and action of a sentence.",
+              "When you see an unknown word, stop and reread the whole sentence. Ask yourself: 'What word would make sense in this spot?'",
+              "Test your guess by putting your meaning back into the sentence to see if the whole idea makes smooth sense."
+            ],
+            quiz: [
+              { q: "In 'The famished puppy gobbled down his entire bowl of food in seconds,' what does 'famished' mean?", opts: ["Starving and very hungry", "Full from eating", "Sleepy and tired", "Scared of thunder"], a: 0 },
+              { q: "In 'We wore waterproof boots so our feet stayed dry in the rain,' what does 'waterproof' mean?", opts: ["Keeping water from soaking through", "Made out of paper", "Easy to lose", "Brightly colored"], a: 0 },
+              { q: "In 'The magician vanished in a puff of smoke and nobody could see him,' what does 'vanished' mean?", opts: ["Disappeared suddenly", "Danced on stage", "Sang a loud song", "Sat in a chair"], a: 0 },
+              { q: "In 'The cautious driver slowed down on the icy road,' what does 'cautious' mean?", opts: ["Careful to avoid danger", "Reckless and fast", "Lost without a map", "Honking loudly"], a: 0 },
+              { q: "In 'After running three laps, Maya was exhausted and needed to rest,' what does 'exhausted' mean?", opts: ["Completely worn out and tired", "Ready to run more", "Excited to jump", "Cold and shivering"], a: 0 },
+              { q: "In 'The transparent window let us see the birds clearly outside,' what does 'transparent' mean?", opts: ["Clear enough to see right through", "Painted solid black", "Covered in mud", "Locked tight"], a: 0 },
+              { q: "What is the best first step when you see an unfamiliar word in a story?", opts: ["Read the whole sentence for clues around the word", "Skip the entire chapter", "Close the book", "Guess without reading"], a: 0 },
+              { q: "In 'The tiny mouse scurried quickly into its hole when the cat appeared,' what does 'scurried' mean?", opts: ["Ran with quick, short steps", "Walked slowly", "Flew into the air", "Swam underwater"], a: 0 }
+            ]
+          }
+        ]
+      },
+        {
+        topic: "4. Basic Synonyms and Antonyms",
+        lessons: [
+          {
+            title: "Lesson 1: What Are Synonyms? (Words with Similar Meanings)",
+            videoUrl: "",
+            guide: [
+              "Synonyms are two or more different words that have the same or almost the same meaning! Think of 'S' for Synonym and 'S' for Same.",
+              "For example, big and large are synonyms, and jump and leap are synonyms. Both words give almost the exact same idea.",
+              "Knowing synonyms helps you avoid repeating the same word over and over when you write stories!"
+            ],
+            quiz: [
+              { q: "What are 'synonyms'?", opts: ["Words with the same or almost the same meaning", "Words with opposite meanings", "Words that rhyme", "Words spelled backwards"], a: 0 },
+              { q: "Which word is a synonym for 'big'?", opts: ["Large", "Tiny", "Little", "Short"], a: 0 },
+              { q: "Which word is a synonym for 'jump'?", opts: ["Leap", "Sit", "Crawl", "Sleep"], a: 0 },
+              { q: "Which word is a synonym for 'begin'?", opts: ["Start", "Finish", "End", "Stop"], a: 0 },
+              { q: "Which word is a synonym for 'look'?", opts: ["See", "Hide", "Blind", "Close"], a: 0 },
+              { q: "Which pair of words are synonyms?", opts: ["Fast and quick", "Hot and cold", "Up and down", "Day and night"], a: 0 },
+              { q: "Which word is a synonym for 'present' (a birthday gift)?", opts: ["Gift", "Box", "Card", "Party"], a: 0 },
+              { q: "Why are synonyms helpful for writers?", opts: ["They keep writing interesting without repeating the same word", "They make sentences shorter", "They change the story's ending", "They fix spelling mistakes"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Synonyms for Happy, Sad, and Mad",
+            videoUrl: "",
+            guide: [
+              "Feeling words have lots of great synonyms that show how strong a feeling is! Instead of always writing 'happy,' you can use glad, joyful, or cheerful.",
+              "Instead of 'sad,' you can choose unhappy, gloomy, or sorrowful.",
+              "Instead of 'mad,' you can use angry, upset, or furious when someone is super mad!"
+            ],
+            quiz: [
+              { q: "Which word is a synonym for 'happy'?", opts: ["Joyful", "Gloomy", "Angry", "Tearful"], a: 0 },
+              { q: "Which word is a synonym for 'sad'?", opts: ["Unhappy", "Cheerful", "Glad", "Excited"], a: 0 },
+              { q: "Which word is a synonym for 'mad'?", opts: ["Angry", "Pleased", "Calm", "Delighted"], a: 0 },
+              { q: "Which word means the same as 'glad'?", opts: ["Pleased", "Upset", "Furious", "Miserable"], a: 0 },
+              { q: "If a day feels dark and 'gloomy,' which feeling word matches it?", opts: ["Sad", "Happy", "Thrilled", "Proud"], a: 0 },
+              { q: "Which word means 'extremely mad'?", opts: ["Furious", "Cheerful", "Content", "Merry"], a: 0 },
+              { q: "Which word is a synonym for 'cheerful'?", opts: ["Merry", "Grumpy", "Cross", "Blue"], a: 0 },
+              { q: "Which word is a synonym for 'scared'?", opts: ["Afraid", "Brave", "Bold", "Fearless"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: Synonyms for Big, Small, Fast, and Slow",
+            videoUrl: "",
+            guide: [
+              "Size and speed words also have helpful synonyms! Synonyms for big include large, huge, and giant.",
+              "Synonyms for small include little, tiny, and mini.",
+              "For speed, fast matches quick and speedy, while slow matches unhurried and sluggish."
+            ],
+            quiz: [
+              { q: "Which word is a synonym for 'small'?", opts: ["Tiny", "Huge", "Giant", "Massive"], a: 0 },
+              { q: "Which word is a synonym for 'fast'?", opts: ["Quick", "Slow", "Lazy", "Late"], a: 0 },
+              { q: "Which word is a synonym for 'huge'?", opts: ["Giant", "Little", "Tiny", "Mini"], a: 0 },
+              { q: "Which word means the same as 'little'?", opts: ["Small", "Large", "Enormous", "Tall"], a: 0 },
+              { q: "Which word is a synonym for 'speedy'?", opts: ["Rapid", "Sluggish", "Still", "Stopped"], a: 0 },
+              { q: "Which word is a synonym for 'large'?", opts: ["Big", "Tiny", "Short", "Narrow"], a: 0 },
+              { q: "Which word means 'moving at a slow pace'?", opts: ["Unhurried", "Swift", "Fast", "Quick"], a: 0 },
+              { q: "Which pair are synonyms?", opts: ["Tiny and little", "Big and tiny", "Fast and slow", "Giant and mini"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 4: Synonyms for Good, Bad, Nice, and Smart",
+            videoUrl: "",
+            guide: [
+              "Words like good, bad, nice, and smart get used so often that replacing them with vivid synonyms makes your sentences shine!",
+              "Great synonyms for good include wonderful, great, and super. Synonyms for nice include kind, friendly, and polite.",
+              "Synonyms for smart include clever, bright, and intelligent, while synonyms for bad include awful and terrible."
+            ],
+            quiz: [
+              { q: "Which word is a synonym for 'nice'?", opts: ["Kind", "Mean", "Rude", "Cruel"], a: 0 },
+              { q: "Which word is a synonym for 'smart'?", opts: ["Clever", "Silly", "Foolish", "Slow"], a: 0 },
+              { q: "Which word is a synonym for 'good'?", opts: ["Wonderful", "Awful", "Terrible", "Poor"], a: 0 },
+              { q: "Which word is a synonym for 'bad'?", opts: ["Terrible", "Super", "Great", "Fine"], a: 0 },
+              { q: "Which word means the same as 'friendly'?", opts: ["Welcoming", "Unfriendly", "Harsh", "Angry"], a: 0 },
+              { q: "Which word is a synonym for 'bright' (when describing a smart student)?", opts: ["Intelligent", "Dull", "Confused", "Sleepy"], a: 0 },
+              { q: "Which word means 'showing good manners'?", opts: ["Polite", "Rude", "Loud", "Bossy"], a: 0 },
+              { q: "Which word is a synonym for 'great'?", opts: ["Awesome", "Horrible", "Bad", "Weak"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: What Are Antonyms? (Words with Opposite Meanings)",
+            videoUrl: "",
+            guide: [
+              "Antonyms are words that have completely opposite meanings! Think of 'A' for Antonym and 'A' for Against or Away from each other.",
+              "For example, hot and cold are antonyms, and yes and no are antonyms.",
+              "Learning antonyms helps you compare differences and understand contrast clues in stories."
+            ],
+            quiz: [
+              { q: "What are 'antonyms'?", opts: ["Words with opposite meanings", "Words with the same meaning", "Words that sound alike", "Words with the same first letter"], a: 0 },
+              { q: "Which word is an antonym for 'day'?", opts: ["Night", "Morning", "Noon", "Sun"], a: 0 },
+              { q: "Which word is an antonym for 'yes'?", opts: ["No", "Sure", "Okay", "Yeah"], a: 0 },
+              { q: "Which pair of words are antonyms?", opts: ["Win and lose", "Big and large", "Fast and quick", "Happy and glad"], a: 0 },
+              { q: "Which word is an antonym for 'give'?", opts: ["Take", "Share", "Offer", "Hand"], a: 0 },
+              { q: "Which word is an antonym for 'push'?", opts: ["Pull", "Shove", "Press", "Move"], a: 0 },
+              { q: "Which word is an antonym for 'ask'?", opts: ["Answer", "Question", "Wonder", "Speak"], a: 0 },
+              { q: "Which word is an antonym for 'front'?", opts: ["Back", "Forward", "Ahead", "First"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 6: Antonyms for Hot/Cold, Light/Dark, and Hard/Soft",
+            videoUrl: "",
+            guide: [
+              "Many opposite word pairs describe how things feel or look! Temperature gives us the antonyms hot and cold, or warm and cool.",
+              "Brightness gives us light and dark, while touch gives us hard and soft, or smooth and rough.",
+              "Testing yourself with pairs like wet/dry and clean/dirty makes matching antonyms automatic."
+            ],
+            quiz: [
+              { q: "What is the antonym of 'hot'?", opts: ["Cold", "Warm", "Boiling", "Sunny"], a: 0 },
+              { q: "What is the antonym of 'dark'?", opts: ["Light", "Black", "Dim", "Shady"], a: 0 },
+              { q: "What is the antonym of 'soft'?", opts: ["Hard", "Fluffy", "Smooth", "Gentle"], a: 0 },
+              { q: "What is the antonym of 'wet'?", opts: ["Dry", "Damp", "Rainy", "Soaked"], a: 0 },
+              { q: "What is the antonym of 'clean'?", opts: ["Dirty", "Neat", "Fresh", "Wash"], a: 0 },
+              { q: "What is the antonym of 'heavy'?", opts: ["Light", "Huge", "Thick", "Solid"], a: 0 },
+              { q: "What is the antonym of 'smooth'?", opts: ["Rough", "Flat", "Silky", "Even"], a: 0 },
+              { q: "What is the antonym of 'sharp'?", opts: ["Dull", "Pointy", "Cutting", "Thin"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 7: Antonyms for Up/Down, In/Out, and Open/Closed",
+            videoUrl: "",
+            guide: [
+              "Direction and position words form some of the most useful antonyms we use every day! Up is the opposite of down, and in is the opposite of out.",
+              "Open is the opposite of closed, above is the opposite of below, and left is the opposite of right.",
+              "Paying close attention to direction antonyms helps you follow maps and classroom directions accurately."
+            ],
+            quiz: [
+              { q: "What is the antonym of 'up'?", opts: ["Down", "High", "Over", "Top"], a: 0 },
+              { q: "What is the antonym of 'open'?", opts: ["Closed", "Wide", "Free", "Clear"], a: 0 },
+              { q: "What is the antonym of 'above'?", opts: ["Below", "Over", "On top", "Higher"], a: 0 },
+              { q: "What is the antonym of 'in'?", opts: ["Out", "Inside", "Within", "Into"], a: 0 },
+              { q: "What is the antonym of 'left'?", opts: ["Right", "Side", "Turn", "West"], a: 0 },
+              { q: "What is the antonym of 'enter'?", opts: ["Exit", "Arrive", "Come in", "Join"], a: 0 },
+              { q: "What is the antonym of 'near'?", opts: ["Far", "Close", "Next to", "Beside"], a: 0 },
+              { q: "What is the antonym of 'top'?", opts: ["Bottom", "Peak", "Roof", "Summit"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 8: Antonyms for Early/Late, Full/Empty, and Loud/Quiet",
+            videoUrl: "",
+            guide: [
+              "Time, amount, and sound words also come in clear opposite pairs! Arriving before the bell means you are early, while arriving after means you are late.",
+              "A glass filled to the brim is full, and a glass with nothing in it is empty.",
+              "A cheering crowd is loud, while a sleeping baby's room is quiet."
+            ],
+            quiz: [
+              { q: "What is the antonym of 'early'?", opts: ["Late", "Soon", "First", "Before"], a: 0 },
+              { q: "What is the antonym of 'full'?", opts: ["Empty", "Filled", "Packed", "Overflowing"], a: 0 },
+              { q: "What is the antonym of 'loud'?", opts: ["Quiet", "Noisy", "Booming", "Shouting"], a: 0 },
+              { q: "What is the antonym of 'old'?", opts: ["New", "Ancient", "Aged", "Used"], a: 0 },
+              { q: "What is the antonym of 'fast'?", opts: ["Slow", "Quick", "Rapid", "Speedy"], a: 0 },
+              { q: "What is the antonym of 'first'?", opts: ["Last", "Beginning", "Start", "Lead"], a: 0 },
+              { q: "What is the antonym of 'always'?", opts: ["Never", "Often", "Forever", "Daily"], a: 0 },
+              { q: "What is the antonym of 'many'?", opts: ["Few", "Lots", "Several", "Plenty"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 9: Sorting Synonyms vs. Antonyms",
+            videoUrl: "",
+            guide: [
+              "Let's put your synonym and antonym skills to the test! Whenever you see two words together, ask yourself: 'Do these mean the SAME thing, or OPPOSITE things?'",
+              "If they mean almost the same thing (like little and small), they are synonyms. If they are opposites (like tall and short), they are antonyms.",
+              "Checking whether a pair is a synonym or antonym sharpens your reading comprehension on every page."
+            ],
+            quiz: [
+              { q: "Are 'happy' and 'glad' synonyms or antonyms?", opts: ["Synonyms", "Antonyms", "Neither", "Both"], a: 0 },
+              { q: "Are 'tall' and 'short' synonyms or antonyms?", opts: ["Antonyms", "Synonyms", "Neither", "Both"], a: 0 },
+              { q: "Are 'begin' and 'start' synonyms or antonyms?", opts: ["Synonyms", "Antonyms", "Neither", "Both"], a: 0 },
+              { q: "Are 'awake' and 'asleep' synonyms or antonyms?", opts: ["Antonyms", "Synonyms", "Neither", "Both"], a: 0 },
+              { q: "Are 'brave' and 'fearless' synonyms or antonyms?", opts: ["Synonyms", "Antonyms", "Neither", "Both"], a: 0 },
+              { q: "Are 'buy' and 'sell' synonyms or antonyms?", opts: ["Antonyms", "Synonyms", "Neither", "Both"], a: 0 },
+              { q: "Are 'sick' and 'ill' synonyms or antonyms?", opts: ["Synonyms", "Antonyms", "Neither", "Both"], a: 0 },
+              { q: "Are 'true' and 'false' synonyms or antonyms?", opts: ["Antonyms", "Synonyms", "Neither", "Both"], a: 0 }
+            ]
+          }
+        ]
+      },
+       {
+        topic: "5. Multiple-Meaning Words",
+        lessons: [
+          {
+            title: "Lesson 1: Action vs. Object Words (bat, watch, fly, swing)",
+            videoUrl: "",
+            guide: [
+              "Some English words are super sneaky—they are spelled the exact same way and sound the exact same way, yet they have two completely different meanings!",
+              "Often, one meaning is a thing (a noun) and the other meaning is an action (a verb). For example, a bat is a wooden stick used in baseball, AND to bat means to swing at a ball!",
+              "Similarly, a watch is a small clock on your wrist, AND to watch means to look at something closely."
+            ],
+            quiz: [
+              { q: "What are two meanings of the word 'bat'?", opts: ["A flying mammal AND a baseball stick", "A type of shoe AND a hat", "A cold drink AND a hot soup", "A color AND a number"], a: 0 },
+              { q: "In 'I wear a watch on my wrist,' what does 'watch' mean?", opts: ["A small clock worn on the wrist", "To look at TV", "A guard dog", "A pair of glasses"], a: 0 },
+              { q: "In 'Watch the puppy chase its tail,' how is 'watch' used?", opts: ["As an action meaning to look closely", "As a wristwatch", "As a clock on the wall", "As a toy"], a: 0 },
+              { q: "What are two meanings of the word 'fly'?", opts: ["A buzzing insect AND moving through the air", "A fish AND swimming", "A rock AND digging", "A tree AND climbing"], a: 0 },
+              { q: "In 'Kids love to ride on the playground swing,' what is 'swing'?", opts: ["A hanging seat that moves back and forth", "A slide", "A sandbox", "A seesaw"], a: 0 },
+              { q: "What does 'wave' mean when you greet a friend across the street?", opts: ["Move your hand back and forth", "Ocean water crashing on sand", "Curly hair", "A flag"], a: 0 },
+              { q: "What are two meanings of the word 'play'?", opts: ["Having fun with games AND a theater show on stage", "Sleeping AND eating", "Reading AND writing", "Running AND walking"], a: 0 },
+              { q: "In 'Please sink the toy boat in the tub,' what does 'sink' mean?", opts: ["Go down below the water", "A kitchen basin with a faucet", "Float on top", "Dry with a towel"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: Nature Multiple-Meaning Words (bark, trunk, leaf, spring)",
+            videoUrl: "",
+            guide: [
+              "Many words from nature have double meanings! Look at the word bark: it is the rough outside covering of a tree, AND it is the loud sound a dog makes.",
+              "A trunk is the thick main stem of a tree, AND it is an elephant's long nose (or the back storage space of a car)!",
+              "Spring is the warm season after winter, AND it is a bouncy coiled wire!"
+            ],
+            quiz: [
+              { q: "What are two meanings of the word 'bark'?", opts: ["The outer covering of a tree AND the sound a dog makes", "A cat's meow AND a flower petal", "A boat AND an airplane", "A cloud AND a raindrop"], a: 0 },
+              { q: "In 'The elephant sprayed water with its trunk,' what does 'trunk' mean?", opts: ["An elephant's long nose", "The stem of a tree", "A wooden treasure chest", "The back of a car"], a: 0 },
+              { q: "What are two meanings of the word 'spring'?", opts: ["The season after winter AND a coiled metal wire", "Winter snow AND summer heat", "A river AND an ocean", "A leaf AND a root"], a: 0 },
+              { q: "In 'We picked a shiny rock from the creek,' what is another meaning of 'rock'?", opts: ["To sway gently back and forth in a chair", "To swim underwater", "To fly a kite", "To bake a pie"], a: 0 },
+              { q: "What are two meanings of the word 'fall'?", opts: ["The season of autumn AND dropping down to the ground", "Springtime AND jumping up", "A winter coat AND boots", "A bird AND a nest"], a: 0 },
+              { q: "In 'The rose had a sharp thorn on its stem,' what is another meaning of 'rose'?", opts: ["Moved upward or stood up", "Sat down", "Went to sleep", "Fell asleep"], a: 0 },
+              { q: "What are two meanings of the word 'star'?", opts: ["A twinkling light in the night sky AND a famous actor", "The moon AND a cloud", "A planet AND a rocket", "A sun AND a rainbow"], a: 0 },
+              { q: "In 'Turn the page to read the next leaf of the book,' what is 'leaf'?", opts: ["A sheet of paper in a book (or a green plant leaf)", "The front cover", "A pencil", "A bookmark"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: School and Everyday Words (ruler, pen, match, ring)",
+            videoUrl: "",
+            guide: [
+              "Classroom and household words are full of double meanings too! A ruler is a measuring stick with inches and centimeters, AND a ruler is a king or queen who leads a country.",
+              "A pen is a tool filled with ink for writing, AND a pen is a fenced yard where farm animals like pigs stay.",
+              "A ring is a piece of jewelry worn on a finger, AND ring is the bell sound a phone makes!"
+            ],
+            quiz: [
+              { q: "What are two meanings of the word 'ruler'?", opts: ["A measuring stick AND a king or queen", "A pencil AND an eraser", "A desk AND a chair", "A book AND a folder"], a: 0 },
+              { q: "In 'The farmer put the pigs inside the wooden pen,' what does 'pen' mean?", opts: ["A small fenced yard for animals", "An ink writing tool", "A barn roof", "A tractor"], a: 0 },
+              { q: "What are two meanings of the word 'ring'?", opts: ["Jewelry worn on a finger AND the sound of a bell", "A necklace AND a bracelet", "A shoe AND a sock", "A drum AND a flute"], a: 0 },
+              { q: "In 'Find two socks that match,' what does 'match' mean?", opts: ["Look the same or go together well", "A wooden stick used to light a candle", "A tennis game", "Different colors"], a: 0 },
+              { q: "What are two meanings of the word 'stamp'?", opts: ["A small sticker for mailing letters AND to stomp your foot down", "An envelope AND a mailbox", "A pencil AND paper", "A sticker AND tape"], a: 0 },
+              { q: "In 'Use a nail and hammer to hang the picture,' what is another meaning of 'nail'?", opts: ["The hard tip at the end of your finger or toe", "A wooden board", "A paintbrush", "A glue bottle"], a: 0 },
+              { q: "What are two meanings of the word 'glasses'?", opts: ["Eyeglasses that help you see AND cups for drinking water", "Plates AND bowls", "Hats AND coats", "Shoes AND boots"], a: 0 },
+              { q: "In 'Tie your shoelaces in a neat bow,' what is another meaning of 'bow'?", opts: ["To bend forward at the waist after a show", "To jump up high", "To clap your hands", "To run fast"], a: 0 }
+            ]
+          },
+             {
+            title: "Lesson 4: Position and Direction Words (left, right, light, park)",
+            videoUrl: "",
+            guide: [
+              "Even direction and everyday action words can mean two totally different things depending on the sentence!",
+              "Right means the opposite of left, AND right means correct! Left means the opposite of right, AND left means went away from a place.",
+              "Light means bright sunshine (not dark), AND light means not heavy at all!"
+            ],
+            quiz: [
+              { q: "What are two meanings of the word 'right'?", opts: ["The opposite of left AND being correct", "Up AND down", "Wrong AND false", "Fast AND slow"], a: 0 },
+              { q: "In 'She left her lunchbox on the bus,' what does 'left' mean?", opts: ["Forgot or went away without it", "The direction opposite of right", "Turned around", "Ate her lunch"], a: 0 },
+              { q: "What are two meanings of the word 'light'?", opts: ["Brightness from a lamp AND weighing very little", "Heavy AND dark", "Cold AND wet", "Loud AND noisy"], a: 0 },
+              { q: "In 'We played on the grass at the city park,' what is another meaning of 'park'?", opts: ["To stop and leave a car in a space", "To drive fast on a highway", "To ride a bicycle", "To wash a car"], a: 0 },
+              { q: "What are two meanings of the word 'trip'?", opts: ["Going on a vacation AND stumbling over something", "Sleeping AND waking", "Eating AND drinking", "Reading AND spelling"], a: 0 },
+              { q: "In 'The store is close to our house,' what is another meaning of 'close'?", opts: ["To shut a door or window", "Far away", "Wide open", "Brand new"], a: 0 },
+              { q: "What are two meanings of the word 'back'?", opts: ["The rear side of your body AND returning to where you started", "Front AND forward", "Top AND bottom", "Inside AND outside"], a: 0 },
+              { q: "In 'Sign your name at the bottom of the page,' what is another meaning of 'sign'?", opts: ["A street board giving directions or warnings", "A pencil", "An eraser", "A folder"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 5: Using Sentence Clues for Multiple-Meaning Words",
+            videoUrl: "",
+            guide: [
+              "How do you always know which meaning a multiple-meaning word is using? Read the other words in the sentence!",
+              "If a sentence talks about a pitcher, a ball, and home plate, you know 'bat' means a baseball bat—not a flying cave animal!",
+              "Testing both meanings inside the sentence makes it crystal clear which one fits best."
+            ],
+            quiz: [
+              { q: "In 'The hungry bat flew out of the dark cave at night,' which meaning of 'bat' fits?", opts: ["A flying night mammal", "A wooden baseball stick", "A tennis racket", "A golf club"], a: 0 },
+              { q: "In 'You got every answer right on your spelling test!' which meaning of 'right' fits?", opts: ["Correct; with no mistakes", "Turn to the right side", "A human right", "Straight ahead"], a: 0 },
+              { q: "In 'Please turn on the light so I can read my book,' which meaning of 'light' fits?", opts: ["A lamp or brightness", "Not heavy", "Pale color", "A feather"], a: 0 },
+              { q: "In 'Mom had to park the car near the store entrance,' which meaning of 'park' fits?", opts: ["Stop and leave a car in a spot", "A playground with swings", "A national forest", "A picnic table"], a: 0 },
+              { q: "In 'The loud bark woke up the mail carrier,' which meaning of 'bark' fits?", opts: ["The sound a dog makes", "Tree covering", "A wooden boat", "A cough"], a: 0 },
+              { q: "In 'Be careful not to trip over the untied shoelace,' which meaning of 'trip' fits?", opts: ["Stumble and fall", "A summer vacation", "A plane ride", "A road map"], a: 0 },
+              { q: "In 'Use a ruler to draw a straight 6-inch line,' which meaning of 'ruler' fits?", opts: ["A tool for measuring length", "A king or queen", "A president", "A judge"], a: 0 },
+              { q: "How do you figure out which meaning a multiple-meaning word has?", opts: ["Look at the clues in the rest of the sentence", "Count the letters in the word", "Always pick the first meaning", "Look only at the first letter"], a: 0 }
+            ]
+          }
+        ]
+      },
+         {
+        topic: "6. Intro To Simple Prefixes",
+        lessons: [
+          {
+            title: "Lesson 1: What Is a Prefix? The Prefix un- (Not / Opposite)",
+            videoUrl: "",
+            guide: [
+              "A prefix is a word part added to the very beginning of a base word to change its meaning! Learning prefixes helps you unlock hundreds of longer words.",
+              "One of the most common prefixes is un-, which means 'not' or 'the opposite of.'",
+              "When you add un- to happy, you get unhappy (not happy). When you add un- to tie, you get untie (the opposite of tie)!"
+            ],
+            quiz: [
+              { q: "Where is a prefix added to a base word?", opts: ["At the very beginning", "At the very end", "Right in the middle", "After a space"], a: 0 },
+              { q: "What does the prefix 'un-' mean?", opts: ["Not or the opposite of", "Again", "Before", "Full of"], a: 0 },
+              { q: "What does the word 'unhappy' mean?", opts: ["Not happy", "Very happy", "Happy again", "Happy before"], a: 0 },
+              { q: "If you 'unlock' a door, what are you doing?", opts: ["Doing the opposite of locking it so it opens", "Locking it twice", "Painting it blue", "Knocking on it"], a: 0 },
+              { q: "What does 'unsafe' mean?", opts: ["Not safe; dangerous", "Extra safe", "Safe again", "Safe yesterday"], a: 0 },
+              { q: "What is the base word inside 'unkind'?", opts: ["kind", "un", "ind", "unk"], a: 0 },
+              { q: "Which word means 'not fair'?", opts: ["Unfair", "Refair", "Prefair", "Fairly"], a: 0 },
+              { q: "What does 'untie' mean?", opts: ["Undo a knot or shoelace", "Tie a double knot", "Buy new shoes", "Cut a string"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 2: The Prefix re- (Again / Back)",
+            videoUrl: "",
+            guide: [
+              "Another super helpful prefix is re-, which means 'again' or 'back'! Adding re- to the front of an action word shows that you are doing it one more time.",
+              "For example, reread means to read again, rewrite means to write again, and rebuild means to build again!",
+              "Whenever you see re- at the start of a base word, ask yourself: 'Does this mean doing the action again?'"
+            ],
+            quiz: [
+              { q: "What does the prefix 're-' mean?", opts: ["Again or back", "Not", "Before", "Without"], a: 0 },
+              { q: "What does it mean to 'reread' a story?", opts: ["To read it again", "To never read it", "To stop reading", "To write a story"], a: 0 },
+              { q: "If your block tower falls and you 'rebuild' it, what do you do?", opts: ["Build it again", "Knock it down", "Paint it red", "Put the blocks away"], a: 0 },
+              { q: "What does 'refill' mean?", opts: ["To fill something up again", "To empty everything out", "To spill water", "To break a cup"], a: 0 },
+              { q: "Which word means 'to write again neatly'?", opts: ["Rewrite", "Unwrite", "Prewrite", "Writer"], a: 0 },
+              { q: "What is the base word in 'replay'?", opts: ["play", "re", "rep", "lay"], a: 0 },
+              { q: "What does 'return' mean?", opts: ["To come or give back", "To stay forever", "To hide away", "To start over"], a: 0 },
+              { q: "Which word means 'to count again'?", opts: ["Recount", "Uncount", "Discount", "Counter"], a: 0 }
+            ]
+          },
+          {
+            title: "Lesson 3: The Prefixes pre- (Before) and dis- (Not / Opposite)",
+            videoUrl: "",
+            guide: [
+              "Let's learn two more everyday prefixes: pre- and dis-! The prefix pre- means 'before' or 'ahead of time.'",
+              "For example, preheat means to heat the oven before baking, and preview means to look at something before everyone else sees it.",
+              "The prefix dis- means 'not' or 'the opposite of'—just like un-! Disagree means to not agree, and disappear means the opposite of appear (to vanish from sight)."
+            ],
+            quiz: [
+              { q: "What does the prefix 'pre-' mean?", opts: ["Before", "Again", "Not", "After"], a: 0 },
+              { q: "What does the prefix 'dis-' mean?", opts: ["Not or the opposite of", "Before", "Again", "Together"], a: 0 },
+              { q: "What does it mean to 'preheat' an oven?", opts: ["Heat it up before putting food inside", "Turn it off after cooking", "Clean the oven door", "Freeze food first"], a: 0 },
+              { q: "What does 'disagree' mean?", opts: ["To not agree; to have a different opinion", "To agree completely", "To agree again", "To agree early"], a: 0 },
+              { q: "If a rabbit 'disappears' into a hat, what happens?", opts: ["It vanishes so you cannot see it", "It jumps out twice", "It eats a carrot", "It grows bigger"], a: 0 },
+              { q: "What is a movie 'preview'?", opts: ["A short look at a movie before it comes out", "Watching a movie twice", "Turning off a movie", "Writing a movie"], a: 0 },
+              { q: "Which word means 'not honest'?", opts: ["Dishonest", "Prehonest", "Rehonest", "Honestly"], a: 0 },
+              { q: "Which word means 'school before kindergarten'?", opts: ["Preschool", "Disschool", "Reschool", "Unschool"], a: 0 }
+            ]
+          }
+        ]
+      }
+    ];
+     let activeUnit = 0;
+    let activeLesson = 0;
+    let selectedAnswers = {};
+    let totalGems = Number(localStorage.getItem("sai_gems")) || 0;
+    let completedQuizzes = JSON.parse(localStorage.getItem("sai_vocab_done") || "[]");
+
+    document.getElementById("nav-gems").textContent = totalGems;
+
+    function renderUnits() {
+      const grid = document.getElementById("units-grid");
+      grid.innerHTML = unitsData.map((u, idx) => `
+        <button class="unit-card ${idx === activeUnit ? "active" : ""}" onclick="selectUnit(${idx})">
+          <div class="unit-meta">Unit ${idx + 1} &bull; ${u.lessons.length} Lessons</div>
+          <div class="unit-title">${u.topic}</div>
+        </button>
+      `).join("");
+    }
+
+    function renderSidebar() {
+      const unit = unitsData[activeUnit];
+      document.getElementById("sidebar-topic").textContent = unit.topic.toUpperCase();
+      const list = document.getElementById("lesson-list");
+      list.innerHTML = unit.lessons.map((l, idx) => `
+        <button class="lesson-btn ${idx === activeLesson ? "active" : ""}" onclick="selectLesson(${idx})">
+          ${l.title}
+        </button>
+      `).join("");
+    }
+
+    function renderLesson() {
+      const unit = unitsData[activeUnit];
+      const lesson = unit.lessons[activeLesson];
+
+      document.getElementById("unit-pill").textContent = unit.topic;
+      document.getElementById("lesson-heading").textContent = lesson.title;
+
+      const videoBox = document.getElementById("video-box");
+      if (lesson.videoUrl) {
+        videoBox.innerHTML = `<iframe src="${lesson.videoUrl}" allowfullscreen></iframe>`;
+      } else {
+        videoBox.innerHTML = `
+          <div class="video-header-row">
+            <div class="video-avatar">S</div>
+            <div>
+              <div class="video-title">Basic Vocabulary Video Lecture</div>
+              <div class="video-author">CyberSai24</div>
+            </div>
+          </div>
+          <div class="yt-play-center">
+            <div class="yt-play-btn"><div class="yt-triangle"></div></div>
+          </div>
+        `;
+      }
+
+      document.getElementById("guide-content").innerHTML = lesson.guide
+        .map(p => `<p>${p}</p>`)
+        .join("");
+
+      selectedAnswers = {};
+      document.getElementById("score-msg").textContent = "";
+      renderQuiz(false);
+    }
+
+    function renderQuiz(submitted) {
+      const lesson = unitsData[activeUnit].lessons[activeLesson];
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = lesson.quiz.map((item, qIdx) => {
+        const optsHtml = item.opts.map((opt, oIdx) => {
+          let cls = "opt-btn";
+          if (!submitted && selectedAnswers[qIdx] === oIdx) {
+            cls += " selected";
+          } else if (submitted) {
+            if (oIdx === item.a) cls += " correct";
+            else if (selectedAnswers[qIdx] === oIdx) cls += " wrong";
+          }
+          return `<button class="${cls}" onclick="pickOption(${qIdx}, ${oIdx}, ${submitted})">${opt}</button>`;
+        }).join("");
+
+        return `
+          <div class="q-card">
+            <div class="q-title">${qIdx + 1}. ${item.q}</div>
+            <div class="opt-list">${optsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function pickOption(qIdx, oIdx, submitted) {
+      if (submitted) return;
+      selectedAnswers[qIdx] = oIdx;
+      renderQuiz(false);
+    }
+
+    function submitQuiz() {
+      const lesson = unitsData[activeUnit].lessons[activeLesson];
+      let right = 0;
+      lesson.quiz.forEach((item, idx) => {
+        if (selectedAnswers[idx] === item.a) right++;
+      });
+
+      const gems = right * 7;
+      const quizId = `${activeUnit}-${activeLesson}`;
+      if (!completedQuizzes.includes(quizId)) {
+        totalGems += gems;
+        completedQuizzes.push(quizId);
+        localStorage.setItem("sai_gems", totalGems);
+        localStorage.setItem("sai_vocab_done", JSON.stringify(completedQuizzes));
+        document.getElementById("nav-gems").textContent = totalGems;
+      }
+
+      document.getElementById("score-msg").textContent =
+        `You got ${right} / ${lesson.quiz.length} right (+${gems} Gems)!`;
+      renderQuiz(true);
+    }
+
+    function selectUnit(idx) {
+      activeUnit = idx;
+      activeLesson = 0;
+      renderUnits();
+      renderSidebar();
+      renderLesson();
+    }
+
+    function selectLesson(idx) {
+      activeLesson = idx;
+      renderSidebar();
+      renderLesson();
+    }
+
+    renderUnits();
+    renderSidebar();
+    renderLesson();
+  </script>
+</body>
+</html>
