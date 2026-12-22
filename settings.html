@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings - SAI Education</title>
+  <style>
+    /* Default Black Theme Colors */
+    :root {
+      --bg-main: #0f131a;
+      --bg-sidebar: #161b22;
+      --text-primary: #e6edf3;
+      --text-muted: #8b949e;
+      --accent-blue: #4da3ff;
+      --active-bg: #1e2d4a;
+      --border-color: #30363d;
+    }
+
+    /* White Theme Colors */
+    body.light-theme {
+      --bg-main: #f6f8fa;
+      --bg-sidebar: #ffffff;
+      --text-primary: #1f2328;
+      --text-muted: #656d76;
+      --accent-blue: #0969da;
+      --active-bg: #ddf4ff;
+      --border-color: #d0d7de;
+    }
+
+    /* Text Size Controls */
+    html.text-small { font-size: 14px; }
+    html.text-medium { font-size: 16px; }
+    html.text-large { font-size: 19px; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Styling */
+    .sidebar {
+      width: 250px;
+      background-color: var(--bg-sidebar);
+      border-right: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 1.5rem 1rem;
+      box-sizing: border-box;
+    }
+
+    .logo-area {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .logo-box {
+      width: 50px;
+      height: 50px;
+      background: linear-gradient(135deg, #2b8cff, #0066ff);
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .logo-text {
+      color: var(--accent-blue);
+      font-weight: 700;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 600;
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+
+    .nav-item:hover {
+      color: var(--text-primary);
+    }
+
+    .nav-item.active {
+      background-color: var(--active-bg);
+      color: var(--accent-blue);
+    }
+
+    .sidebar-bottom {
+      border-top: 1px solid var(--border-color);
+      padding-top: 1rem;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      padding: 2.5rem;
+      max-width: 700px;
+    }
+
+    .setting-group {
+      margin-bottom: 2rem;
+    }
+
+    .setting-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .button-group {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .option-btn {
+      padding: 0.6rem 1.25rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-sidebar);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .option-btn.active {
+      background-color: var(--active-bg);
+      color: var(--accent-blue);
+      border-color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .logout-btn {
+      background-color: #da3633;
+      color: #ffffff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .logout-btn:hover {
+      background-color: #b62324;
+    }
+
+    .about-section {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .about-section h2 {
+      margin-bottom: 0.5rem;
+      font-size: 1.25rem;
+    }
+
+    .about-section p {
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Left Sidebar -->
+  <aside class="sidebar">
+    <div>
+      <div class="logo-area">
+        <div class="logo-box">⚡</div>
+        <h2 class="logo-text">SAI Education</h2>
+      </div>
+
+      <!-- Update these href filenames to match your exact files -->
+      <nav>
+        <a href="index.html" class="nav-item">Homepage</a>
+        <a href="course.html" class="nav-item">Courses</a>
+        <a href="shop.html" class="nav-item">Gem Shop</a>
+        <a href="progress.html" class="nav-item">Progress</a>
+        <a href="info.html" class="nav-item">Help Center & Info</a>
+        <a href="report.html" class="nav-item">Report Problems</a>
+      </nav>
+    </div>
+
+    <!-- Bottom Corner Settings Button -->
+    <div class="sidebar-bottom">
+      <a href="settings.html" class="nav-item active">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+        <span>Settings</span>
+      </a>
+    </div>
+  </aside>
+
+  <!-- Settings Content -->
+  <main class="main-content">
+    <h1>Settings</h1>
+
+    <!-- App Color -->
+    <div class="setting-group">
+      <label>App Color</label>
+      <div class="button-group">
+        <button id="theme-black" class="option-btn active" onclick="setTheme('black')">Black</button>
+        <button id="theme-white" class="option-btn" onclick="setTheme('white')">White</button>
+      </div>
+    </div>
+
+    <!-- Text Size -->
+    <div class="setting-group">
+      <label>Text Size</label>
+      <div class="button-group">
+        <button id="size-small" class="option-btn" onclick="setTextSize('small')">Small</button>
+        <button id="size-medium" class="option-btn active" onclick="setTextSize('medium')">Medium</button>
+        <button id="size-large" class="option-btn" onclick="setTextSize('large')">Large</button>
+      </div>
+    </div>
+
+    <!-- Log Out -->
+    <div class="setting-group">
+      <button class="logout-btn" onclick="logOut()">Log Out</button>
+    </div>
+
+    <!-- About Section -->
+    <div class="about-section">
+      <h2>About</h2>
+      <p>SAI Education is a learning based website that is designed and programmed to help struggling students with subjects and we offer many of the baseline courses and advanced courses for every grade level.</p>
+    </div>
+  </main>
+
+  <script>
+    function setTheme(theme) {
+      if (theme === 'white') {
+        document.body.classList.add('light-theme');
+      } else {
+        document.body.classList.remove('light-theme');
+      }
+      localStorage.setItem('sai-theme', theme);
+      updateButtons();
+    }
+
+    function setTextSize(size) {
+      document.documentElement.classList.remove('text-small', 'text-medium', 'text-large');
+      document.documentElement.classList.add('text-' + size);
+      localStorage.setItem('sai-text-size', size);
+      updateButtons();
+    }
+
+    function updateButtons() {
+      const currentTheme = localStorage.getItem('sai-theme') || 'black';
+      const currentSize = localStorage.getItem('sai-text-size') || 'medium';
+
+      document.getElementById('theme-black').classList.toggle('active', currentTheme === 'black');
+      document.getElementById('theme-white').classList.toggle('active', currentTheme === 'white');
+
+      document.getElementById('size-small').classList.toggle('active', currentSize === 'small');
+      document.getElementById('size-medium').classList.toggle('active', currentSize === 'medium');
+      document.getElementById('size-large').classList.toggle('active', currentSize === 'large');
+    }
+
+    function logOut() {
+      localStorage.removeItem('userSession');
+      window.location.href = 'welcome.html'; // Change to your login page filename
+    }
+
+    // Load saved theme and text size when page opens
+    window.addEventListener('DOMContentLoaded', () => {
+      setTheme(localStorage.getItem('sai-theme') || 'black');
+      setTextSize(localStorage.getItem('sai-text-size') || 'medium');
+    });
+  </script>
+
+</body>
+</html>
